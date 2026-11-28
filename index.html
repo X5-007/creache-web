@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Creache | Videos que venden para negocios en Colima</title>
+  <title>Creache | Empresa de marketing digital en Colima</title>
   <meta name="description" content="Grabamos, editamos y lanzamos videos para tu negocio con campaña en Meta Ads incluida. Paquetes desde $2,100 MXN quincenales. +9.8 millones de vistas y +30 negocios en Colima.">
   <link rel="canonical" href="https://creachemarketing.com/">
   <meta name="theme-color" content="#b01229">
@@ -24,7 +24,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- Cambia el número de ?v= cada vez que edites el CSS o el JS para que los navegadores carguen la versión nueva -->
+  <link rel="stylesheet" href="css/styles.css?v=9">
   <script>document.documentElement.classList.add("js");</script>
 
   <!-- =========================================================
@@ -82,14 +83,30 @@
     <symbol id="icon-wa" viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.8C5.2 10 10 5.3 16 5.3s10.8 4.7 10.8 10.5S22 26.4 16 26.4Zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></symbol>
   </svg>
 
-  <!-- ===== ENCABEZADO (sin menú: el visitante solo tiene un camino) ===== -->
+  <!-- ===== MENÚ FLOTANTE (tipo píldora) ===== -->
   <header class="header" id="header">
-    <div class="container header__inner">
+    <div class="header__pill">
       <a href="#inicio" class="brand" aria-label="Creache, ir al inicio">
-        <img src="assets/img/logo-icon-maroon.svg" alt="" class="brand__icon" width="40" height="36">
-        <img src="assets/img/logo-word-maroon.svg" alt="Creache" class="brand__word" width="120" height="32">
+        <img src="assets/img/logo-icon-white.svg" alt="" class="brand__icon" width="40" height="36">
+        <img src="assets/img/logo-word-white.svg" alt="Creache" class="brand__word" width="120" height="32">
       </a>
-      <a href="#paquetes" class="btn btn--small">Ver precios</a>
+
+      <nav class="nav" id="nav" aria-label="Secciones">
+        <a href="#resultados">Resultados</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a href="#paquetes" class="nav-cta">
+        <span>Ver precios</span>
+        <span class="nav-cta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -98,36 +115,42 @@
     <section class="hero" id="inicio">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow eyebrow--light">Para negocios en todo el estado de Colima</p>
-          <h1>Videos con alma<br>que venden.</h1>
-          <p class="hero__lead">
-            Grabamos, editamos y lanzamos videos de tu negocio
-            <strong>con campaña en Meta Ads incluida</strong>. Tú solo atiendes a los clientes que lleguen.
-          </p>
-          <div class="hero__actions">
+          <!-- Logo grande: calavera + palabra CREACHE (el título de la página) -->
+          <div class="hero__brand anim" style="--d: 0.05s">
+            <img src="assets/img/logo-icon-white.svg" alt="" class="hero__icon" width="270" height="240">
+            <h1 class="hero__title">
+              <img src="assets/img/logo-word-white.svg" alt="Creache" width="470" height="125">
+            </h1>
+          </div>
+          <p class="hero__subtitle anim" style="--d: 0.25s">Empresa de <mark class="hl hl--white">marketing digital</mark></p>
+          <p class="hero__place anim" style="--d: 0.45s">Para negocios en todo el estado de Colima</p>
+          <div class="hero__actions anim" style="--d: 0.6s">
             <a href="#paquetes" class="btn btn--white">Ver paquetes y precios</a>
             <a href="#portafolio" class="btn btn--outline-light">Ver resultados</a>
           </div>
-          <ul class="hero__proof">
+          <ul class="hero__proof anim" style="--d: 0.75s">
             <li><strong>+9.8 M</strong> de vistas</li>
             <li><strong>+30</strong> negocios</li>
             <li>Desde <strong>$2,100</strong> quincenales</li>
           </ul>
         </div>
 
-        <div class="hero__collage" aria-hidden="true">
-          <figure class="collage-card collage-card--1">
+        <!-- Video destacado: se reproduce aquí mismo sin salir de la página -->
+        <div class="hero__media anim" style="--d: 0.35s">
+          <span class="hero__shape" aria-hidden="true"></span>
+          <button class="feature-video" id="feature-video" type="button"
+                  data-video="https://www.tiktok.com/player/v1/7669589730404617479?autoplay=1&amp;rel=0"
+                  data-link="https://www.tiktok.com/@hamburguesas_gallo/video/7669589730404617479"
+                  aria-label="Ver el video de Hamburguesas El Gallo con 6 millones de vistas">
             <img src="assets/img/portafolio/gallo-1.jpg" alt="" width="540" height="780">
-            <span class="views">6 M</span>
-          </figure>
-          <figure class="collage-card collage-card--2">
-            <img src="assets/img/portafolio/myparfum-2.jpg" alt="" width="540" height="780">
-            <span class="views">62.1 K</span>
-          </figure>
-          <figure class="collage-card collage-card--3">
-            <img src="assets/img/portafolio/marvin-1.jpg" alt="" width="634" height="878">
-            <span class="views">122 mil</span>
-          </figure>
+            <span class="feature-video__play" aria-hidden="true"></span>
+            <span class="feature-video__caption">
+              <strong>6 M de vistas</strong>
+              Hamburguesas El Gallo · TikTok
+            </span>
+          </button>
+          <span class="hero__badge hero__badge--top" aria-hidden="true">Caso estrella</span>
+          <span class="hero__badge hero__badge--bottom" aria-hidden="true">1.2 M me gusta</span>
         </div>
       </div>
     </section>
@@ -136,7 +159,7 @@
     <section class="section" id="problema">
       <div class="container">
         <p class="eyebrow">¿Te suena?</p>
-        <h2>Tu negocio es bueno,<br>pero nadie se entera.</h2>
+        <h2>Tu negocio es bueno,<br>pero <mark class="hl">nadie se entera.</mark></h2>
 
         <ul class="pains">
           <li class="pain reveal"><span class="pain__x" aria-hidden="true">✕</span>Subes videos y no pasan de 200 vistas.</li>
@@ -156,7 +179,7 @@
     <section class="section section--white" id="resultados">
       <div class="container">
         <p class="eyebrow">En números</p>
-        <h2>Resultados reales,<br>no promesas.</h2>
+        <h2>Resultados reales,<br><mark class="hl">no promesas.</mark></h2>
 
         <div class="stats">
           <div class="stat stat--pink reveal">
@@ -188,7 +211,7 @@
     <section class="section section--dark" id="portafolio">
       <div class="container">
         <p class="eyebrow eyebrow--light">Portafolio</p>
-        <h2>Negocios que ya grabamos</h2>
+        <h2>Negocios que <mark class="hl">ya grabamos</mark></h2>
         <p class="section__lead">Tenían el mismo problema que tú. Solo adaptamos la solución. Toca un video para verlo.</p>
 
         <div class="filters" role="group" aria-label="Filtrar portafolio">
@@ -401,7 +424,7 @@
     <section class="section" id="proceso">
       <div class="container">
         <p class="eyebrow">Así trabajamos</p>
-        <h2>Tú no haces nada.<br>Nosotros todo.</h2>
+        <h2>Tú no haces nada.<br><mark class="hl">Nosotros todo.</mark></h2>
 
         <ol class="steps">
           <li class="step step--red reveal">
@@ -432,7 +455,7 @@
     <section class="section section--white" id="paquetes">
       <div class="container">
         <p class="eyebrow">Paquetes</p>
-        <h2>Elige tu paquete</h2>
+        <h2>Elige tu <mark class="hl">paquete</mark></h2>
         <p class="price-from reveal">Desde <strong>$2,100</strong> <span>MXN quincenales</span></p>
         <p class="section__lead"><strong>La inversión en anuncios ya va incluida</strong>: no hay costos escondidos. Te damos tu cotización exacta por WhatsApp según tu negocio.</p>
 
@@ -519,7 +542,7 @@
     <section class="section section--red" id="contacto">
       <div class="container closing">
         <img src="assets/img/logo-icon-white.svg" alt="" class="closing__icon" width="120" height="107">
-        <h2>Tu negocio puede ser el siguiente.</h2>
+        <h2>Tu negocio puede ser <mark class="hl hl--white">el siguiente.</mark></h2>
         <p class="closing__lead">Escríbenos y te decimos cómo comunicar tu negocio para que la gente hable de él.</p>
         <ul class="closing__checks">
           <li>Inversión en anuncios incluida</li>
@@ -552,12 +575,19 @@
     </div>
   </footer>
 
+  <!-- Ventana del video destacado -->
+  <dialog class="video-modal" id="video-modal" aria-label="Video de Hamburguesas El Gallo">
+    <button class="video-modal__close" id="video-modal-close" type="button" aria-label="Cerrar video">✕</button>
+    <div class="video-modal__frame" id="video-modal-frame"></div>
+    <a class="video-modal__link" id="video-modal-link" href="#" target="_blank" rel="noopener">Ver en TikTok</a>
+  </dialog>
+
   <!-- Botón fijo de WhatsApp: visible en todo momento -->
   <a class="wa-float" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" data-wa="flotante" aria-label="Enviar mensaje por WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>
     <span>Escríbenos por WhatsApp</span>
   </a>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
