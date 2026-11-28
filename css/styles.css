@@ -556,15 +556,29 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
 .plan h3 { font-size: clamp(2rem, 3.5vw, 2.6rem); }
 .plan__for { font-weight: 600; }
 
-.plan__price strong {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3rem, 6vw, 4.2rem);
-  line-height: 1;
-  color: var(--maroon);
+/* Precio general "Desde $2,100" */
+.price-from {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  background: var(--red);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem 1.6rem;
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
-.plan__price span { display: block; font-size: 0.9rem; margin-top: 0.3rem; }
+.price-from strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.price-from span { font-size: 1.05rem; }
 
 .plan__list {
   list-style: none;
@@ -612,8 +626,7 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
 }
 
 .plan--featured { background: var(--red); color: rgba(255, 255, 255, 0.94); }
-.plan--featured h3,
-.plan--featured .plan__price strong { color: var(--white); }
+.plan--featured h3 { color: var(--white); }
 .plan--featured .plan__list li::before { background: var(--white); color: var(--red); }
 
 /* ---------- 7. Preguntas frecuentes ---------- */

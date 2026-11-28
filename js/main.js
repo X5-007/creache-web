@@ -66,13 +66,19 @@ filterButtons.forEach((button) => {
   });
 });
 
-// ---------- Medición para Meta Ads ----------
-// Si el Pixel de Meta está instalado, cada clic en un botón de WhatsApp
-// se registra como "Contact" (y se indica qué botón fue: paquete, flotante, etc.).
+// ---------- Medición de clics a WhatsApp ----------
+// Cada clic en un botón de WhatsApp se registra (indicando qué botón fue:
+// paquete-video, paquete-redes, flotante o cierre) en:
+//  - Google Analytics: evento "clic_whatsapp"
+//  - Meta Pixel (si está instalado): evento "Contact"
 document.querySelectorAll("a[data-wa]").forEach((link) => {
   link.addEventListener("click", () => {
+    const boton = link.dataset.wa;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "clic_whatsapp", { boton });
+    }
     if (typeof window.fbq === "function") {
-      window.fbq("track", "Contact", { content_name: link.dataset.wa });
+      window.fbq("track", "Contact", { content_name: boton });
     }
   });
 });
