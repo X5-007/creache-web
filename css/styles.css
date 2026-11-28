@@ -510,6 +510,10 @@ html:not(.js) mark.hl::before { transform: none; }
   to { opacity: 1; transform: none; }
 }
 
+/* Si se muestra la pantalla de entrada, el inicio espera a que se suba el telón */
+.intro.js .anim { animation-delay: calc(var(--d, 0s) + 1.05s); }
+.intro .hero mark.hl::before { transition-delay: 1.7s; }
+
 /* ---------- Ventana del video ---------- */
 .video-modal {
   width: min(92vw, 400px);

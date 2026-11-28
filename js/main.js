@@ -2,6 +2,16 @@
    CREACHE — Funciones de la página
    ========================================================= */
 
+// ---------- Pantalla de entrada ----------
+// Se puede saltar tocándola y se elimina al terminar para no ocupar memoria.
+const intro = document.getElementById("intro-screen");
+if (intro) {
+  intro.addEventListener("click", () => intro.classList.add("is-skipping"));
+  intro.addEventListener("animationend", (e) => {
+    if (e.target === intro && e.animationName === "introOut") intro.remove();
+  });
+}
+
 // ---------- Sombra del menú al hacer scroll ----------
 const header = document.getElementById("header");
 const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
