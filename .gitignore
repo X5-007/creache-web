@@ -1,0 +1,13 @@
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor (se comparten solo los archivos recomendados)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Varios
+*.log
+node_modules/
