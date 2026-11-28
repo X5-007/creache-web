@@ -109,11 +109,11 @@ if (lowEnd) document.documentElement.classList.add("lite");
 // Títulos, subtítulos y notas de cada sección aparecen con movimiento.
 document.querySelectorAll(".section .eyebrow").forEach((el) => el.classList.add("reveal", "reveal--left"));
 document
-  .querySelectorAll(".section h2, .section__lead, .bridge, .note, .price-from, .faq details, .closing__lead, .closing__checks, .closing__phone")
+  .querySelectorAll(".section h2, .section__lead, .note, .price-from, .faq details, .closing__lead, .closing__checks, .closing__phone")
   .forEach((el) => el.classList.add("reveal"));
 
 // Los elementos de una misma lista aparecen uno tras otro (efecto cascada)
-document.querySelectorAll(".pains, .stats, .steps, .plans, .faq, .mini-cases").forEach((list) => {
+document.querySelectorAll(".stats, .steps, .plans, .faq, .mini-cases").forEach((list) => {
   [...list.children].forEach((child, i) => child.style.setProperty("--i", i));
 });
 
