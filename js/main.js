@@ -2,27 +2,6 @@
    CREACHE — Funciones de la página
    ========================================================= */
 
-// Número de WhatsApp con código de país (52 = México), sin espacios ni signos.
-const WHATSAPP_NUMBER = "523123035923";
-
-// ---------- Menú móvil ----------
-const navToggle = document.getElementById("nav-toggle");
-const nav = document.getElementById("nav");
-
-function setMenu(open) {
-  nav.classList.toggle("is-open", open);
-  navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-}
-
-navToggle.addEventListener("click", () => {
-  setMenu(!nav.classList.contains("is-open"));
-});
-
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenu(false));
-});
-
 // ---------- Sombra del encabezado al hacer scroll ----------
 const header = document.getElementById("header");
 const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
@@ -49,13 +28,24 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-// ---------- Filtro del portafolio ----------
-const filterButtons = document.querySelectorAll(".filter");
-const portfolioItems = document.querySelectorAll("#portafolio [data-category]");
+// ---------- Portafolio: "Ver más casos" y filtro ----------
+const portfolio = document.getElementById("portafolio");
+const moreButton = document.getElementById("more-cases");
+
+function showAllCases() {
+  portfolio.classList.add("show-all");
+  moreButton.setAttribute("aria-expanded", "true");
+}
+
+moreButton.addEventListener("click", showAllCases);
+
+const filterButtons = portfolio.querySelectorAll(".filter");
+const portfolioItems = portfolio.querySelectorAll("[data-category]");
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
+    if (filter !== "todos") showAllCases();
 
     filterButtons.forEach((b) => {
       const active = b === button;
@@ -70,32 +60,21 @@ filterButtons.forEach((button) => {
     });
 
     // Oculta el bloque de casos cortos si no queda ninguno visible
-    const mini = document.querySelector(".mini-cases");
-    if (mini) {
-      const anyVisible = mini.querySelector("[data-category]:not(.is-hidden)");
-      mini.classList.toggle("is-hidden", !anyVisible);
-    }
+    const mini = portfolio.querySelector(".mini-cases");
+    const anyVisible = mini.querySelector("[data-category]:not(.is-hidden)");
+    mini.classList.toggle("is-hidden", !anyVisible);
   });
 });
 
-// ---------- Formulario → WhatsApp ----------
-const form = document.getElementById("contact-form");
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const nombre = data.get("nombre").trim();
-  const negocio = data.get("negocio").trim();
-  const mensaje = data.get("mensaje").trim();
-
-  const text =
-    `Hola Creache, soy ${nombre}` +
-    (negocio ? ` de ${negocio}` : "") +
-    `.\n\n${mensaje}`;
-
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener");
-  form.reset();
+// ---------- Medición para Meta Ads ----------
+// Si el Pixel de Meta está instalado, cada clic en un botón de WhatsApp
+// se registra como "Contact" (y se indica qué botón fue: paquete, flotante, etc.).
+document.querySelectorAll("a[data-wa]").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Contact", { content_name: link.dataset.wa });
+    }
+  });
 });
 
 // ---------- Año actual en el pie de página ----------

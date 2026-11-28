@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Creache | Videos y marketing para negocios en Colima</title>
-  <meta name="description" content="Creache es un estudio creativo de marketing disruptivo en Colima. Grabamos, editamos y lanzamos videos para tu negocio: +9.8 millones de vistas y +30 negocios confían en nosotros.">
+  <title>Creache | Videos que venden para negocios en Colima</title>
+  <meta name="description" content="Grabamos, editamos y lanzamos videos para tu negocio con campaña en Meta Ads incluida. Paquetes desde $2,100 MXN. +9.8 millones de vistas y +30 negocios en Colima.">
   <link rel="canonical" href="https://creachemarketing.com/">
   <meta name="theme-color" content="#b01229">
 
-  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, anuncios) -->
   <meta property="og:title" content="Creache | Videos con alma que venden">
-  <meta property="og:description" content="Estudio creativo · Marketing disruptivo. +9.8 M de vistas y +30 negocios en todo Colima.">
+  <meta property="og:description" content="Videos para tu negocio con campaña en Meta Ads incluida. Desde $2,100 MXN · Todo el estado de Colima.">
   <meta property="og:url" content="https://creachemarketing.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
@@ -27,19 +27,28 @@
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
 
+  <!-- =========================================================
+       META PIXEL (para medir resultados de tus anuncios)
+       Cuando tengas tu Pixel, pega aquí el código que te da Meta
+       (Administrador de eventos → Conectar datos → Web).
+       La página ya envía el evento "Contact" cada vez que alguien
+       toca un botón de WhatsApp.
+       ========================================================= -->
+
   <!-- Datos del negocio para Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Creache",
-    "description": "Estudio creativo y marketing disruptivo: videos para redes sociales y campañas en Meta Ads para negocios.",
+    "description": "Estudio creativo y marketing disruptivo: videos para redes sociales y campañas en Meta Ads para negocios en Colima.",
     "url": "https://creachemarketing.com/",
     "logo": "https://creachemarketing.com/assets/img/favicon.svg",
     "image": "https://creachemarketing.com/assets/img/og-image.png",
     "telephone": "+52 312 303 5923",
     "email": "pablokhuer@gmail.com",
     "areaServed": { "@type": "State", "name": "Colima" },
+    "priceRange": "$2,100 - $3,500 MXN",
     "sameAs": [
       "https://www.instagram.com/pabloachee",
       "https://www.facebook.com/share/1FcT35bm6c/"
@@ -49,53 +58,51 @@
 </head>
 <body>
 
-  <!-- ===== ENCABEZADO ===== -->
+  <!-- Ícono de WhatsApp (se reutiliza en todos los botones) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-wa" viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.8C5.2 10 10 5.3 16 5.3s10.8 4.7 10.8 10.5S22 26.4 16 26.4Zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></symbol>
+  </svg>
+
+  <!-- ===== ENCABEZADO (sin menú: el visitante solo tiene un camino) ===== -->
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#inicio" class="brand" aria-label="Creache, ir al inicio">
         <img src="assets/img/logo-icon-maroon.svg" alt="" class="brand__icon" width="40" height="36">
         <img src="assets/img/logo-word-maroon.svg" alt="Creache" class="brand__word" width="120" height="32">
       </a>
-
-      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav" id="nav">
-        <a href="#resultados">Resultados</a>
-        <a href="#portafolio">Portafolio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#paquetes">Paquetes</a>
-        <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20quiero%20informaci%C3%B3n" class="btn btn--small" target="_blank" rel="noopener">WhatsApp</a>
-      </nav>
+      <a href="#paquetes" class="btn btn--small">Ver precios</a>
     </div>
   </header>
 
   <main>
-    <!-- ===== INICIO / HERO ===== -->
+    <!-- ===== 1. GANCHO ===== -->
     <section class="hero" id="inicio">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow eyebrow--light">Estudio creativo · Marketing disruptivo</p>
+          <p class="eyebrow eyebrow--light">Para negocios en todo el estado de Colima</p>
           <h1>Videos con alma<br>que venden.</h1>
           <p class="hero__lead">
-            Grabamos, editamos y lanzamos el contenido de tu negocio para que la gente
-            hable de él. Atendemos <strong>todo el estado de Colima</strong>.
+            Grabamos, editamos y lanzamos videos de tu negocio
+            <strong>con campaña en Meta Ads incluida</strong>. Tú solo atiendes a los clientes que lleguen.
           </p>
           <div class="hero__actions">
-            <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20quiero%20que%20mi%20negocio%20sea%20el%20siguiente" class="btn btn--white" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-            <a href="#portafolio" class="btn btn--outline-light">Ver portafolio</a>
+            <a href="#paquetes" class="btn btn--white">Ver paquetes y precios</a>
+            <a href="#portafolio" class="btn btn--outline-light">Ver resultados</a>
           </div>
-          <p class="hero__proof"><strong>+9.8 M</strong> de vistas · <strong>+30</strong> negocios confían en nosotros</p>
+          <ul class="hero__proof">
+            <li><strong>+9.8 M</strong> de vistas</li>
+            <li><strong>+30</strong> negocios</li>
+            <li>Desde <strong>$2,100</strong> MXN</li>
+          </ul>
         </div>
 
         <div class="hero__collage" aria-hidden="true">
           <figure class="collage-card collage-card--1">
-            <img src="assets/img/portafolio/gallo-1.jpg" alt="" width="426" height="592">
+            <img src="assets/img/portafolio/gallo-1.jpg" alt="" width="540" height="780">
             <span class="views">6 M</span>
           </figure>
           <figure class="collage-card collage-card--2">
-            <img src="assets/img/portafolio/myparfum-2.jpg" alt="" width="429" height="596">
+            <img src="assets/img/portafolio/myparfum-2.jpg" alt="" width="540" height="780">
             <span class="views">62.1 K</span>
           </figure>
           <figure class="collage-card collage-card--3">
@@ -106,8 +113,28 @@
       </div>
     </section>
 
-    <!-- ===== RESULTADOS ===== -->
-    <section class="section" id="resultados">
+    <!-- ===== 2. PROBLEMA ===== -->
+    <section class="section" id="problema">
+      <div class="container">
+        <p class="eyebrow">¿Te suena?</p>
+        <h2>Tu negocio es bueno,<br>pero nadie se entera.</h2>
+
+        <ul class="pains">
+          <li class="pain reveal"><span class="pain__x" aria-hidden="true">✕</span>Subes videos y no pasan de 200 vistas.</li>
+          <li class="pain reveal"><span class="pain__x" aria-hidden="true">✕</span>No tienes tiempo de grabar, editar y además contestar mensajes.</li>
+          <li class="pain reveal"><span class="pain__x" aria-hidden="true">✕</span>Ya pagaste anuncios y no llegó ni un cliente.</li>
+          <li class="pain reveal"><span class="pain__x" aria-hidden="true">✕</span>Tu competencia sale en TikTok y Facebook, y tú no.</li>
+        </ul>
+
+        <p class="bridge reveal">
+          <strong>Nosotros nos encargamos de todo:</strong> guion, grabación, edición y la campaña pagada
+          para que tu video llegue a la gente de tu zona.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 3. PRUEBA: RESULTADOS ===== -->
+    <section class="section section--white" id="resultados">
       <div class="container">
         <p class="eyebrow">En números</p>
         <h2>Resultados reales,<br>no promesas.</h2>
@@ -134,10 +161,11 @@
       </div>
     </section>
 
-    <!-- ===== PORTAFOLIO =====
+    <!-- ===== 4. PRUEBA: PORTAFOLIO =====
          Para agregar un caso nuevo: copia un bloque <article class="case">,
          cambia textos, enlaces e imágenes, y pon su categoría en data-category
-         (restaurante, producto o servicio). -->
+         (restaurante, producto o servicio).
+         Los casos con la clase "is-extra" se muestran al tocar "Ver más casos". -->
     <section class="section section--dark" id="portafolio">
       <div class="container">
         <p class="eyebrow eyebrow--light">Portafolio</p>
@@ -164,31 +192,66 @@
           </div>
           <div class="videos">
             <a class="video" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589730404617479" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/gallo-1.jpg" alt="Video de Hamburguesas El Gallo con 6 millones de vistas" loading="lazy" width="426" height="592">
+              <img src="assets/img/portafolio/gallo-1.jpg" alt="Video de Hamburguesas El Gallo con 6 millones de vistas" loading="lazy" width="540" height="780">
               <span class="views">6 M</span>
             </a>
             <a class="video" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589398857567496" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/gallo-2.jpg" alt="Video de Hamburguesas El Gallo con 2 millones de vistas" loading="lazy" width="420" height="584">
+              <img src="assets/img/portafolio/gallo-2.jpg" alt="Video de Hamburguesas El Gallo con 2 millones de vistas" loading="lazy" width="540" height="780">
               <span class="views">2 M</span>
             </a>
           </div>
         </article>
 
-        <article class="case reveal" data-category="restaurante">
+        <article class="case reveal" data-category="producto">
           <div class="case__info">
-            <div class="tags"><span class="tag">Restaurante</span><span class="tag tag--alt">TikTok</span></div>
-            <h3>Hamburguesas El Gallito</h3>
-            <p>Videos con el dueño al frente: cercanos, rápidos y con antojo.</p>
-            <p class="case__total"><strong>+699 K</strong> vistas · 10 K seguidores</p>
+            <div class="tags"><span class="tag">Producto</span><span class="tag tag--alt">TikTok</span></div>
+            <h3>MyParfum</h3>
+            <p>Perfumes originales en Tecomán. Cuatro videos, cuatro veces arriba de 48 mil vistas.</p>
+            <p class="case__total"><strong>+247 K</strong> vistas · 140.7 K me gusta</p>
           </div>
           <div class="videos">
-            <a class="video" href="https://www.tiktok.com/@hamburguesaselgallito01/video/7671412494237207826" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/gallito-1.jpg" alt="Video de Hamburguesas El Gallito" loading="lazy" width="431" height="598">
-              <span class="views">531.7 K</span>
+            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7656493909622787344" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/myparfum-1.jpg" alt="Video de MyParfum" loading="lazy" width="425" height="590">
+              <span class="views">86 K</span>
             </a>
-            <a class="video" href="https://www.tiktok.com/@hamburguesaselgallito01/video/7667108264630308114" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/gallito-2.jpg" alt="Video de Hamburguesas El Gallito" loading="lazy" width="440" height="611">
-              <span class="views">167.5 K</span>
+            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7672132832617041153" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/myparfum-2.jpg" alt="Video de MyParfum" loading="lazy" width="540" height="780">
+              <span class="views">62.1 K</span>
+            </a>
+            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7659131015151062288" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/myparfum-3.jpg" alt="Video de MyParfum" loading="lazy" width="424" height="587">
+              <span class="views">50.8 K</span>
+            </a>
+            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7677770411840507137" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/myparfum-4.jpg" alt="Video de MyParfum" loading="lazy" width="540" height="780">
+              <span class="views">48.5 K</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="case reveal" data-category="servicio">
+          <div class="case__info">
+            <div class="tags"><span class="tag">Marca personal</span><span class="tag tag--alt">TikTok</span></div>
+            <h3>Damián Torres · Coach</h3>
+            <p>Marca personal de un coach fitness en Colima: cuatro videos, todos arriba de 38 mil vistas.</p>
+            <p class="case__total"><strong>+205 K</strong> vistas</p>
+          </div>
+          <div class="videos">
+            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7678052690076749076" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/damian-1.jpg" alt="Video de Damián Torres" loading="lazy" width="540" height="780">
+              <span class="views">66.3 K</span>
+            </a>
+            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7688905699195161857" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/damian-2.jpg" alt="Video de Damián Torres" loading="lazy" width="540" height="780">
+              <span class="views">55.7 K</span>
+            </a>
+            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7678587070218194197" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/damian-3.jpg" alt="Video de Damián Torres" loading="lazy" width="540" height="780">
+              <span class="views">45.2 K</span>
+            </a>
+            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7680992130294172949" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/damian-4.jpg" alt="Video de Damián Torres" loading="lazy" width="540" height="780">
+              <span class="views">38 K</span>
             </a>
           </div>
         </article>
@@ -216,7 +279,27 @@
           </div>
         </article>
 
-        <article class="case reveal" data-category="restaurante">
+        <!-- ===== Casos extra (aparecen con "Ver más casos") ===== -->
+        <article class="case is-extra reveal" data-category="restaurante">
+          <div class="case__info">
+            <div class="tags"><span class="tag">Restaurante</span><span class="tag tag--alt">TikTok</span></div>
+            <h3>Hamburguesas El Gallito</h3>
+            <p>Videos con el dueño al frente: cercanos, rápidos y con antojo.</p>
+            <p class="case__total"><strong>+699 K</strong> vistas · 10 K seguidores</p>
+          </div>
+          <div class="videos">
+            <a class="video" href="https://www.tiktok.com/@hamburguesaselgallito01/video/7671412494237207826" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/gallito-1.jpg" alt="Video de Hamburguesas El Gallito" loading="lazy" width="431" height="598">
+              <span class="views">531.7 K</span>
+            </a>
+            <a class="video" href="https://www.tiktok.com/@hamburguesaselgallito01/video/7667108264630308114" target="_blank" rel="noopener">
+              <img src="assets/img/portafolio/gallito-2.jpg" alt="Video de Hamburguesas El Gallito" loading="lazy" width="540" height="780">
+              <span class="views">167.5 K</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="case is-extra reveal" data-category="restaurante">
           <div class="case__info">
             <div class="tags"><span class="tag">Restaurante</span><span class="tag tag--alt">Facebook</span></div>
             <h3>Del Marvin</h3>
@@ -239,78 +322,23 @@
           </div>
         </article>
 
-        <article class="case reveal" data-category="restaurante">
+        <!-- Ejemplos sin enlace: se muestran más pequeños para que no se vean pixeleados -->
+        <article class="case is-extra reveal" data-category="restaurante">
           <div class="case__info">
-            <div class="tags"><span class="tag">Restaurante</span><span class="tag tag--alt">TikTok</span></div>
+            <div class="tags"><span class="tag">Restaurante</span><span class="tag tag--alt">Ejemplo</span></div>
             <h3>Pollería El Marinero</h3>
             <p>Contenido constante para una pollería de barrio: vistas en cada publicación.</p>
             <p class="case__total"><strong>+93 K</strong> vistas</p>
           </div>
-          <!-- TODO: agrega los enlaces de estos videos cambiando <div class="video"> por <a class="video" href="..."> -->
-          <div class="videos">
-            <div class="video"><img src="assets/img/portafolio/marinero-1.jpg" alt="Video de Pollería El Marinero" loading="lazy" width="305" height="422"><span class="views">26.2 K</span></div>
-            <div class="video"><img src="assets/img/portafolio/marinero-2.jpg" alt="Video de Pollería El Marinero" loading="lazy" width="305" height="423"><span class="views">24.8 K</span></div>
-            <div class="video"><img src="assets/img/portafolio/marinero-3.jpg" alt="Video de Pollería El Marinero" loading="lazy" width="304" height="421"><span class="views">19.9 K</span></div>
-            <div class="video"><img src="assets/img/portafolio/marinero-4.jpg" alt="Video de Pollería El Marinero" loading="lazy" width="304" height="421"><span class="views">9.4 K</span></div>
+          <div class="videos videos--small">
+            <div class="video"><img src="assets/img/portafolio/marinero-1.jpg" alt="Ejemplo de video de Pollería El Marinero" loading="lazy" width="305" height="422"><span class="views">26.2 K</span></div>
+            <div class="video"><img src="assets/img/portafolio/marinero-2.jpg" alt="Ejemplo de video de Pollería El Marinero" loading="lazy" width="305" height="423"><span class="views">24.8 K</span></div>
+            <div class="video"><img src="assets/img/portafolio/marinero-3.jpg" alt="Ejemplo de video de Pollería El Marinero" loading="lazy" width="304" height="421"><span class="views">19.9 K</span></div>
+            <div class="video"><img src="assets/img/portafolio/marinero-4.jpg" alt="Ejemplo de video de Pollería El Marinero" loading="lazy" width="304" height="421"><span class="views">9.4 K</span></div>
           </div>
         </article>
 
-        <article class="case reveal" data-category="producto">
-          <div class="case__info">
-            <div class="tags"><span class="tag">Producto</span><span class="tag tag--alt">TikTok</span></div>
-            <h3>MyParfum</h3>
-            <p>Perfumes originales en Tecomán. Cuatro videos, cuatro veces arriba de 48 mil vistas.</p>
-            <p class="case__total"><strong>+247 K</strong> vistas · 140.7 K me gusta</p>
-          </div>
-          <div class="videos">
-            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7656493909622787344" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/myparfum-1.jpg" alt="Video de MyParfum" loading="lazy" width="425" height="590">
-              <span class="views">86 K</span>
-            </a>
-            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7672132832617041153" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/myparfum-2.jpg" alt="Video de MyParfum" loading="lazy" width="429" height="596">
-              <span class="views">62.1 K</span>
-            </a>
-            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7659131015151062288" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/myparfum-3.jpg" alt="Video de MyParfum" loading="lazy" width="424" height="587">
-              <span class="views">50.8 K</span>
-            </a>
-            <a class="video" href="https://www.tiktok.com/@myparfum.tecoman/video/7677770411840507137" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/myparfum-4.jpg" alt="Video de MyParfum" loading="lazy" width="455" height="632">
-              <span class="views">48.5 K</span>
-            </a>
-          </div>
-        </article>
-
-        <article class="case reveal" data-category="servicio">
-          <div class="case__info">
-            <div class="tags"><span class="tag">Marca personal</span><span class="tag tag--alt">TikTok</span></div>
-            <h3>Damián Torres · Coach</h3>
-            <p>Marca personal de un coach fitness en Colima: cuatro videos, todos arriba de 38 mil vistas.</p>
-            <p class="case__total"><strong>+205 K</strong> vistas</p>
-          </div>
-          <div class="videos">
-            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7678052690076749076" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/damian-1.jpg" alt="Video de Damián Torres" loading="lazy" width="420" height="582">
-              <span class="views">66.3 K</span>
-            </a>
-            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7688905699195161857" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/damian-2.jpg" alt="Video de Damián Torres" loading="lazy" width="415" height="577">
-              <span class="views">55.7 K</span>
-            </a>
-            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7678587070218194197" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/damian-3.jpg" alt="Video de Damián Torres" loading="lazy" width="426" height="591">
-              <span class="views">45.2 K</span>
-            </a>
-            <a class="video" href="https://www.tiktok.com/@damian.torres2008/video/7680992130294172949" target="_blank" rel="noopener">
-              <img src="assets/img/portafolio/damian-4.jpg" alt="Video de Damián Torres" loading="lazy" width="417" height="579">
-              <span class="views">38 K</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Casos cortos -->
-        <div class="mini-cases">
+        <div class="mini-cases is-extra">
           <div class="mini-case reveal" data-category="servicio">
             <a class="video" href="https://www.tiktok.com/@blingbling_studi0/video/7651117966943063316" target="_blank" rel="noopener">
               <img src="assets/img/portafolio/blingbling.jpg" alt="Video de Bling Bling Studio" loading="lazy" width="432" height="600">
@@ -335,102 +363,31 @@
             <p>Escuela de música · Facebook</p>
           </div>
           <div class="mini-case reveal" data-category="producto">
-            <!-- TODO: agrega el enlace del video cambiando <div class="video"> por <a class="video" href="..."> -->
             <div class="video">
-              <img src="assets/img/portafolio/chamarras.jpg" alt="Video de chamarras de temporada" loading="lazy" width="421" height="583">
+              <img src="assets/img/portafolio/chamarras.jpg" alt="Ejemplo de video de chamarras de temporada" loading="lazy" width="421" height="583">
               <span class="views">17.4 K</span>
             </div>
             <h3>Chamarras</h3>
-            <p>Producto de temporada · TikTok</p>
+            <p>Producto de temporada · Ejemplo</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SERVICIOS ===== -->
-    <section class="section" id="servicios">
-      <div class="container">
-        <p class="eyebrow">Servicios</p>
-        <h2>Lo que hacemos por tu negocio</h2>
-
-        <div class="services">
-          <article class="service reveal">
-            <h3>Grabación profesional</h3>
-            <p>Vamos a tu negocio con equipo de cámara y un guion listo para grabar.</p>
-          </article>
-          <article class="service reveal">
-            <h3>Edición de video</h3>
-            <p>Efectos, cortes y postproducción: listo para subir y hecho para retener.</p>
-          </article>
-          <article class="service reveal">
-            <h3>Campañas en Meta Ads</h3>
-            <p>Configuración, segmentación y publicación de tu campaña en Facebook e Instagram.</p>
-          </article>
-          <article class="service reveal">
-            <h3>Manejo de redes</h3>
-            <p>Publicación diaria de contenido para que tu negocio nunca desaparezca del feed.</p>
-          </article>
-          <article class="service reveal">
-            <h3>Mensajes y comentarios</h3>
-            <p>Respondemos a tus clientes en redes para que ninguna venta se quede en visto.</p>
-          </article>
-          <article class="service reveal">
-            <h3>Fotografía del negocio</h3>
-            <p>Sesión profesional de tu negocio y productos para publicar en redes.</p>
-          </article>
+        <div class="more">
+          <button class="btn btn--outline-light" id="more-cases" aria-expanded="false">Ver más casos</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== PAQUETES ===== -->
-    <section class="section section--pink" id="paquetes">
-      <div class="container">
-        <p class="eyebrow">Paquetes</p>
-        <h2>Inversión clara, sin sorpresas</h2>
-
-        <div class="plans">
-          <article class="plan reveal">
-            <div class="tags"><span class="tag">Video</span><span class="tag tag--alt">Meta Ads</span></div>
-            <h3>Video + campaña</h3>
-            <p class="plan__price"><strong>$2,100</strong> <span>MXN · por proyecto</span></p>
-            <ul class="plan__list">
-              <li>Grabación profesional con equipo de cámara</li>
-              <li>Traslado a la locación de grabación</li>
-              <li>Edición y postproducción</li>
-              <li>Campaña en Meta Ads: configuración, segmentación y publicación</li>
-            </ul>
-            <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20me%20interesa%20el%20paquete%20Video%20%2B%20campa%C3%B1a" class="btn" target="_blank" rel="noopener">Lo quiero</a>
-          </article>
-
-          <article class="plan plan--featured reveal">
-            <div class="tags"><span class="tag tag--white">Redes sociales</span><span class="tag tag--alt">Quincenal</span></div>
-            <h3>Manejo de redes</h3>
-            <p class="plan__price"><strong>$3,500</strong> <span>MXN · por quincena</span></p>
-            <ul class="plan__list">
-              <li>Grabación profesional y traslado incluidos</li>
-              <li>Edición de video</li>
-              <li>Publicación diaria en tus redes</li>
-              <li>Respuesta a mensajes y comentarios</li>
-              <li>Fotografía del negocio</li>
-              <li>Campaña en Meta Ads</li>
-            </ul>
-            <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20me%20interesa%20el%20paquete%20de%20Manejo%20de%20redes" class="btn btn--white" target="_blank" rel="noopener">Lo quiero</a>
-          </article>
-        </div>
-        <p class="note">Precios en pesos mexicanos (MXN). ¿Necesitas algo distinto? Escríbenos y armamos una cotización a tu medida.</p>
-      </div>
-    </section>
-
-    <!-- ===== PROCESO ===== -->
+    <!-- ===== 5. CÓMO FUNCIONA ===== -->
     <section class="section" id="proceso">
       <div class="container">
-        <p class="eyebrow">Nuestro proceso</p>
-        <h2>Cómo lo hacemos</h2>
+        <p class="eyebrow">Así trabajamos</p>
+        <h2>Tú no haces nada.<br>Nosotros todo.</h2>
 
         <ol class="steps">
           <li class="step step--red reveal">
             <span class="step__num">01</span>
-            <div><h3>Grabamos</h3><p>Equipo profesional + guion listo.</p></div>
+            <div><h3>Grabamos</h3><p>Vamos a tu negocio con equipo profesional y guion listo.</p></div>
             <svg class="step__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z"/></svg>
           </li>
           <li class="step step--dark reveal">
@@ -445,46 +402,120 @@
           </li>
           <li class="step step--red reveal">
             <span class="step__num">04</span>
-            <div><h3>Lo lanzamos</h3><p>Subimos + campaña pagada en Facebook.</p></div>
+            <div><h3>Lo lanzamos</h3><p>Lo subimos y activamos la campaña pagada en Facebook.</p></div>
             <svg class="step__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v18l-6-4H9v4H6v-4H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h10l6-4Z"/></svg>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ===== CONTACTO ===== -->
-    <section class="section section--red" id="contacto">
-      <div class="container contact">
-        <div class="contact__text">
-          <img src="assets/img/logo-icon-white.svg" alt="" class="contact__icon" width="120" height="107">
-          <h2>Tu negocio puede ser el siguiente.</h2>
-          <p>Escríbenos y te decimos cómo comunicar tu negocio para que la gente hable de él. Atendemos <strong>todo el estado de Colima</strong>.</p>
+    <!-- ===== 6. OFERTA: PAQUETES ===== -->
+    <section class="section section--white" id="paquetes">
+      <div class="container">
+        <p class="eyebrow">Paquetes</p>
+        <h2>Elige tu paquete</h2>
+        <p class="section__lead">Precios claros. <strong>La inversión en anuncios ya va incluida</strong>: no hay costos escondidos.</p>
 
-          <ul class="contact__links">
-            <li><a href="https://wa.me/523123035923" target="_blank" rel="noopener">WhatsApp · 312 303 5923</a></li>
-            <li><a href="mailto:pablokhuer@gmail.com">pablokhuer@gmail.com</a></li>
-            <li><a href="https://www.instagram.com/pabloachee" target="_blank" rel="noopener">Instagram · @pabloachee</a></li>
-            <li><a href="https://www.facebook.com/share/1FcT35bm6c/" target="_blank" rel="noopener">Facebook</a></li>
-          </ul>
+        <div class="plans">
+          <article class="plan reveal">
+            <div class="tags"><span class="tag">Video</span><span class="tag tag--alt">Meta Ads</span></div>
+            <h3>Video + campaña</h3>
+            <p class="plan__for">Ideal para lanzar una promoción, un producto nuevo o probar con un primer video.</p>
+            <p class="plan__price"><strong>$2,100</strong> <span>MXN · por proyecto</span></p>
+            <ul class="plan__list">
+              <li>Guion y grabación profesional con equipo de cámara</li>
+              <li>Traslado a tu negocio incluido</li>
+              <li>Edición y postproducción</li>
+              <li>Campaña en Meta Ads: configuración, segmentación y publicación</li>
+              <li><strong>Inversión en anuncios incluida</strong></li>
+            </ul>
+            <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20paquete%20Video%20%2B%20campa%C3%B1a%20(%242%2C100%20MXN)" class="btn" target="_blank" rel="noopener" data-wa="paquete-video">
+              <svg class="btn__icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>
+              Quiero este paquete
+            </a>
+          </article>
+
+          <article class="plan plan--featured reveal">
+            <span class="plan__badge">Más completo</span>
+            <div class="tags"><span class="tag tag--white">Redes sociales</span><span class="tag tag--alt">Quincenal</span></div>
+            <h3>Manejo de redes</h3>
+            <p class="plan__for">Ideal si quieres que tu negocio aparezca todos los días y no perder ni un mensaje.</p>
+            <p class="plan__price"><strong>$3,500</strong> <span>MXN · por quincena</span></p>
+            <ul class="plan__list">
+              <li>Grabación profesional y traslado incluidos</li>
+              <li>Edición de video</li>
+              <li>Publicación diaria en tus redes</li>
+              <li>Respuesta a mensajes y comentarios</li>
+              <li>Sesión de fotografía del negocio</li>
+              <li>Campaña en Meta Ads con <strong>inversión incluida</strong></li>
+            </ul>
+            <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20paquete%20de%20Manejo%20de%20redes%20(%243%2C500%20MXN%20por%20quincena)" class="btn btn--white" target="_blank" rel="noopener" data-wa="paquete-redes">
+              <svg class="btn__icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>
+              Quiero este paquete
+            </a>
+          </article>
         </div>
-
-        <form class="form" id="contact-form">
-          <label>
-            Tu nombre
-            <input type="text" name="nombre" required placeholder="¿Cómo te llamas?" autocomplete="name">
-          </label>
-          <label>
-            Tu negocio
-            <input type="text" name="negocio" placeholder="Nombre y giro de tu negocio" autocomplete="organization">
-          </label>
-          <label>
-            ¿Qué necesitas?
-            <textarea name="mensaje" rows="4" required placeholder="Cuéntanos brevemente qué quieres lograr"></textarea>
-          </label>
-          <button type="submit" class="btn btn--white">Enviar por WhatsApp</button>
-        </form>
+        <p class="note">Precios en pesos mexicanos (MXN). Atendemos todo el estado de Colima.</p>
       </div>
     </section>
+
+    <!-- ===== 7. PREGUNTAS FRECUENTES ===== -->
+    <section class="section" id="preguntas">
+      <div class="container faq-wrap">
+        <div>
+          <p class="eyebrow">Antes de escribirnos</p>
+          <h2>Preguntas frecuentes</h2>
+          <p class="section__lead">¿Tu duda no está aquí? Escríbenos por WhatsApp y te respondemos.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>¿La inversión en anuncios está incluida en el precio?</summary>
+            <p>Sí. Los dos paquetes ya incluyen lo que se invierte en Meta Ads. No pagas nada extra a Facebook.</p>
+          </details>
+          <details>
+            <summary>¿Atienden en mi municipio?</summary>
+            <p>Sí, atendemos todo el estado de Colima y el traslado a tu negocio ya está incluido.</p>
+          </details>
+          <details>
+            <summary>¿Tengo que saber grabar o qué decir?</summary>
+            <p>No. Llevamos el equipo profesional y el guion listo. Nosotros te guiamos durante la grabación.</p>
+          </details>
+          <details>
+            <summary>¿Puedo pedir cambios al video?</summary>
+            <p>Sí. Antes de publicar te mostramos el video: tus ideas las ajustamos o lo dejamos como está.</p>
+          </details>
+          <details>
+            <summary>¿En qué redes se publica?</summary>
+            <p>Trabajamos con TikTok y Facebook, y la campaña pagada se lanza con Meta Ads (Facebook e Instagram).</p>
+          </details>
+          <details>
+            <summary>¿Qué paquete me conviene?</summary>
+            <p><strong>Video + campaña</strong> si quieres empezar con un video para una promoción o producto. <strong>Manejo de redes</strong> si quieres presencia constante, publicaciones diarias y que alguien conteste tus mensajes. Si no estás seguro, escríbenos por WhatsApp y te ayudamos a elegir.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. LLAMADO FINAL → WHATSAPP ===== -->
+    <section class="section section--red" id="contacto">
+      <div class="container closing">
+        <img src="assets/img/logo-icon-white.svg" alt="" class="closing__icon" width="120" height="107">
+        <h2>Tu negocio puede ser el siguiente.</h2>
+        <p class="closing__lead">Escríbenos y te decimos cómo comunicar tu negocio para que la gente hable de él.</p>
+        <ul class="closing__checks">
+          <li>Inversión en anuncios incluida</li>
+          <li>Traslado a tu negocio incluido</li>
+          <li>Todo el estado de Colima</li>
+        </ul>
+        <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20que%20mi%20negocio%20sea%20el%20siguiente" class="btn btn--whatsapp btn--big" target="_blank" rel="noopener" data-wa="cierre">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>
+          Enviar mensaje por WhatsApp
+        </a>
+        <p class="closing__phone">WhatsApp 312 303 5923</p>
+      </div>
+    </section>
+
   </main>
 
   <!-- ===== PIE DE PÁGINA ===== -->
@@ -495,17 +526,18 @@
         <img src="assets/img/logo-word-white.svg" alt="Creache" class="brand__word" width="120" height="32">
       </a>
       <p>Estudio creativo · Marketing disruptivo · Colima, México<br>© <span id="year">2026</span> Creache</p>
+      <!-- TODO: cambia por las cuentas propias de Creache (Instagram y TikTok) -->
       <div class="footer__social">
         <a href="https://www.instagram.com/pabloachee" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/share/1FcT35bm6c/" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://wa.me/523123035923" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <!-- Botón flotante de WhatsApp -->
-  <a class="wa-float" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.8C5.2 10 10 5.3 16 5.3s10.8 4.7 10.8 10.5S22 26.4 16 26.4Zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+  <!-- Botón fijo de WhatsApp: visible en todo momento -->
+  <a class="wa-float" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" data-wa="flotante" aria-label="Enviar mensaje por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>
+    <span>Escríbenos por WhatsApp</span>
   </a>
 
   <script src="js/main.js"></script>

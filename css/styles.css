@@ -12,6 +12,8 @@
   --cream: #fdecec;      /* rosa muy claro: fondos de sección */
   --white: #ffffff;
   --text: #4a1a22;       /* texto de párrafos */
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1da851;
 
   /* Tipografía */
   --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
@@ -98,7 +100,10 @@ strong { font-weight: 800; }
 
 /* ---------- Botones ---------- */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   background: var(--red);
   color: var(--white);
   font-weight: 700;
@@ -122,9 +127,32 @@ strong { font-weight: 800; }
 
 .btn--small { padding: 0.55rem 1.2rem; font-size: 0.9rem; }
 
+/* Botón principal de WhatsApp (el único que abre WhatsApp) */
+.btn--whatsapp {
+  width: 100%;
+  font-size: 1.15rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #06331a;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.btn--whatsapp svg { width: 26px; height: 26px; fill: currentColor; }
+.btn--big { width: auto; font-size: 1.25rem; padding: 1.2rem 2.4rem; }
+.btn__icon { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.btn--whatsapp:hover { background: var(--whatsapp-dark); border-color: var(--whatsapp-dark); color: var(--white); }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.55); }
+  50% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+
 .btn:focus-visible,
 .filter:focus-visible,
-a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+a:focus-visible,
+summary:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 
 /* ---------- Encabezado ---------- */
 .header {
@@ -149,38 +177,10 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 .brand__icon { width: 40px; height: auto; }
 .brand__word { width: 120px; height: auto; }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 1.9rem;
-  font-weight: 600;
-  color: var(--maroon);
-}
-
-.nav a:not(.btn):hover { color: var(--red); }
-
-.nav-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.nav-toggle span {
-  width: 26px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--maroon);
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-/* ---------- Hero ---------- */
+/* ---------- 1. Hero ---------- */
 .hero {
   background: var(--red);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
   padding: 150px 0 100px;
   overflow: hidden;
 }
@@ -201,6 +201,10 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 .hero__proof {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.8rem;
   margin-top: 2.2rem;
   padding-top: 1.2rem;
   border-top: 2px solid rgba(255, 255, 255, 0.35);
@@ -214,7 +218,8 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 
 .collage-card {
   position: absolute;
-  width: 52%;
+  width: 50%;
+  max-width: 270px;
   aspect-ratio: 9 / 13;
   border-radius: var(--radius);
   overflow: hidden;
@@ -235,7 +240,7 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
   bottom: 0;
   padding: 2.5rem 0.75rem 0.6rem;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
   line-height: 1;
   color: var(--white);
   text-transform: uppercase;
@@ -244,10 +249,10 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 
 /* ---------- Secciones ---------- */
 .section { padding: 110px 0; }
+.section--white { background: var(--white); }
 .section--dark { background: var(--maroon); color: rgba(255, 255, 255, 0.85); }
 .section--dark h2 { color: var(--white); }
-.section--pink { background: var(--white); }
-.section--red { background: var(--red); color: rgba(255, 255, 255, 0.9); }
+.section--red { background: var(--red); color: rgba(255, 255, 255, 0.92); }
 .section--red h2 { color: var(--white); }
 
 .section__lead {
@@ -256,7 +261,51 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
   margin-bottom: 2rem;
 }
 
-/* ---------- Resultados ---------- */
+/* ---------- 2. Problema ---------- */
+.pains {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.pain {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.pain__x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.bridge {
+  margin-top: 2rem;
+  padding: 1.6rem 1.8rem;
+  border-left: 6px solid var(--red);
+  background: var(--white);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 1.2rem;
+  max-width: 52rem;
+}
+
+/* ---------- 3. Resultados ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -265,7 +314,7 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 }
 
 .stat {
-  background: var(--white);
+  background: var(--cream);
   border-radius: var(--radius);
   padding: 2rem 1.6rem;
   min-height: 220px;
@@ -290,7 +339,7 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 .stat--dark strong,
 .stat--dark span { color: var(--white); }
 
-/* ---------- Portafolio ---------- */
+/* ---------- 4. Portafolio ---------- */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -369,7 +418,9 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
 .case--featured .tag--alt { background: var(--maroon); }
 .tag--white { background: var(--white); color: var(--red); }
 
-/* Fila de videos: se desliza en celular */
+/* Fila de videos: se desliza en celular.
+   El ancho nunca supera la mitad de la resolución de la imagen
+   para que se vean nítidas en pantallas de alta densidad. */
 .videos {
   display: grid;
   grid-auto-flow: column;
@@ -381,6 +432,8 @@ a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
   padding-bottom: 0.4rem;
   scrollbar-width: thin;
 }
+
+.videos--small { grid-auto-columns: 130px; }
 
 .video {
   position: relative;
@@ -405,12 +458,12 @@ a.video::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b01229' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 26px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b01229' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 24px no-repeat,
     var(--white);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s;
@@ -421,96 +474,23 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
 
 .mini-cases {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 190px));
   gap: 1.5rem;
   padding-top: 2.5rem;
   border-top: 2px solid rgba(255, 255, 255, 0.12);
 }
 
-.mini-case h3 { color: var(--white); font-size: 1.4rem; margin-top: 0.8rem; }
-.mini-case p { font-size: 0.9rem; color: var(--pink); }
+.mini-case h3 { color: var(--white); font-size: 1.3rem; margin-top: 0.8rem; }
+.mini-case p { font-size: 0.85rem; color: var(--pink); }
 
+.more { text-align: center; margin-top: 2.5rem; }
+
+/* "Ver más casos": ocultos hasta que se pulse el botón */
+.js #portafolio:not(.show-all) .is-extra { display: none; }
+#portafolio.show-all .more { display: none; }
 .is-hidden { display: none !important; }
 
-/* ---------- Servicios ---------- */
-.services {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 2.5rem;
-}
-
-.service {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 2rem;
-  border-top: 6px solid var(--red);
-}
-
-.service h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
-
-/* ---------- Paquetes ---------- */
-.plans {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-  align-items: stretch;
-}
-
-.plan {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  background: var(--cream);
-  border-radius: var(--radius);
-  padding: 2.4rem;
-}
-
-.plan h3 { font-size: clamp(2rem, 3.5vw, 2.6rem); }
-
-.plan__price strong {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3rem, 6vw, 4.2rem);
-  line-height: 1;
-  color: var(--maroon);
-}
-
-.plan__price span { display: block; font-size: 0.9rem; margin-top: 0.3rem; }
-
-.plan__list {
-  list-style: none;
-  display: grid;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
-  flex: 1;
-}
-
-.plan__list li {
-  padding-left: 1.6rem;
-  position: relative;
-}
-
-.plan__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: var(--red);
-}
-
-.plan .btn { align-self: flex-start; }
-
-.plan--featured { background: var(--red); color: rgba(255, 255, 255, 0.92); }
-.plan--featured h3,
-.plan--featured .plan__price strong { color: var(--white); }
-.plan--featured .plan__list li::before { background: var(--white); }
-
-/* ---------- Proceso ---------- */
+/* ---------- 5. Proceso ---------- */
 .steps {
   list-style: none;
   display: grid;
@@ -554,69 +534,166 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
 .step--pink .step__num { color: var(--red); }
 .step--pink .step__icon { background: var(--red); fill: var(--white); }
 
-/* ---------- Contacto ---------- */
-.contact {
+/* ---------- 6. Paquetes ---------- */
+.plans {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 4rem;
-  align-items: start;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+  align-items: stretch;
 }
 
-.contact__icon { width: 110px; margin-bottom: 1.5rem; }
-.contact__text h2 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
-.contact__text > p { font-size: 1.15rem; }
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 2.4rem;
+}
 
-.contact__links {
+.plan h3 { font-size: clamp(2rem, 3.5vw, 2.6rem); }
+.plan__for { font-weight: 600; }
+
+.plan__price strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 4.2rem);
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.plan__price span { display: block; font-size: 0.9rem; margin-top: 0.3rem; }
+
+.plan__list {
   list-style: none;
   display: grid;
   gap: 0.6rem;
-  margin-top: 2rem;
-  font-weight: 700;
+  margin-bottom: 1rem;
+  flex: 1;
 }
 
-.contact__links a {
-  display: inline-block;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
-  transition: border-color 0.2s;
+.plan__list li {
+  padding-left: 1.8rem;
+  position: relative;
 }
 
-.contact__links a:hover { border-color: var(--white); }
-
-.form {
+.plan__list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.25rem;
+  height: 1.25rem;
   display: grid;
-  gap: 1.1rem;
-  background: rgba(59, 10, 18, 0.35);
-  padding: 2rem;
-  border-radius: var(--radius);
-}
-
-.form label {
-  display: grid;
-  gap: 0.4rem;
-  font-weight: 700;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--red);
   color: var(--white);
-  font-size: 0.95rem;
 }
 
-.form input,
-.form textarea {
-  font: inherit;
-  font-weight: 400;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  border: 2px solid transparent;
+.plan .btn { align-self: stretch; }
+
+.plan__badge {
+  position: absolute;
+  top: -14px;
+  right: 24px;
+  background: var(--maroon);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+.plan--featured { background: var(--red); color: rgba(255, 255, 255, 0.94); }
+.plan--featured h3,
+.plan--featured .plan__price strong { color: var(--white); }
+.plan--featured .plan__list li::before { background: var(--white); color: var(--red); }
+
+/* ---------- 7. Preguntas frecuentes ---------- */
+.faq-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.faq { display: grid; gap: 0.75rem; }
+
+.faq details {
   background: var(--white);
-  color: var(--maroon);
-  resize: vertical;
+  border-radius: var(--radius-sm);
+  padding: 0 1.4rem;
 }
 
-.form input::placeholder,
-.form textarea::placeholder { color: #9a6d74; }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 2rem 1.15rem 0;
+  font-weight: 700;
+  color: var(--maroon);
+  position: relative;
+}
 
-.form input:focus,
-.form textarea:focus { outline: none; border-color: var(--maroon); }
+.faq summary::-webkit-details-marker { display: none; }
 
-.form .btn { justify-self: start; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--red);
+  transition: transform 0.2s;
+}
+
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding-bottom: 1.2rem; }
+
+/* ---------- 8. Llamado final ---------- */
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.closing__icon { width: 110px; margin-bottom: 1.5rem; }
+.closing h2 { font-size: clamp(2.8rem, 7vw, 5.2rem); max-width: 14ch; }
+.closing__lead { font-size: 1.2rem; max-width: 36rem; }
+
+.closing__checks {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.6rem;
+  margin: 1.8rem 0 2.2rem;
+  font-weight: 700;
+}
+
+.closing__checks li::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+.closing__phone { margin-top: 1rem; font-weight: 600; opacity: 0.85; }
 
 /* ---------- Pie de página ---------- */
 .footer {
@@ -634,27 +711,30 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
   gap: 1.5rem;
 }
 
-.footer__social { display: flex; gap: 1.25rem; font-weight: 600; margin-right: 70px; } /* deja espacio al botón flotante */
+.footer__social { display: flex; gap: 1.25rem; font-weight: 600; }
 .footer__social a:hover { color: var(--white); }
 
-/* ---------- Botón flotante de WhatsApp ---------- */
+/* ---------- Botón fijo de WhatsApp (siempre visible) ---------- */
 .wa-float {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 90;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #25d366;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--whatsapp);
+  color: #06331a;
+  font-weight: 800;
+  padding: 0.8rem 1.4rem 0.8rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: pulse 2.6s ease-in-out infinite;
+  transition: transform 0.2s, background 0.2s;
 }
 
-.wa-float svg { width: 34px; height: 34px; fill: var(--white); }
-.wa-float:hover { transform: scale(1.08); }
+.wa-float svg { width: 30px; height: 30px; fill: currentColor; flex: none; }
+.wa-float:hover { background: var(--whatsapp-dark); color: var(--white); transform: translateY(-2px); }
 
 /* ---------- Animación al hacer scroll ---------- */
 .js .reveal {
@@ -668,6 +748,8 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn--whatsapp,
+  .wa-float { animation: none; }
 }
 
 /* =========================================================
@@ -678,47 +760,28 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
   .hero__collage { height: 380px; max-width: 460px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .case { grid-template-columns: 1fr; gap: 1.5rem; }
-  .services { grid-template-columns: repeat(2, 1fr); }
-  .mini-cases { grid-template-columns: repeat(2, 1fr); }
-  .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+  .faq-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
 @media (max-width: 760px) {
-  .nav-toggle { display: flex; }
-
-  .nav {
-    position: absolute;
-    top: 74px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.5rem 20px 2rem;
-    background: var(--cream);
-    box-shadow: 0 10px 20px rgba(59, 10, 18, 0.12);
-    display: none;
-  }
-
-  .nav.is-open { display: flex; }
-
-  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
   .section { padding: 76px 0; }
   .hero { padding: 120px 0 70px; }
   .hero__collage { height: 300px; }
-  .stat { min-height: 170px; padding: 1.4rem; }
-  .services,
+  .pains,
   .plans { grid-template-columns: 1fr; }
+  .stat { min-height: 170px; padding: 1.4rem; }
   .case--featured { padding: 1.6rem; }
   .videos,
-  .case--featured .videos { grid-auto-columns: 44%; }
+  .case--featured .videos { grid-auto-columns: 42%; }
+  .videos--small { grid-auto-columns: 38%; }
+  .mini-cases { grid-template-columns: repeat(2, 1fr); }
   .step { grid-template-columns: auto 1fr; padding: 1.3rem 1.4rem; }
   .step__icon { display: none; }
   .plan { padding: 1.8rem; }
-  .form { padding: 1.4rem; }
+
+  /* En celular el botón de WhatsApp ocupa todo el ancho */
+  .wa-float { left: 16px; right: 16px; bottom: 14px; justify-content: center; padding: 0.85rem 1rem; }
+  .footer { padding-bottom: 6rem; }
 }
 
 @media (max-width: 420px) {
