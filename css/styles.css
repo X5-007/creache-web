@@ -223,71 +223,36 @@ summary:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
   transform: translateX(-50%);
 }
 
-/* "Precios": mismo estilo y mismo texto que el botón del inicio (blanco, letra roja) */
 .nav-cta {
   flex: none;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.55rem 1.2rem;
+  gap: 0.6rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.1rem;
   border-radius: 999px;
-  background: var(--white);
-  color: var(--red);
+  background: var(--red);
+  color: var(--white);
   font-weight: 700;
   font-size: 0.92rem;
-  white-space: nowrap;
   transition: background 0.2s;
 }
 
-.nav-cta:hover { background: var(--cream); }
+.nav-cta:hover { background: var(--red-dark); }
 
-/* Los dos botones del menú van juntos a la derecha */
-.nav-actions {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.nav-cta__arrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--red);
+  font-weight: 800;
+  transition: transform 0.2s;
 }
 
-/* "Resultados": mismo estilo y texto que en el inicio (borde blanco) */
-.nav-cta--ghost {
-  padding: 0.45rem 1.1rem;
-  background: transparent;
-  color: var(--white);
-  border: 2px solid rgba(255, 255, 255, 0.7);
-}
-
-.nav-cta--ghost:hover { background: var(--white); color: var(--red); border-color: var(--white); }
-
-/* En computadora, los enlaces que ya cubren los botones se ocultan */
-@media (min-width: 1001px) {
-  .nav__dup { display: none; }
-}
-
-/* ---------- Logo y botón que "vuelan" del inicio al menú ----------
-   Al cargar, el logo pequeño y el botón del menú están ocultos; el
-   JavaScript los muestra cuando llegan las piezas grandes del inicio. */
-.js .header .brand,
-.js .header .nav-cta { opacity: 0; pointer-events: none; }
-
-.hero__icon,
-.hero__title img,
-.fly-cta,
-.fly-cta-2 { transform-origin: center center; }
-
-/* Las piezas que vuelan pasan por encima del menú */
-.hero__icon,
-.hero__title img,
-.fly-cta,
-.fly-cta-2 { position: relative; z-index: 101; }
-
-/* Los botones no deben "arrastrar" su movimiento: se mueven al ritmo del dedo */
-.fly-cta,
-.fly-cta-2 { transition: background 0.2s, color 0.2s, border-color 0.2s; }
-
-/* Mientras vuela, la calavera deja de mecerse */
-.is-flying .hero__icon { animation: none; }
-
+.nav-cta__arrow svg { width: 1.1rem; height: 1.1rem; }
+.nav-cta:hover .nav-cta__arrow { transform: translateX(3px); }
 
 .nav-toggle {
   display: none;
@@ -1136,7 +1101,7 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
 @media (max-width: 1000px) {
   .nav-toggle { display: flex; }
   .header__pill { gap: 0.6rem; }
-  .nav-actions { margin-left: auto; }
+  .nav-cta { margin-left: auto; }
 
   .nav {
     position: absolute;
@@ -1185,16 +1150,11 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
   .feature-video__caption { font-size: 0.75rem; padding: 2.5rem 0.8rem 0.8rem; }
   .feature-video__caption strong { font-size: 1.6rem; }
   .feature-video__play { width: 68px; height: 68px; background-size: 32px, auto; }
-  /* En celular la barra lleva: calavera + Resultados + Paquetes + ☰ */
-  /* En celular la barra lleva: calavera + CREACHE (pequeño) + Precios + Resultados + ☰ */
-  .nav-actions { gap: 0.3rem; }
-  .nav-cta { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
-  .nav-cta--ghost { padding: 0.4rem 0.7rem; }
-  .header__pill { padding-left: 0.8rem; padding-right: 0.5rem; gap: 0.3rem; }
-  .brand { gap: 0.3rem; }
-  .brand__icon { width: 26px; }
-  .brand__word { width: 64px; }
-  .nav-toggle { padding: 6px; }
+  .nav-cta__arrow { display: none; } /* en celular solo el texto */
+  .nav-cta { padding: 0.6rem 1rem; }
+  .header__pill { padding-left: 1rem; }
+  .brand__icon { width: 30px; }
+  .brand__word { width: 88px; }
   .plans { grid-template-columns: 1fr; }
   .stat { min-height: 170px; padding: 1.4rem; }
   .case--featured { padding: 1.6rem; }
@@ -1209,19 +1169,6 @@ a.video:hover::after { transform: translate(-50%, -50%) scale(1.1); }
   /* En celular el botón de WhatsApp ocupa todo el ancho */
   .wa-float { left: 16px; right: 16px; bottom: 14px; justify-content: center; padding: 0.85rem 1rem; }
   .footer { padding-bottom: 6rem; }
-}
-
-/* Teléfonos muy angostos (320–360 px): barra más compacta */
-@media (max-width: 360px) {
-  .header { padding: 0 10px; }
-  .header__pill { gap: 0.25rem; padding-left: 0.65rem; padding-right: 0.4rem; }
-  .nav-actions { gap: 0.25rem; }
-  .nav-cta { font-size: 0.74rem; padding: 0.45rem 0.6rem; }
-  .nav-cta--ghost { padding: 0.35rem 0.55rem; }
-  .nav-toggle { padding: 5px; }
-  .brand { gap: 0.25rem; }
-  .brand__icon { width: 24px; }
-  .brand__word { width: 54px; }
 }
 
 @media (max-width: 420px) {

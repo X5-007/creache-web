@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Cambia el número de ?v= cada vez que edites el CSS o el JS para que los navegadores carguen la versión nueva -->
-  <link rel="stylesheet" href="css/styles.css?v=21">
+  <link rel="stylesheet" href="css/styles.css?v=11">
   <script>document.documentElement.classList.add("js");</script>
 
   <!-- =========================================================
@@ -160,22 +160,18 @@
         <img src="assets/img/logo-word-white.svg" alt="Creache" class="brand__word" width="120" height="32">
       </a>
 
-      <!-- En computadora se ocultan "Portafolio" y "Paquetes" (los botones ya llevan ahí);
-           en el menú desplegable de celular aparecen todos. -->
       <nav class="nav" id="nav" aria-label="Secciones">
-        <a href="#resultados">Números</a>
-        <a href="#portafolio" class="nav__dup">Portafolio</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#portafolio">Portafolio</a>
         <a href="#proceso">Proceso</a>
-        <a href="#paquetes" class="nav__dup">Paquetes</a>
+        <a href="#paquetes">Paquetes</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
 
-      <!-- Botones que llegan "volando" desde el inicio al bajar -->
-      <!-- Mismo orden que en el inicio, para que cada botón suba derecho a su lugar -->
-      <div class="nav-actions">
-        <a href="#paquetes" class="nav-cta nav-cta--main">Precios</a>
-        <a href="#portafolio" class="nav-cta nav-cta--ghost">Resultados</a>
-      </div>
+      <a href="#paquetes" class="nav-cta">
+        <span>Ver precios</span>
+        <span class="nav-cta__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -198,9 +194,8 @@
           <p class="hero__subtitle anim" style="--d: 0.25s">Empresa de <mark class="hl hl--white">marketing digital</mark></p>
           <p class="hero__place anim" style="--d: 0.45s">Para negocios en todo el estado de Colima</p>
           <div class="hero__actions anim" style="--d: 0.6s">
-            <!-- Este botón "vuela" al menú al bajar (ver js/main.js) -->
-            <a href="#paquetes" class="btn btn--white fly-cta">Precios</a>
-            <a href="#portafolio" class="btn btn--outline-light fly-cta-2">Resultados</a>
+            <a href="#paquetes" class="btn btn--white">Ver paquetes y precios</a>
+            <a href="#portafolio" class="btn btn--outline-light">Ver resultados</a>
           </div>
           <ul class="hero__proof anim" style="--d: 0.75s">
             <li><strong>+9.8 M</strong> de vistas</li>
@@ -642,6 +637,6 @@
     <span>Escríbenos por WhatsApp</span>
   </a>
 
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 </html>
