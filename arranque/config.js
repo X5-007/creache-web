@@ -5,7 +5,7 @@
    ========================================================= */
 window.ARRANQUE = {
   // Dirección de la agenda (Apps Script). Vacía = modo de prueba: fechas de ejemplo y no cobra.
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbwL2i3_QNAso6HLZgGYaoC5XWzXT5hwUfxXWjATyzXvEYbKau862RzQaq1BbOU-Mcqe9w/exec",
 
   // Precio en pesos. Cuando la agenda está conectada, manda el precio que diga ella.
   precio: 3000,
