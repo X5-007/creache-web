@@ -3,31 +3,27 @@
    Solo cambian textos, ejemplos y orden de los resultados. Precio y agenda son los mismos. */
 window.GIROS = {
   restaurantes: {
-    h1: "Tu comida se antoja. Que se antoje también en video.",
-    lead: "Para restaurantes y negocios de comida. En una visita grabamos 3 reels con equipo profesional y te los entregamos 2 días después.",
+    h1: "3 videos que antojan tu comida, listos en 2 días",
+    lead: "Vamos a tu restaurante, escribimos el guion y grabamos. Tú solo eliges el día.",
     galeria: ["tres-cosas", "que-te-alcanza", "problema-solucion"],
-    casos: ["marvin", "gallo", "gallito", "armando"],
-    formatos: ["Quien nunca ha comido contigo encuentra una razón para ir.", "Llegan sabiendo qué pedir y cuánto van a gastar.", "Cuando no sepan qué cenar, tu restaurante es el que recuerdan."]
+    casos: ["gallo", "marvin", "armando"]
   },
   gimnasios: {
-    h1: "La gente se inscribe donde ya se imagina entrenando.",
-    lead: "Para gimnasios, estudios y entrenadores. En una visita grabamos 3 reels de tu espacio y tu equipo, y te los entregamos 2 días después.",
+    h1: "3 videos de tu gimnasio, listos en 2 días",
+    lead: "Vamos a tu gimnasio, escribimos el guion y grabamos. Tú solo eliges el día.",
     galeria: ["damian-1", "damian-3", "damian-4"],
-    casos: ["damian", "marvin", "gallo", "myparfum"],
-    formatos: ["Quien busca gimnasio encuentra una razón para visitar el tuyo.", "Llegan sabiendo qué incluye tu mensualidad y cuánto cuesta.", "Cuando decidan empezar a entrenar, tu gimnasio es el que recuerdan."]
+    casos: ["gallo", "marvin", "myparfum"]
   },
   tiendas: {
-    h1: "Lo que tienes en tu tienda merece salir en video.",
-    lead: "Para boutiques, perfumerías y tiendas. En una visita grabamos 3 reels de tu producto con equipo profesional y te los entregamos 2 días después.",
+    h1: "3 videos de tu tienda, listos en 2 días",
+    lead: "Vamos a tu tienda, escribimos el guion y grabamos. Tú solo eliges el día.",
     galeria: ["tienda-precio", "del-marvin", "tienda-prueba"],
-    casos: ["myparfum", "marvin", "gallo", "damian"],
-    formatos: ["Quien nunca ha entrado a tu tienda encuentra una razón para ir.", "Llegan sabiendo qué quieren y cuánto cuesta.", "Cuando necesiten un regalo o algo para ellos, tu tienda es la que recuerdan."]
+    casos: ["myparfum", "gallo", "marvin"]
   },
   consultorios: {
-    h1: "Antes de darte su confianza, te buscan en redes.",
-    lead: "Para consultorios, clínicas y estéticas. En una visita grabamos 3 reels claros y profesionales, y te los entregamos 2 días después.",
-    galeria: ["problema-solucion", "cecap", "tres-cosas"],
-    casos: ["blingbling", "damian", "marvin", "myparfum"],
-    formatos: ["Quien busca a un especialista encuentra una razón para confiar en ti.", "Llegan sabiendo qué incluye la primera visita y cuánto cuesta.", "Cuando necesiten atenderse, tu consultorio es el que recuerdan."]
+    h1: "3 videos de tu consultorio, listos en 2 días",
+    lead: "Vamos a tu consultorio, escribimos el guion y grabamos. Tú solo eliges el día.",
+    galeria: ["problema-solucion", "que-te-alcanza", "tres-cosas"],
+    casos: ["blingbling", "marvin", "gallo"]
   }
 };

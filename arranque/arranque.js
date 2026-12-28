@@ -21,7 +21,6 @@
     var NOMBRE = { "tres-cosas": "Ralo Pizza", "que-te-alcanza": "Taquería Barreto", "problema-solucion": "Hamburguesas El Gallito", "tienda-precio": "Fashion K", "del-marvin": "Del Marvin", "cecap": "CECAP", "tienda-prueba": "Gutiérrez Fragances" };
     document.querySelector(".prod h1").textContent = G.h1;
     document.querySelector(".prod__lead").textContent = G.lead;
-    document.querySelectorAll(".formatos p").forEach(function (p, i) { p.textContent = G.formatos[i]; });
     document.querySelectorAll("#galeria .reel").forEach(function (f, i) {
       var k = G.galeria[i], b = f.querySelector(".reel__v"), v = f.querySelector("video");
       if (/^damian-/.test(k)) {            // de este caso solo tenemos la portada: enlaza al video
@@ -29,29 +28,27 @@
         a.className = "reel__v"; a.target = "_blank"; a.rel = "noopener";
         a.href = "https://www.tiktok.com/@damian.torres2008/video/" + { "damian-1": "7678052690076749076", "damian-3": "7678587070218194197", "damian-4": "7680992130294172949" }[k];
         m.src = "../assets/img/portafolio/" + k + ".jpg"; m.alt = "Ver video de Damián Torres en TikTok"; a.appendChild(m); b.replaceWith(a);
-        f.querySelector("figcaption").textContent = "Damián Torres, coach";
+        f.querySelector("figcaption").textContent = "Damián Torres, de nuestro equipo";
         return;
       }
       v.poster = "video/" + k + ".jpg"; v.src = "video/" + k + ".mp4";
       b.setAttribute("aria-label", "Activar sonido del video de " + NOMBRE[k]);
       f.querySelector("figcaption").textContent = NOMBRE[k];
     });
-    var fila = document.querySelector(".casos");
-    G.casos.slice().reverse().forEach(function (k) { var c = fila.querySelector('[data-caso="' + k + '"]'); c.hidden = false; fila.prepend(c); });
-    [].slice.call(fila.children, 4).forEach(function (c) { c.hidden = true; });
+    var CIFRA = { marvin: ["150 mil", "Del Marvin"], gallo: ["6 M", "Hamburguesas El Gallo"], myparfum: ["86 mil", "MyParfum"], gallito: ["531 mil", "Hamburguesas El Gallito"], armando: ["179 mil", "Tacos Armando Sánchez"], blingbling: ["20 mil", "Bling Bling Studio, uñas"] };
+    [].forEach.call($("cifras").children, function (li, i) { var c = CIFRA[G.casos[i]]; li.innerHTML = "<b></b>"; li.firstChild.textContent = c[0]; li.append(c[1]); });
   }
 
   ponPrecio(precio);
   $("avisoPrueba").hidden = !PRUEBA;
   if (C.bono.activo && hoyColima() <= C.bono.hasta) {
-    $("bono").querySelector("strong").textContent = C.bono.titulo;
     $("bono").querySelector("span").textContent = C.bono.texto;
     $("bono").hidden = false;
   }
   medir("ViewContent", precio);
 
   /* Videos: corren en silencio al verse; tocar uno activa su sonido */
-  var videos = [].slice.call(document.querySelectorAll(".reel video"));
+  var videos = [].slice.call(document.querySelectorAll(".reel__v video"));
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function toca(v) { var p = v.play(); if (p) p.catch(function () {}); }
   if ("IntersectionObserver" in window) {
@@ -59,7 +56,12 @@
       l.forEach(function (e) { if (!e.isIntersecting) e.target.pause(); else if (!quieto || !e.target.muted) toca(e.target); });
     }, { threshold: .35 });
     videos.forEach(function (v) { ojo.observe(v); });
-    new IntersectionObserver(function (l) { $("barra").classList.toggle("fuera", l[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe($("agenda"));
+    /* La barra de abajo sale solo cuando no hay otro botón de compra a la vista */
+    var vistos = 0, barra = new IntersectionObserver(function (l) {
+      l.forEach(function (e) { vistos += e.isIntersecting ? 1 : e.target._v ? -1 : 0; e.target._v = e.isIntersecting; });
+      $("barra").classList.toggle("fuera", vistos > 0);
+    });
+    barra.observe(document.querySelector(".compra__b")); barra.observe(form);
   }
   document.querySelectorAll("button.reel__v").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -141,7 +143,14 @@
   $("despues").addEventListener("click", function () { mes.setMonth(mes.getMonth() + 1); pintaMes(); });
   $("ciudades").addEventListener("change", cargaDias);
 
+  /* Avance: tres pasos cortos, siempre a la vista */
+  function paso() {
+    var n = !fecha && !form.ciudad.value ? 1 : !hora ? 2 : 3, P = $("paso");
+    P.querySelector("span").textContent = n + " de 3";
+    [].forEach.call(P.querySelectorAll("i"), function (x, i) { x.className = i < n ? "on" : ""; });
+  }
   function resume() {
+    paso();
     if (!hora) return;
     var t = largo(fecha) + ", " + hora12(hora);
     $("resumen").textContent = t.charAt(0).toUpperCase() + t.slice(1) + ", en " + CIUDAD[form.ciudad.value];
@@ -168,7 +177,7 @@
       else if (x.value.trim().length < 2) return error(falta[q[i]], x);
     }
 
-    var b = $("pagar"), texto = b.textContent; b.disabled = true; b.textContent = "Apartando tu fecha…";
+    var b = $("pagar"), texto = b.textContent; b.disabled = true; b.textContent = "Apartando tu día…";
     if (PRUEBA) { location.href = "gracias/?prueba=1&c=" + form.ciudad.value + "&f=" + fecha + "&h=" + hora; return; }
     // text/plain evita la consulta previa (CORS) que Apps Script no responde
     pide(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
@@ -187,5 +196,5 @@
       else error(r.error || "No pudimos abrir el pago. No se te cobró nada; intenta de nuevo.");
     }).catch(function () { b.disabled = false; b.textContent = texto; error("No pudimos abrir el pago. No se te cobró nada; intenta de nuevo."); });
   });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) { $("pagar").disabled = false; $("pagar").textContent = "Pagar y apartar mi fecha"; } });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { $("pagar").disabled = false; $("pagar").textContent = "Pagar y apartar mi día"; } });
 })();

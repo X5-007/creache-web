@@ -15,7 +15,7 @@ window.ARRANQUE = {
     activo: true,
     hasta: "2027-01-31",
     titulo: "Bono de arranque de año",
-    texto: "Aparta a más tardar el 31 de enero y te llevas un cuarto reel: «Cómo llegar a tu negocio»."
+    texto: "si apartas antes del 1 de febrero: cómo llegar a tu negocio."
   },
 
   // Video de bienvenida (sale media hora después del pago). Vacío = la página sale sin video.
