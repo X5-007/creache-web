@@ -159,11 +159,12 @@
     if (!form.ciudad.value) return error("Elige la ciudad de tu negocio.");
     if (!fecha) return error("Elige el día de grabación.");
     if (!hora) return error("Elige la hora de inicio.");
-    var q = ["nombre", "negocio", "telefono"], falta = { nombre: "Escribe tu nombre.", negocio: "Escribe el nombre de tu negocio." };
+    var q = ["nombre", "negocio", "telefono", "correo"], falta = { nombre: "Escribe tu nombre.", negocio: "Escribe el nombre de tu negocio." };
     var tel = form.telefono.value.replace(/\D/g, "").replace(/^(521|52)(?=\d{10}$)/, "");
     for (var i = 0; i < q.length; i++) {
       var x = form[q[i]];
       if (q[i] === "telefono") { if (tel.length !== 10) return error("El WhatsApp debe tener 10 dígitos.", x); }
+      else if (q[i] === "correo") { if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.value.trim())) return error("Revisa tu correo: ahí llega tu comprobante.", x); }
       else if (x.value.trim().length < 2) return error(falta[q[i]], x);
     }
 
@@ -172,7 +173,7 @@
     // text/plain evita la consulta previa (CORS) que Apps Script no responde
     pide(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
       accion: "crear", ciudad: form.ciudad.value, fecha: fecha, hora: hora, nombre: form.nombre.value.trim(), negocio: form.negocio.value.trim(),
-      telefono: tel, web: form.web.value, acepto: true, precio: precio, giro: GIRO
+      telefono: tel, correo: form.correo.value.trim(), web: form.web.value, acepto: true, precio: precio, giro: GIRO
     }) }).then(function (r) {
       if (r.ok && /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.mx)?\//.test(r.pago)) {
         medir("InitiateCheckout", precio, r.folio);

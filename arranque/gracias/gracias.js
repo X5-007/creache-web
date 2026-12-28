@@ -42,13 +42,12 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = { accion: "brief", folio: r.folio }, falta = null;
-      ["direccion", "correo", "perfil", "vende", "diferente", "alcanza", "problema", "cliente", "evitar"].forEach(function (c) {
+      ["direccion", "perfil", "vende", "diferente", "alcanza", "problema", "cliente", "evitar"].forEach(function (c) {
         d[c] = f[c].value.trim();
         if (f[c].required && d[c].length < 3 && !falta) falta = f[c];
       });
       function error(t) { $("error").textContent = t; $("error").hidden = false; }
       if (falta) { falta.setAttribute("aria-invalid", "true"); error("Falta una respuesta. La necesitamos para preparar tu grabación."); falta.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) { f.correo.setAttribute("aria-invalid", "true"); error("Revisa tu correo: ahí te mandamos tus videos."); f.correo.focus(); return; }
       d.sale = f.sale.value; d.tono = f.tono.value;
       if (!d.sale || !d.tono) return error("Elige quién sale en los videos y cómo quieres que se sienta.");
       if (prueba) return listo();
