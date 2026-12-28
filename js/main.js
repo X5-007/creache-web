@@ -35,8 +35,8 @@ const reel = document.getElementById("reel");
 const pausa = document.getElementById("reel-pausa");
 const lado = window.matchMedia("(max-aspect-ratio: 1/1)").matches ? "v" : "h";
 let detenido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-reel.poster = `assets/video/reel-${lado}.jpg`;
-reel.src = `assets/video/reel-${lado}.mp4`;
+reel.poster = `assets/video/reel-${lado}.jpg?v=3`;
+reel.src = `assets/video/reel-${lado}.mp4?v=3`;
 const marca = () => {
   pausa.classList.toggle("en-pausa", detenido);
   pausa.setAttribute("aria-label", detenido ? "Reproducir el video" : "Pausar el video");
