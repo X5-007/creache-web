@@ -30,6 +30,23 @@ nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMe
 document.addEventListener("click", (e) => { if (!header.contains(e.target)) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
+// ---------- Reel de entrada: horizontal en computadora, vertical en celular ----------
+const reel = document.getElementById("reel");
+const pausa = document.getElementById("reel-pausa");
+const lado = window.matchMedia("(max-aspect-ratio: 1/1)").matches ? "v" : "h";
+let detenido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+reel.poster = `assets/video/reel-${lado}.jpg`;
+reel.src = `assets/video/reel-${lado}.mp4`;
+const marca = () => {
+  pausa.classList.toggle("en-pausa", detenido);
+  pausa.setAttribute("aria-label", detenido ? "Reproducir el video" : "Pausar el video");
+};
+const mueve = () => { if (detenido) reel.pause(); else { const p = reel.play(); if (p) p.catch(() => {}); } };
+pausa.addEventListener("click", () => { detenido = !detenido; marca(); mueve(); });
+marca();
+if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) mueve(); else reel.pause(); }).observe(reel);
+else mueve();
+
 // ---------- Videos: corren en silencio al verse; tocar uno activa su sonido ----------
 const clips = [...document.querySelectorAll(".clip__v")];
 const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
