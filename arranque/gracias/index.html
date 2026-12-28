@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu reservación | Creache</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#b01229">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css?v=11">
+  <link rel="stylesheet" href="../arranque.css?v=6">
+</head>
+<body class="arr">
+  <header class="tope" style="padding-bottom:16px"><div class="container"><a class="brand" href="../" aria-label="Volver al Paquete Inicio de Año"><img class="brand__icon" src="../../assets/img/logo-icon-white.svg" alt="" width="34" height="30"><img class="brand__word" src="../../assets/img/logo-word-white.svg" alt="Creache" width="104" height="26"></a></div></header>
+  <main class="container doc">
+    <h1 id="t">Revisando tu pago…</h1>
+    <p id="p" role="status">Tarda unos segundos. No cierres esta página.</p>
+    <dl class="datos" id="datos" hidden></dl>
+    <p id="confirmar" hidden><button class="btn" type="button">Sí, nos vemos ese día</button></p>
+    <p id="acciones" hidden><a class="btn btn--sec" id="cal" download="grabacion-creache.ics">Guardar en mi calendario</a></p>
+    <form class="brief" id="brief" novalidate hidden>
+      <h2>Prepara tu sesión</h2>
+      <p>Tu lugar ya es tuyo. Dinos a dónde vamos y contesta estas preguntas para escribir tu guion. Son unos 3 minutos; escribe como hablas.</p>
+      <div class="campos">
+        <label>¿Dónde grabamos?<small>Calle, número y colonia de tu negocio.</small><input name="direccion" autocomplete="street-address" maxlength="200" required></label>
+        <label>Tu correo<small>Ahí te mandamos tus videos.</small><input name="correo" type="email" autocomplete="email" maxlength="120" required></label>
+        <label>Facebook o Instagram de tu negocio <em>(opcional)</em><input name="perfil" maxlength="200"></label>
+        <label>¿Qué es lo que más vendes?<small>Producto o servicio, con su precio.</small><textarea name="vende" maxlength="600" required></textarea></label>
+        <label>Dime 3 cosas que te hacen diferente<small>Para el reel que te da a conocer.</small><textarea name="diferente" maxlength="600" required></textarea></label>
+        <label>¿Qué paquete, combo o precio quieres presumir?<small>Para el reel que anima a comprar.</small><textarea name="alcanza" maxlength="600" required></textarea></label>
+        <label>¿Qué problema le resuelves a tu cliente?<small>Para el reel que hace que piensen primero en ti. Lo que te dicen cuando llegan contigo.</small><textarea name="problema" maxlength="600" required></textarea></label>
+        <label>¿Quién es tu mejor cliente?<small>El que más te compra o el que te gustaría atraer.</small><textarea name="cliente" maxlength="600"></textarea></label>
+        <fieldset><legend>¿Quién sale en los videos?</legend><div class="ops">
+          <label><input type="radio" name="sale" value="Yo"><span>Yo</span></label>
+          <label><input type="radio" name="sale" value="Alguien de mi equipo"><span>Alguien de mi equipo</span></label>
+          <label><input type="radio" name="sale" value="Nadie, solo producto"><span>Solo producto</span></label></div></fieldset>
+        <fieldset><legend>¿Cómo quieres que se sienta?</legend><div class="ops">
+          <label><input type="radio" name="tono" value="Elegante"><span>Elegante</span></label>
+          <label><input type="radio" name="tono" value="Cercano"><span>Cercano</span></label>
+          <label><input type="radio" name="tono" value="Divertido"><span>Divertido</span></label></div></fieldset>
+        <label>¿Hay algo que no quieras que digamos o mostremos? <em>(opcional)</em><textarea name="evitar" maxlength="600"></textarea></label>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="btn form__b" id="enviar" type="submit">Enviar mi brief</button>
+    </form>
+    <p id="ayuda" hidden>¿Necesitas algo? <a id="wa" href="#">Escríbenos por WhatsApp</a>.</p>
+  </main>
+  <script src="../config.js?v=2"></script>
+  <script>window.ARRANQUE_PRUEBA = !window.ARRANQUE.api;</script>
+  <script src="../medir.js?v=4"></script>
+  <script src="gracias.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* Página principal. Colores, tipografías, botones y menú vienen de styles.css */
+body { background: var(--white); }
+main h1, main h2, main h3 { text-wrap: balance; }
+.bloque { padding: 104px 0; }
+.bloque--vino { background: var(--maroon); color: rgba(255,255,255,.88); }
+.bloque--vino h2 { color: #fff; }
+.bloque--crema { background: var(--cream); }
+.intro-p { font-size: 1.12rem; max-width: 38em; }
+.header__pill .nav-cta { padding-right: 1.25rem; }
+
+/* Primera pantalla */
+.abre { background: var(--red); color: rgba(255,255,255,.95); padding: 138px 0 0; overflow: hidden; }
+.abre h1 { font-size: clamp(3rem, 8.1vw, 6.9rem); line-height: 1.14; max-width: 11.5em; }
+.abre__b { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px 56px; align-items: end; margin-top: 1.9rem; }
+.abre__b p { font-size: 1.16rem; max-width: 35em; }
+.abre__a { display: flex; flex-wrap: wrap; gap: 12px; }
+.tira { display: flex; gap: 14px; margin-top: 46px; padding: 0 max(20px, calc((100vw - var(--container)) / 2 + 20px)) 40px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.tira::-webkit-scrollbar { display: none; }
+.tira:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.clip { flex: 0 0 clamp(168px, 19vw, 250px); scroll-snap-align: center; }
+.clip__v { position: relative; display: block; width: 100%; aspect-ratio: 9/16; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--maroon); cursor: pointer; }
+.clip__v video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clip__s { position: absolute; right: 10px; bottom: 10px; background: rgba(59,10,18,.86); color: #fff; font: 700 .82rem var(--font-body); padding: .35rem .8rem; border-radius: 99px; }
+.clip__v[aria-pressed="true"] .clip__s { background: #fff; color: var(--red); }
+.clip__v:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.clip figcaption { font-size: .92rem; font-weight: 600; margin-top: .55rem; }
+
+/* Oferta a la vista */
+.franja { display: block; background: var(--pink); color: var(--maroon); }
+.franja__in { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; padding-top: 24px; padding-bottom: 24px; }
+.franja__t b { display: block; font: 400 clamp(1.7rem, 3.2vw, 2.5rem)/1.08 var(--font-display); text-transform: uppercase; }
+.franja__t span { display: block; margin-top: .4rem; }
+.franja .btn { flex: none; }
+
+/* Trabajos */
+.obras { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 64px 48px; margin-top: 3.2rem; }
+.obra { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; min-width: 0; }
+.obra h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.obra__g { font-weight: 700; color: var(--maroon); margin: .5rem 0 .3rem; }
+.obra__v { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.obra__v > * { min-width: 0; position: relative; }
+.obra__v img { width: 100%; aspect-ratio: 9/13; object-fit: cover; border-radius: 12px; }
+.obra__v b { display: block; font: 400 1.45rem/1 var(--font-display); color: var(--red); margin-top: .55rem; white-space: nowrap; }
+.obra__v a img { transition: transform .2s; }
+.obra__v a:hover img { transform: translateY(-4px); }
+.obra__v a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 12px; }
+.obra--guia { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.1fr); gap: 40px; align-items: end; }
+.obra--guia h3 { font-size: clamp(2.8rem, 6vw, 5rem); }
+.obra--guia .obra__t p:last-child { font-size: 1.1rem; }
+.obra--guia .obra__v { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.obra--guia .obra__v b { font-size: 1.9rem; }
+.tambien { margin-top: 4rem; padding-top: 1.6rem; border-top: 3px solid var(--red); font-size: 1.16rem; line-height: 1.75; color: var(--maroon); }
+.nota-p { font-size: .88rem; margin-top: 1rem; }
+
+/* Cómo pensamos */
+.pensar { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 72px; align-items: start; }
+.pensar h2 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); line-height: 1.15; }
+.pensar__g { font-size: 1.2rem; }
+.pensar dl > div { padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,.28); }
+.pensar dl > div:first-child { border-top: 0; padding-top: .3rem; }
+.pensar dt { font: 400 1.65rem/1.12 var(--font-display); text-transform: uppercase; color: var(--pink); margin-bottom: .5rem; }
+
+/* Quién está detrás. */
+.detras { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 32px 64px; align-items: start; }
+.detras h2 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); line-height: 1.15; margin: 0; }
+.detras p { margin-bottom: 1rem; max-width: 36em; }
+.detras__g { font-size: 1.32rem; line-height: 1.5; color: var(--maroon); font-weight: 600; }
+.equipo { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 28px; }
+.persona[hidden] { display: none; }
+.persona img, .persona__f { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
+.persona__f { display: grid; place-items: center; border: 2px dashed var(--pink); color: var(--maroon); }
+.persona h3 { margin: 1.1rem 0 .4rem; }
+.persona a { color: var(--red); font-weight: 700; text-decoration: underline; }
+
+/* Servicios */
+.serv { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 56px; margin-top: 2rem; align-items: center; }
+.serv__a { background: var(--red); color: rgba(255,255,255,.95); border-radius: 24px; padding: 44px; }
+.serv__a h3 { color: #fff; }
+.serv h3 { font-size: 1.9rem; }
+.serv__p { font: 400 clamp(3.2rem, 6.5vw, 5.2rem)/1.05 var(--font-display); margin: .8rem 0 1.1rem; }
+.serv__p small { display: block; font: 500 1rem/1.4 var(--font-body); margin-top: .4rem; }
+.serv__a .btn { margin-top: 1.6rem; }
+.serv__b .serv__p { color: var(--red); font-size: clamp(2.6rem, 5vw, 3.8rem); }
+.serv__b .serv__p small { color: var(--text); }
+.serv__b p + p { margin-top: .8rem; }
+.serv__l { display: inline-block; margin-top: 1.3rem; color: var(--red); font-weight: 700; text-decoration: underline; }
+
+/* Preguntas, cierre y pie */
+.dudas { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 56px; }
+.dudas details { border-bottom: 2px solid #f0c3c9; }
+.dudas summary { font-weight: 700; color: var(--maroon); padding: 1.05rem 2.2rem 1.05rem 0; cursor: pointer; list-style: none; position: relative; }
+.dudas summary::-webkit-details-marker { display: none; }
+.dudas summary::after { content: "+"; position: absolute; right: .3rem; top: .7rem; font-size: 1.5rem; line-height: 1.4; color: var(--red); }
+.dudas details[open] summary::after { content: "–"; }
+.dudas details p { padding-bottom: 1.1rem; }
+.dudas details a { color: var(--red); font-weight: 700; text-decoration: underline; }
+.cierra { background: var(--red); padding: 96px 0; }
+.cierra h2 { color: #fff; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 1.17; max-width: 12em; margin-bottom: 2rem; }
+.pie-p { background: var(--maroon); color: rgba(255,255,255,.85); padding: 34px 0; font-size: .94rem; }
+.pie-p__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.pie-p__l { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.pie-p__l a { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .bloque { padding: 68px 0; }
+  .abre { padding-top: 112px; }
+  .abre h1 { font-size: clamp(2.9rem, 13.2vw, 5.4rem); }
+  .abre__b, .pensar, .detras, .serv, .dudas, .obra--guia { grid-template-columns: minmax(0,1fr); }
+  .abre__b { align-items: start; }
+  .tira { margin-top: 34px; }
+  .pensar, .detras, .dudas { gap: 32px; }
+  .equipo { margin-top: 2rem; }
+  .obra--guia { gap: 1.2rem; }
+}
+@media (max-width: 700px) {
+  .header__pill { gap: 10px; padding-right: 14px; }
+  .header__pill .nav-cta { padding: .6rem .95rem; font-size: .86rem; white-space: nowrap; margin-left: auto; }
+  .header__pill .brand__word { width: 78px; height: auto; }
+  .header__pill .brand__icon { width: 30px; height: auto; }
+  .franja__in { flex-direction: column; align-items: flex-start; }
+  .franja .btn { width: 100%; }
+  .obras { grid-template-columns: minmax(0,1fr); gap: 48px; margin-top: 2.2rem; }
+  .obra--guia .obra__v { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .serv { gap: 44px; }
+  .serv__a { padding: 30px 24px; }
+  .serv__a .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .obra__v a img { transition: none; } }
