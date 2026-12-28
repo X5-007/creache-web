@@ -31,7 +31,7 @@
         f.querySelector("figcaption").textContent = "Damián Torres, de nuestro equipo";
         return;
       }
-      v.poster = "video/" + k + ".jpg?v=7"; v.src = "video/" + k + ".mp4?v=7";
+      v.poster = "video/" + k + ".jpg?v=9"; v.src = "video/" + k + ".mp4?v=9";
       b.setAttribute("aria-label", "Activar sonido del video de " + NOMBRE[k]);
       f.querySelector("figcaption").textContent = NOMBRE[k];
     });
