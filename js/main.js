@@ -52,7 +52,7 @@ clips.forEach((boton) => {
     clips.forEach((b) => {
       b.querySelector("video").muted = true;
       b.setAttribute("aria-pressed", "false");
-      b.querySelector(".clip__s").textContent = "Oír";
+      b.querySelector(".clip__s").textContent = b.dataset.oir || "Oír";
     });
     if (!suena) return;
     video.muted = false;
@@ -62,6 +62,11 @@ clips.forEach((boton) => {
     toca(video);
   });
 });
+
+// ---------- Bono de la promoción: se muestra y se quita solo, según arranque/config.js ----------
+const bono = (window.ARRANQUE || {}).bono;
+const hoy = new Date(Date.now() - 6 * 36e5).toISOString().slice(0, 10);
+if (bono && bono.activo && hoy <= bono.hasta) document.getElementById("promo-bono").hidden = false;
 
 // ---------- Medición de clics a WhatsApp ----------
 document.querySelectorAll("a[data-wa]").forEach((link) => {
