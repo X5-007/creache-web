@@ -2,6 +2,8 @@
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
+  <!-- Candado: solo carga programas de estos sitios. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paquete Inicio de Año: 3 videos para tu negocio en 2 días | Creache</title>
   <meta name="description" content="Vamos a tu negocio, grabamos y te entregamos 3 videos editados. Un solo pago. Elige tu fecha y paga en línea. Tecomán, Colima y Manzanillo.">
@@ -118,6 +120,7 @@
             <p class="resumen__p"><span data-precio>$3,000</span> <small>MXN</small></p>
           </div>
           <p class="error" id="error" role="alert" hidden></p>
+          <div id="persona"></div>
           <button class="btn form__b" id="pagar" type="submit">Pagar y apartar mi día</button>
           <p class="ayuda form__f">Pagas en Mercado Pago. Si cancelas 48 horas antes, te devolvemos todo.</p>
           <p class="form__l">Al pagar aceptas las <a href="condiciones/" target="_blank">condiciones y el aviso de privacidad</a>.</p>
@@ -161,9 +164,9 @@
 
   <div class="barra fuera" id="barra"><p><strong data-precio>$3,000</strong><small>un solo pago</small></p><a class="btn" href="#form">Elegir mi día</a></div>
 
-  <script src="config.js?v=3"></script>
-  <script src="medir.js?v=4"></script>
+  <script src="config.js?v=4"></script>
+  <script src="medir.js?v=5"></script>
   <script src="giros.js?v=5"></script>
-  <script src="arranque.js?v=10"></script>
+  <script src="arranque.js?v=11"></script>
 </body>
 </html>

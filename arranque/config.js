@@ -21,7 +21,12 @@ window.ARRANQUE = {
   // Video de bienvenida (sale media hora después del pago). Vacío = la página sale sin video.
   videoBienvenida: "",
 
+  // Filtro contra robots: "Site key" de Cloudflare Turnstile (es pública). Vacía = apagado.
+  // Primero se publica esta y DESPUÉS se guarda la secreta como TS_SECRET en Apps Script.
+  antirobots: "",
+
   // Medición. El Pixel sale en Meta: Administrador de eventos.
+  // Al ponerlo, agrega connect.facebook.net (script-src) y www.facebook.com (img-src y connect-src) a la Content-Security-Policy de cada página.
   pixel: "",
   analytics: "G-KJ7H85CS38",
 

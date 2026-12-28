@@ -135,7 +135,7 @@
   });
   $("horas").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    hora = b.dataset.h; $("fin").hidden = false;
+    hora = b.dataset.h; $("fin").hidden = false; cargaFiltro();
     [].forEach.call($("horas").children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     resume(); alcanza($("fsDatos"));
   });
@@ -163,6 +163,21 @@
   }
   form.addEventListener("input", function (e) { e.target.removeAttribute("aria-invalid"); $("error").hidden = true; });
 
+  /* Filtro contra robots: casi nunca se ve; solo pide un toque si algo parece raro */
+  var persona = "", filtro = null;
+  function cargaFiltro() {
+    if (!C.antirobots || PRUEBA || cargaFiltro.ya) return;
+    cargaFiltro.ya = true;
+    window.listoFiltro = function () {
+      filtro = window.turnstile.render("#persona", {
+        sitekey: C.antirobots, action: "apartar", appearance: "interaction-only", language: "es", theme: "light", size: "flexible",
+        callback: function (t) { persona = t; }, "expired-callback": function () { persona = ""; }, "error-callback": function () { persona = ""; return true; }
+      });
+    };
+    var s = document.createElement("script"); s.async = true; s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=listoFiltro"; document.head.appendChild(s);
+  }
+  function otraPersona() { persona = ""; if (filtro) window.turnstile.reset(filtro); }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault(); error("");
     if (!form.ciudad.value) return error("Elige la ciudad de tu negocio.");
@@ -182,7 +197,7 @@
     // text/plain evita la consulta previa (CORS) que Apps Script no responde
     pide(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
       accion: "crear", ciudad: form.ciudad.value, fecha: fecha, hora: hora, nombre: form.nombre.value.trim(), negocio: form.negocio.value.trim(),
-      telefono: tel, correo: form.correo.value.trim(), web: form.web.value, acepto: true, precio: precio, giro: GIRO
+      telefono: tel, correo: form.correo.value.trim(), web: form.web.value, persona: persona, acepto: true, precio: precio, giro: GIRO
     }) }).then(function (r) {
       if (r.ok && /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.mx)?\//.test(r.pago)) {
         medir("InitiateCheckout", precio, r.folio);
@@ -190,11 +205,11 @@
         setTimeout(function () { location.href = r.pago; }, 250);
         return;
       }
-      b.disabled = false; b.textContent = texto;
+      b.disabled = false; b.textContent = texto; otraPersona();
       if (r.codigo === "ocupado") { cargaDias(); error("Alguien acaba de apartar ese horario. Elige otro, por favor."); $("fsDia").scrollIntoView({ block: "center" }); }
       else if (r.codigo === "precio") { ponPrecio(r.precio); error("El precio se actualizó. Revísalo y vuelve a tocar el botón."); }
       else error(r.error || "No pudimos abrir el pago. No se te cobró nada; intenta de nuevo.");
-    }).catch(function () { b.disabled = false; b.textContent = texto; error("No pudimos abrir el pago. No se te cobró nada; intenta de nuevo."); });
+    }).catch(function () { b.disabled = false; b.textContent = texto; otraPersona(); error("No pudimos abrir el pago. No se te cobró nada; intenta de nuevo."); });
   });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) { $("pagar").disabled = false; $("pagar").textContent = "Pagar y apartar mi día"; } });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { otraPersona(); $("pagar").disabled = false; $("pagar").textContent = "Pagar y apartar mi día"; } });
 })();
