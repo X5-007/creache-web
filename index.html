@@ -19,14 +19,14 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <!-- Tipografías: Anton (títulos) + Inter (texto) -->
+  <!-- Tipografías de la marca: Archivo Condensed Black (títulos, en assets/font) + Inter (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Cambia el número de ?v= cada vez que edites el CSS o el JS para que los navegadores carguen la versión nueva -->
   <link rel="stylesheet" href="css/styles.css?v=11">
-  <link rel="stylesheet" href="css/portada.css?v=6">
+  <link rel="stylesheet" href="css/portada.css?v=9">
   <script>document.documentElement.classList.add("js");</script>
 
   <!-- =========================================================
@@ -48,6 +48,7 @@
       }
     })();
   </script>
+  <link rel="preload" as="font" type="font/woff" href="assets/font/archivo-condensed-black.woff" crossorigin>
   <link rel="preload" as="image" href="assets/img/logo-icon-white.svg">
   <link rel="preload" as="image" href="assets/img/logo-word-white.svg">
   <style>
@@ -112,7 +113,8 @@
     "sameAs": [
       "https://www.instagram.com/cre_ache",
       "https://www.instagram.com/pabloachee",
-      "https://www.facebook.com/share/1FcT35bm6c/"
+      "https://www.tiktok.com/@pabloachee",
+      "https://www.facebook.com/profile.php?id=61590224109848"
     ]
   }
   </script>
@@ -134,15 +136,15 @@
         <img src="assets/img/logo-word-maroon.svg" alt="Creache" class="brand__word" width="120" height="32">
       </a>
       <nav class="nav" id="nav" aria-label="Secciones">
+        <a href="#casos">Casos</a>
         <a href="#trabajo">Trabajo</a>
-        <a href="#experiencias">Experiencias</a>
         <a href="#servicios">Servicios</a>
         <a href="#promocion">Promoción</a>
-        <a href="#equipo">Equipo</a>
       </nav>
       <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20servicio%20de%20Posicionamiento" target="_blank" rel="noopener" data-wa="menu" class="nav-cta"><span>Hablemos</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
+    <span class="avance" id="avance" aria-hidden="true"></span>
   </header>
 
   <main>
@@ -155,146 +157,85 @@
           <h1>Que piensen en ti primero.</h1>
           <div>
             <p>Posicionamos negocios de Colima con contenido profesional y constante.</p>
-            <a class="btn btn--white" href="#trabajo">Ver el trabajo</a>
+            <a class="btn btn--white" href="#casos">Ver casos de éxito</a>
           </div>
         </div>
         <button class="marco__p" id="reel-pausa" type="button" aria-label="Pausar el video"><i></i></button>
       </div>
     </section>
 
-    <!-- ===== CÓMO PENSAMOS ===== -->
+    <!-- ===== LA IDEA: las palabras se encienden al bajar (js/main.js) ===== -->
     <section class="idea" id="pensamos">
+      <div class="container"><h2 id="frase">La publicidad bonita que no vende es decoración.</h2></div>
+    </section>
+
+    <!-- ===== CASOS DE ÉXITO ===== -->
+    <section class="bloque" id="casos">
       <div class="container">
-        <h2>La publicidad bonita que no vende es decoración.</h2>
-        <p>Cuando alguien en tu ciudad quiere desayunar, comprar un perfume o empezar a entrenar, le llega un nombre a la cabeza. Posicionar es lograr que sea el tuyo.</p>
+        <h2>Casos de éxito</h2>
+        <div class="casos">
+          <article class="caso">
+            <button class="ver" type="button" data-video="assets/video/caso-del-marvin.mp4" aria-label="Ver el caso de Del Marvin"><span class="ver__m"><img src="assets/video/caso-del-marvin.jpg" alt="Pablo Huerta cuenta el caso del restaurante Del Marvin" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
+            <div>
+              <h3>¿Cómo junta un restaurante medio millón de visitas en su ciudad?</h3>
+              <p>Del Marvin, Tecomán</p>
+            </div>
+          </article>
+          <article class="caso">
+            <button class="ver" type="button" data-video="assets/video/caso-el-marinero.mp4" aria-label="Ver el caso de Pollería El Marinero"><span class="ver__m"><img src="assets/video/caso-el-marinero.jpg" alt="Pablo Huerta cuenta el caso de Pollería El Marinero" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
+            <div>
+              <h3>¿Se puede hacer viral una pollería?</h3>
+              <p>El Marinero, Tecomán</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ===== EL TRABAJO ===== -->
+    <!-- ===== EL TRABAJO: un tipo de negocio a la vez =====
+         Para agregar un video, copia un <a class="pieza"> (abre la red social)
+         o un <button class="ver pieza"> (se ve aquí mismo). Máximo 4 por pestaña. -->
     <section class="bloque" id="trabajo">
       <div class="container">
-        <div class="cabeza">
-          <h2>El trabajo</h2>
-          <p>Más de 30 negocios en un año. Sus videos suman 9.8&nbsp;millones de vistas.</p>
+        <h2 class="cifra"><span class="cifra__n" data-cuenta="9.8">9.8</span> <span class="cifra__t">millones de vistas en un año</span></h2>
+        <div class="fichas" role="tablist" aria-label="Trabajo por tipo de negocio"><button type="button" role="tab" id="t-restaurantes" aria-controls="p-restaurantes" aria-selected="true">Restaurantes</button><button type="button" role="tab" id="t-tiendas" aria-controls="p-tiendas" aria-selected="false" tabindex="-1">Tiendas</button><button type="button" role="tab" id="t-marca-personal" aria-controls="p-marca-personal" aria-selected="false" tabindex="-1">Marca personal</button><button type="button" role="tab" id="t-escuelas" aria-controls="p-escuelas" aria-selected="false" tabindex="-1">Escuelas y servicios</button></div>
+        <div class="paneles">
+          <div class="panel" role="tabpanel" id="p-restaurantes" aria-labelledby="t-restaurantes">
+              <button class="ver pieza" type="button" data-video="arranque/video/del-marvin.mp4" aria-label="Ver el video de Del Marvin"><span class="ver__m"><img src="arranque/video/del-marvin.jpg" alt="Promotor de Del Marvin hablando a cámara" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Del Marvin</b><span>Restaurante</span></button>
+              <a class="pieza" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589730404617479" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/gallo-1.jpg" alt="Video de Hamburguesas El Gallo" loading="lazy"></span><b>Hamburguesas El Gallo</b><span>6 millones de vistas</span></a>
+              <button class="ver pieza" type="button" data-video="arranque/video/la-gonzalena.mp4" aria-label="Ver el video de La Gonzaleña"><span class="ver__m"><img src="arranque/video/la-gonzalena.jpg" alt="Hamburguesa con papas de La Gonzaleña" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>La Gonzaleña</b><span>Restaurante</span></button>
+              <a class="pieza" href="https://www.facebook.com/share/r/1CMVC8RKzP/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/armando-1.jpg" alt="Video de Tacos Armando Sánchez" loading="lazy"></span><b>Tacos Armando Sánchez</b><span>179 mil vistas</span></a>
+          </div>
+          <div class="panel" role="tabpanel" id="p-tiendas" aria-labelledby="t-tiendas">
+              <button class="ver pieza" type="button" data-video="arranque/video/tienda-precio.mp4" aria-label="Ver el video de Fashion K"><span class="ver__m"><img src="arranque/video/tienda-precio.jpg" alt="Vendedora de Fashion K mostrando una blusa" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Fashion K</b><span>Boutique</span></button>
+              <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7656493909622787344" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/myparfum-1.jpg" alt="Video de MyParfum" loading="lazy"></span><b>MyParfum</b><span>86 mil vistas</span></a>
+              <button class="ver pieza" type="button" data-video="arranque/video/tienda-prueba.mp4" aria-label="Ver el video de Gutiérrez Fragances"><span class="ver__m"><img src="arranque/video/tienda-prueba.jpg" alt="Vendedor de Gutiérrez Fragances en su puesto" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Gutiérrez Fragances</b><span>Perfumería</span></button>
+              <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7672132832617041153" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/myparfum-2.jpg" alt="Video de MyParfum" loading="lazy"></span><b>MyParfum</b><span>62 mil vistas</span></a>
+          </div>
+          <div class="panel" role="tabpanel" id="p-marca-personal" aria-labelledby="t-marca-personal">
+              <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7678052690076749076" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/damian-1.jpg" alt="Video de Damián Torres" loading="lazy"></span><b>Damián Torres</b><span>66 mil vistas</span></a>
+              <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7688905699195161857" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/damian-2.jpg" alt="Video de Damián Torres" loading="lazy"></span><b>Damián Torres</b><span>55 mil vistas</span></a>
+              <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7678587070218194197" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/damian-3.jpg" alt="Video de Damián Torres" loading="lazy"></span><b>Damián Torres</b><span>45 mil vistas</span></a>
+              <a class="pieza" href="https://www.facebook.com/share/r/1JVsJ3m7nW/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/enoc-nelson.jpg" alt="Video de Enoc Nelson" loading="lazy"></span><b>Enoc Nelson</b><span>Abogado</span></a>
+          </div>
+          <div class="panel" role="tabpanel" id="p-escuelas" aria-labelledby="t-escuelas">
+              <button class="ver pieza" type="button" data-video="arranque/video/cecap.mp4" aria-label="Ver el video de CECAP"><span class="ver__m"><img src="arranque/video/cecap.jpg" alt="Maestra de CECAP hablando a cámara" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>CECAP</b><span>Escuela</span></button>
+              <a class="pieza" href="https://www.tiktok.com/@blingbling_studi0/video/7651117966943063316" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/blingbling.jpg" alt="Video de Bling Bling Studio" loading="lazy"></span><b>Bling Bling Studio</b><span>20 mil vistas</span></a>
+              <a class="pieza" href="https://www.facebook.com/share/r/1Hw6garrDz/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/staccato.jpg" alt="Video de Escuela Staccato" loading="lazy"></span><b>Escuela Staccato</b><span>Música</span></a>
+          </div>
         </div>
-        <nav class="indice" aria-label="Trabajo por tipo de negocio"><a href="#restaurantes">Restaurantes</a><a href="#tiendas">Tiendas</a><a href="#marca-personal">Marca personal</a><a href="#escuelas-y-servicios">Escuelas y servicios</a></nav>
-      </div>
-      <div class="tira" aria-label="Videos completos, con sonido al tocarlos" tabindex="0">
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de Del Marvin" aria-pressed="false">
-              <video src="arranque/video/del-marvin.mp4" poster="arranque/video/del-marvin.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>Del Marvin</b> Restaurante</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de CECAP" aria-pressed="false">
-              <video src="arranque/video/cecap.mp4" poster="arranque/video/cecap.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>CECAP</b> Escuela</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de La Gonzaleña" aria-pressed="false">
-              <video src="arranque/video/la-gonzalena.mp4" poster="arranque/video/la-gonzalena.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>La Gonzaleña</b> Restaurante</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de Fashion K" aria-pressed="false">
-              <video src="arranque/video/tienda-precio.mp4" poster="arranque/video/tienda-precio.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>Fashion K</b> Boutique</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de Ralo Pizza" aria-pressed="false">
-              <video src="arranque/video/tres-cosas.mp4" poster="arranque/video/tres-cosas.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>Ralo Pizza</b> Pizzería</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de Gutiérrez Fragances" aria-pressed="false">
-              <video src="arranque/video/tienda-prueba.mp4" poster="arranque/video/tienda-prueba.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>Gutiérrez Fragances</b> Perfumería</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de Hamburguesas El Gallito" aria-pressed="false">
-              <video src="arranque/video/problema-solucion.mp4" poster="arranque/video/problema-solucion.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>Hamburguesas El Gallito</b> Hamburguesas</figcaption>
-          </figure>
-          <figure class="clip">
-            <button class="clip__v" type="button" aria-label="Activar sonido del video de Taquería Barreto" aria-pressed="false">
-              <video src="arranque/video/que-te-alcanza.mp4" poster="arranque/video/que-te-alcanza.jpg" muted loop playsinline preload="none"></video>
-              <span class="clip__s">Oír</span>
-            </button>
-            <figcaption><b>Taquería Barreto</b> Taquería</figcaption>
-          </figure>
-      </div>
-      <div class="container giros">
-        <!-- Para agregar un video: copia un <a class="pieza"> y cambia enlace, imagen, vistas y nombre. -->
-        <article class="giro" id="restaurantes">
-          <div class="giro__t"><h3>Restaurantes</h3><p>La comida en primer plano, la cocina de verdad y el dueño dando la cara. Dos videos de Hamburguesas El Gallo juntan 8 millones de vistas.</p><p class="giro__c">Del Marvin, La Gonzaleña, Hamburguesas El Gallo, Tacos Armando Sánchez, Taquería Barreto, Pollería El Marinero, Ralo Pizza, Hamburguesas El Gallito, Elotes del Parque</p></div>
-          <div class="giro__p" tabindex="0" aria-label="Videos de restaurantes">
-            <a class="pieza" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589730404617479" target="_blank" rel="noopener"><img src="assets/img/portafolio/gallo-1.jpg" alt="Video de Hamburguesas El Gallo" loading="lazy"><b>6 M vistas</b><span>Hamburguesas El Gallo</span></a>
-            <a class="pieza" href="https://www.facebook.com/reel/2976317646071215/" target="_blank" rel="noopener"><img src="assets/img/portafolio/marvin-4.jpg" alt="Video de Del Marvin" loading="lazy"><b>150 mil vistas</b><span>Del Marvin</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1CMVC8RKzP/" target="_blank" rel="noopener"><img src="assets/img/portafolio/armando-1.jpg" alt="Video de Tacos Armando Sánchez" loading="lazy"><b>179 mil vistas</b><span>Tacos Armando Sánchez</span></a>
-            <a class="pieza" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589398857567496" target="_blank" rel="noopener"><img src="assets/img/portafolio/gallo-2.jpg" alt="Video de Hamburguesas El Gallo" loading="lazy"><b>2 M vistas</b><span>Hamburguesas El Gallo</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1BCmsE6wCj/" target="_blank" rel="noopener"><img src="assets/img/portafolio/marvin-1.jpg" alt="Video de Del Marvin" loading="lazy"><b>122 mil vistas</b><span>Del Marvin</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1LLazXELaf/" target="_blank" rel="noopener"><img src="assets/img/portafolio/armando-2.jpg" alt="Video de Tacos Armando Sánchez" loading="lazy"><b>149 mil vistas</b><span>Tacos Armando Sánchez</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1KB6MArZjq/" target="_blank" rel="noopener"><img src="assets/img/portafolio/armando-3.jpg" alt="Video de Tacos Armando Sánchez" loading="lazy"><b>78 mil vistas</b><span>Tacos Armando Sánchez</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1GjdCQAhyc/" target="_blank" rel="noopener"><img src="assets/img/portafolio/marvin-2.jpg" alt="Video de Del Marvin" loading="lazy"><b>26 mil vistas</b><span>Del Marvin</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1DvbJUo8jK/" target="_blank" rel="noopener"><img src="assets/img/portafolio/marvin-3.jpg" alt="Video de Del Marvin" loading="lazy"><b>23 mil vistas</b><span>Del Marvin</span></a>
-          </div>
-        </article>
-        <article class="giro" id="tiendas">
-          <div class="giro__t"><h3>Tiendas</h3><p>El producto de cerca y una razón para entrar. En MyParfum no pegó un solo video: tres pasan de 50 mil vistas.</p><p class="giro__c">MyParfum, Fashion K, Gutiérrez Fragances</p></div>
-          <div class="giro__p" tabindex="0" aria-label="Videos de tiendas">
-            <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7656493909622787344" target="_blank" rel="noopener"><img src="assets/img/portafolio/myparfum-1.jpg" alt="Video de MyParfum" loading="lazy"><b>86 mil vistas</b><span>MyParfum</span></a>
-            <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7672132832617041153" target="_blank" rel="noopener"><img src="assets/img/portafolio/myparfum-2.jpg" alt="Video de MyParfum" loading="lazy"><b>62 mil vistas</b><span>MyParfum</span></a>
-            <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7659131015151062288" target="_blank" rel="noopener"><img src="assets/img/portafolio/myparfum-3.jpg" alt="Video de MyParfum" loading="lazy"><b>50 mil vistas</b><span>MyParfum</span></a>
-          </div>
-        </article>
-        <article class="giro" id="marca-personal">
-          <div class="giro__t"><h3>Marca personal</h3><p>Una persona que su ciudad ubica por lo que sabe hacer. Los videos de Damián Torres suman más de 205 mil vistas.</p><p class="giro__c">Damián Torres, coach. Enoc Nelson, abogado</p></div>
-          <div class="giro__p" tabindex="0" aria-label="Videos de marca personal">
-            <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7678052690076749076" target="_blank" rel="noopener"><img src="assets/img/portafolio/damian-1.jpg" alt="Video de Damián Torres" loading="lazy"><b>66 mil vistas</b><span>Damián Torres</span></a>
-            <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7688905699195161857" target="_blank" rel="noopener"><img src="assets/img/portafolio/damian-2.jpg" alt="Video de Damián Torres" loading="lazy"><b>55 mil vistas</b><span>Damián Torres</span></a>
-            <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7678587070218194197" target="_blank" rel="noopener"><img src="assets/img/portafolio/damian-3.jpg" alt="Video de Damián Torres" loading="lazy"><b>45 mil vistas</b><span>Damián Torres</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1JVsJ3m7nW/" target="_blank" rel="noopener"><img src="assets/img/portafolio/enoc-nelson.jpg" alt="Video de Enoc Nelson" loading="lazy"><b>Ver en Facebook</b><span>Enoc Nelson</span></a>
-          </div>
-        </article>
-        <article class="giro" id="escuelas-y-servicios">
-          <div class="giro__t"><h3>Escuelas y servicios</h3><p>Quien enseña o atiende se gana la confianza antes de la primera visita. Mostramos a su gente trabajando.</p><p class="giro__c">CECAP, Escuela Staccato, Bling Bling Studio, Mandaditos Brandy de la Costa, Pines Colima</p></div>
-          <div class="giro__p" tabindex="0" aria-label="Videos de escuelas y servicios">
-            <a class="pieza" href="https://www.tiktok.com/@blingbling_studi0/video/7651117966943063316" target="_blank" rel="noopener"><img src="assets/img/portafolio/blingbling.jpg" alt="Video de Bling Bling Studio" loading="lazy"><b>20 mil vistas</b><span>Bling Bling Studio</span></a>
-            <a class="pieza" href="https://www.facebook.com/share/r/1Hw6garrDz/" target="_blank" rel="noopener"><img src="assets/img/portafolio/staccato.jpg" alt="Video de Escuela Staccato" loading="lazy"><b>Ver en Facebook</b><span>Escuela Staccato</span></a>
-          </div>
-        </article>
-        <p class="nota-p">Cifras de TikTok y Facebook, noviembre de 2026. Toca un video para verlo en la cuenta del negocio.</p>
+        <details class="todos"><summary>Ver todos los negocios</summary><p>Del Marvin, La Gonzaleña, Hamburguesas El Gallo, Tacos Armando Sánchez, Taquería Barreto, Pollería El Marinero, Ralo Pizza, Hamburguesas El Gallito, Elotes del Parque, MyParfum, Fashion K, Gutiérrez Fragances, Damián Torres, Enoc Nelson, CECAP, Escuela Staccato, Bling Bling Studio, Mandaditos Brandy de la Costa y Pines Colima.</p><p>Vistas de TikTok y Facebook, noviembre de 2026.</p></details>
       </div>
     </section>
 
-    <!-- ===== EXPERIENCIAS =====
+    <!-- ===== EXPERIENCIA =====
          Las frases son textuales, tomadas del video. No las cambies. -->
     <section class="bloque" id="experiencias">
       <div class="container vive">
-        <button class="clip__v" type="button" data-oir="Escuchar a Porfirio" aria-label="Activar sonido del testimonio de Porfirio, de Taquería Barreto" aria-pressed="false">
-          <video src="arranque/video/testimonio-barreto.mp4" poster="arranque/video/testimonio-barreto.jpg" muted loop playsinline preload="none"></video>
-          <span class="clip__s">Escuchar a Porfirio</span>
-        </button>
+        <button class="ver" type="button" data-video="arranque/video/testimonio-barreto.mp4" aria-label="Escuchar a Porfirio, de Taquería Barreto"><span class="ver__m"><img src="assets/img/porfirio.jpg" alt="Porfirio, de Taquería Barreto, durante la grabación" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
         <figure>
-          <blockquote>
-            <h2>«Las ventas me subieron mucho»</h2>
-            <p>«Con los videos ha estado volteando a ver más la gente en la taquería».</p>
-          </blockquote>
-          <figcaption><b>Porfirio, Taquería Barreto</b> Nos lo contó en su segunda sesión de grabación, en Tecomán.</figcaption>
+          <blockquote><h2>«Las ventas me subieron mucho»</h2></blockquote>
+          <figcaption><b>Porfirio</b> Taquería Barreto, Tecomán</figcaption>
         </figure>
       </div>
     </section>
@@ -302,14 +243,11 @@
     <!-- ===== SERVICIOS ===== -->
     <section class="bloque" id="servicios">
       <div class="container">
-        <div class="cabeza">
-          <h2>Cómo te posicionamos</h2>
-          <p>Trabajamos contigo 4 meses seguidos, porque a la gente se le queda lo que ve bien hecho y muchas veces.</p>
-        </div>
+        <h2>Cómo te posicionamos en 4 meses</h2>
         <ul class="pasos">
-          <li><h3>Contenido profesional</h3><p>Pensamos qué tiene que decir tu negocio. Luego vamos a tu local, escribimos el guion y te dirigimos frente a la cámara.</p></li>
-          <li><h3>Presencia diaria</h3><p>Manejamos tus redes y publicamos todos los días, con una imagen que la gente reconoce.</p></li>
-          <li><h3>Anuncios incluidos</h3><p>Ponemos tus videos frente a la gente de tu zona que sí puede comprarte. La inversión ya va incluida.</p></li>
+          <li><h3>Contenido profesional</h3><p>Escribimos el guion, vamos a tu local y te dirigimos frente a la cámara.</p></li>
+          <li><h3>Presencia diaria</h3><p>Manejamos tus redes y publicamos todos los días.</p></li>
+          <li><h3>Anuncios incluidos</h3><p>Tus videos llegan a la gente de tu zona que sí puede comprarte.</p></li>
         </ul>
         <a class="btn" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20servicio%20de%20Posicionamiento" target="_blank" rel="noopener" data-wa="posicionamiento">Posicionar mi negocio</a>
       </div>
@@ -342,16 +280,13 @@
     </section>
 
     <!-- ===== EQUIPO =====
-         Para agregar a alguien, copia un <li class="persona"> completo. -->
-    <section class="bloque" id="equipo">
+         Para agregar a alguien, copia un <li> completo. -->
+    <section class="equipo" id="equipo">
       <div class="container">
-        <div class="cabeza">
-          <h2>Equipo Creache</h2>
-          <p>Vamos a tu local, te dirigimos frente a la cámara y nos encargamos de la edición.</p>
-        </div>
-        <ul class="equipo">
-          <li class="persona"><img src="assets/img/pablo-ache.jpg" alt="Pablo Huerta Faustino" loading="lazy"><h3>Pablo Huerta Faustino</h3><p>Dirección creativa: estrategia, guion y dirección de cada video. <a href="https://www.instagram.com/pabloachee" target="_blank" rel="noopener">@pabloachee</a></p></li>
-          <li class="persona"><img src="assets/img/direccion-tecnica.jpg" alt="Pedro Damián" loading="lazy"><h3>Pedro Damián</h3><p>Dirección técnica: segunda cámara en cada grabación. También construye las páginas, la agenda y los pagos en línea.</p></li>
+        <h2>Equipo <img src="assets/img/logo-word-maroon.svg" alt="Creache" width="470" height="125"></h2>
+        <ul>
+          <li><img src="assets/img/pablo-ache.jpg" alt="" width="64" height="64" loading="lazy"><span><b>Pablo Huerta Faustino</b>Dirección creativa</span></li>
+          <li><img src="assets/img/direccion-tecnica.jpg" alt="" width="64" height="64" loading="lazy"><span><b>Pedro Damián</b>Dirección técnica</span></li>
         </ul>
       </div>
     </section>
@@ -361,17 +296,29 @@
     <div class="pie-p__in">
       <h2>¿En quién piensan cuando buscan lo que tú vendes?</h2>
       <a class="btn btn--white" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20servicio%20de%20Posicionamiento" target="_blank" rel="noopener" data-wa="cierre">Hablemos de tu negocio</a>
+      <ul class="redes" aria-label="Redes sociales">
+          <li><a href="https://www.facebook.com/profile.php?id=61590224109848" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg><span><b>Facebook</b>Pablo Creache</span></a></li>
+          <li><a href="https://www.tiktok.com/@pabloachee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.245V15.5a6.5 6.5 0 1 1-5-6.326v3.163a3.5 3.5 0 1 0 2 3.163V2h3a5 5 0 0 0 5 5v3a7.966 7.966 0 0 1-5-1.755z"/></svg><span><b>TikTok</b>@pabloachee</span></a></li>
+          <li><a href="https://www.instagram.com/pabloachee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b>@pabloachee</span></a></li>
+          <li><a href="https://www.instagram.com/cre_ache/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b>@cre_ache</span></a></li>
+      </ul>
       <div class="pie-p__b">
-      <a href="#inicio" class="brand" aria-label="Creache, ir al inicio">
-        <img src="assets/img/logo-icon-white.svg" alt="" class="brand__icon" width="40" height="36">
-        <img src="assets/img/logo-word-white.svg" alt="Creache" class="brand__word" width="120" height="32">
-      </a>
-      <p>Colima, México. © <span id="year">2026</span> Creache</p>
-      <p class="pie-p__l"><a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20tengo%20una%20duda" target="_blank" rel="noopener" data-wa="pie">WhatsApp 312 303 5923</a><a href="https://www.facebook.com/share/1FcT35bm6c/" target="_blank" rel="noopener">Facebook</a><a href="arranque/condiciones/">Condiciones y privacidad</a></p>
+        <a href="#inicio" class="brand" aria-label="Creache, ir al inicio">
+          <img src="assets/img/logo-icon-white.svg" alt="" class="brand__icon" width="40" height="36">
+          <img src="assets/img/logo-word-white.svg" alt="Creache" class="brand__word" width="120" height="32">
+        </a>
+        <p>Colima, México. © <span id="year">2026</span> Creache</p>
+        <p class="pie-p__l"><a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20tengo%20una%20duda" target="_blank" rel="noopener" data-wa="pie">WhatsApp 312 303 5923</a><a href="arranque/condiciones/">Condiciones y privacidad</a></p>
+      </div>
     </div>
-  </div>
   </footer>
 
-  <script src="js/main.js?v=17"></script>
+  <!-- Reproductor: un solo video a la vez, con sonido -->
+  <dialog class="cine" id="cine" aria-label="Video">
+    <video id="cine-video" controls playsinline preload="none"></video>
+    <button class="cine__x" type="button" id="cine-x" aria-label="Cerrar el video"></button>
+  </dialog>
+
+  <script src="js/main.js?v=18"></script>
 </body>
 </html>

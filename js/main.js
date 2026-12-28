@@ -47,38 +47,84 @@ marca();
 if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) mueve(); else reel.pause(); }).observe(reel);
 else mueve();
 
-// ---------- Videos: corren en silencio al verse; tocar uno activa su sonido ----------
-const clips = [...document.querySelectorAll(".clip__v")];
-const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const toca = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
-
-if ("IntersectionObserver" in window) {
-  const ojo = new IntersectionObserver((lista) => {
-    lista.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) target.pause();
-      else if (!quieto || !target.muted) toca(target);
-    });
-  }, { threshold: 0.35 });
-  clips.forEach((b) => ojo.observe(b.querySelector("video")));
-}
-
-clips.forEach((boton) => {
-  boton.addEventListener("click", () => {
-    const video = boton.querySelector("video");
-    const suena = video.muted;
-    clips.forEach((b) => {
-      b.querySelector("video").muted = true;
-      b.setAttribute("aria-pressed", "false");
-      b.querySelector(".clip__s").textContent = b.dataset.oir || "Oír";
-    });
-    if (!suena) return;
-    video.muted = false;
-    video.currentTime = 0;
-    boton.setAttribute("aria-pressed", "true");
-    boton.querySelector(".clip__s").textContent = "Silenciar";
-    toca(video);
+// ---------- Reproductor: un solo video a la vez, con sonido ----------
+const cine = document.getElementById("cine");
+const cineVideo = document.getElementById("cine-video");
+document.querySelectorAll(".ver").forEach((b) => {
+  b.addEventListener("click", () => {
+    cineVideo.poster = b.querySelector("img").src;
+    cineVideo.src = b.dataset.video;
+    cine.showModal();
+    reel.pause();
+    const p = cineVideo.play();
+    if (p) p.catch(() => {});
+    window.gtag("event", "ver_video", { video: b.dataset.video.split("/").pop() });
   });
 });
+cine.addEventListener("click", (e) => { if (e.target === cine) cine.close(); });
+document.getElementById("cine-x").addEventListener("click", () => cine.close());
+cineVideo.addEventListener("ended", () => cine.close());
+cine.addEventListener("close", () => {
+  cineVideo.pause();
+  cineVideo.removeAttribute("src");
+  cineVideo.load();
+  if (reel.getBoundingClientRect().bottom > 0) mueve();
+});
+
+// ---------- El trabajo: una pestaña a la vez ----------
+const fichas = [...document.querySelectorAll('[role="tab"]')];
+const elige = (t) => fichas.forEach((f) => {
+  const si = f === t;
+  f.setAttribute("aria-selected", String(si));
+  f.tabIndex = si ? 0 : -1;
+  document.getElementById(f.getAttribute("aria-controls")).hidden = !si;
+});
+fichas.forEach((f, i) => {
+  f.addEventListener("click", () => elige(f));
+  f.addEventListener("keydown", (e) => {
+    const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!paso) return;
+    const otra = fichas[(i + paso + fichas.length) % fichas.length];
+    elige(otra);
+    otra.focus();
+  });
+});
+elige(fichas[0]);
+
+// ---------- Avance de lectura y frase que se enciende al bajar ----------
+const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const avance = document.getElementById("avance");
+const frase = document.getElementById("frase");
+if (!calma) frase.innerHTML = frase.textContent.split(" ").map((p) => `<span>${p}</span>`).join(" ");
+const palabras = [...frase.querySelectorAll("span")];
+const alBajar = () => {
+  const total = document.documentElement.scrollHeight - innerHeight;
+  avance.style.transform = `scaleX(${total > 0 ? Math.min(1, scrollY / total) : 0})`;
+  const c = frase.getBoundingClientRect();
+  const k = (innerHeight * 0.88 - c.top) / (innerHeight * 0.5);
+  palabras.forEach((s, i) => { s.style.opacity = k * palabras.length > i ? 1 : 0.16; });
+};
+window.addEventListener("scroll", alBajar, { passive: true });
+window.addEventListener("resize", alBajar);
+alBajar();
+
+// ---------- La cifra sube sola la primera vez que se ve ----------
+const cifra = document.querySelector("[data-cuenta]");
+if (!calma && "IntersectionObserver" in window) {
+  const ojo = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    ojo.disconnect();
+    const fin = Number(cifra.dataset.cuenta);
+    const t0 = performance.now();
+    const paso = (t) => {
+      const u = Math.min(1, (t - t0) / 1300);
+      cifra.textContent = (fin * (1 - Math.pow(1 - u, 4))).toFixed(1);
+      if (u < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }, { threshold: 0.4 });
+  ojo.observe(cifra);
+}
 
 // ---------- Bono de la promoción: se muestra y se quita solo, según arranque/config.js ----------
 const bono = (window.ARRANQUE || {}).bono;
