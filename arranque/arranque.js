@@ -18,7 +18,7 @@
   var GIRO = new URLSearchParams(location.search).get("giro") || "", G = Object.prototype.hasOwnProperty.call(window.GIROS, GIRO) ? window.GIROS[GIRO] : null;
   if (!G) GIRO = "";
   if (G) {
-    var NOMBRE = { "tres-cosas": "Ralo Pizza", "que-te-alcanza": "Taquería Barreto", "problema-solucion": "Hamburguesas El Gallito", "tienda-precio": "Fashion K", "tienda-razones": "Dulcería Arcoíris", "tienda-prueba": "Gutiérrez Fragances" };
+    var NOMBRE = { "tres-cosas": "Ralo Pizza", "que-te-alcanza": "Taquería Barreto", "problema-solucion": "Hamburguesas El Gallito", "tienda-precio": "Fashion K", "del-marvin": "Del Marvin", "cecap": "CECAP", "tienda-prueba": "Gutiérrez Fragances" };
     document.querySelector(".prod h1").textContent = G.h1;
     document.querySelector(".prod__lead").textContent = G.lead;
     document.querySelectorAll(".formatos p").forEach(function (p, i) { p.textContent = G.formatos[i]; });

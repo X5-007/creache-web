@@ -19,14 +19,14 @@ window.GIROS = {
   tiendas: {
     h1: "Lo que tienes en tu tienda merece salir en video.",
     lead: "Para boutiques, perfumerías y tiendas. En una visita grabamos 3 reels de tu producto con equipo profesional y te los entregamos 2 días después.",
-    galeria: ["tienda-precio", "tienda-razones", "tienda-prueba"],
+    galeria: ["tienda-precio", "del-marvin", "tienda-prueba"],
     casos: ["myparfum", "marvin", "gallo", "damian"],
     formatos: ["Quien nunca ha entrado a tu tienda encuentra una razón para ir.", "Llegan sabiendo qué quieren y cuánto cuesta.", "Cuando necesiten un regalo o algo para ellos, tu tienda es la que recuerdan."]
   },
   consultorios: {
     h1: "Antes de darte su confianza, te buscan en redes.",
     lead: "Para consultorios, clínicas y estéticas. En una visita grabamos 3 reels claros y profesionales, y te los entregamos 2 días después.",
-    galeria: ["problema-solucion", "tienda-razones", "tres-cosas"],
+    galeria: ["problema-solucion", "cecap", "tres-cosas"],
     casos: ["blingbling", "damian", "marvin", "myparfum"],
     formatos: ["Quien busca a un especialista encuentra una razón para confiar en ti.", "Llegan sabiendo qué incluye la primera visita y cuánto cuesta.", "Cuando necesiten atenderse, tu consultorio es el que recuerdan."]
   }
