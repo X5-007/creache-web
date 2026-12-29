@@ -56,6 +56,7 @@
       l.forEach(function (e) { if (!e.isIntersecting) e.target.pause(); else if (!quieto || !e.target.muted) toca(e.target); });
     }, { threshold: .35 });
     videos.forEach(function (v) { ojo.observe(v); });
+    var vio = new IntersectionObserver(function (l) { if (l.some(function (e) { return e.isIntersecting; })) { medirPaso("agenda"); vio.disconnect(); } }); vio.observe($("ciudades"));
     /* La barra de abajo sale solo cuando no hay otro botón de compra a la vista */
     var vistos = 0, barra = new IntersectionObserver(function (l) {
       l.forEach(function (e) { vistos += e.isIntersecting ? 1 : e.target._v ? -1 : 0; e.target._v = e.isIntersecting; });
@@ -89,6 +90,7 @@
   }
   function cargaDias() {
     var c = form.ciudad.value, yo = ++pedido;
+    if (c) medirPaso("ciudad", c);
     fecha = hora = null; libres = {}; $("horas").innerHTML = ""; $("cal").hidden = $("fin").hidden = true;
     $("fsDia").hidden = false; resume();
     $("msgDia").hidden = false; $("msgDia").textContent = "Buscando días libres…";
@@ -124,7 +126,7 @@
   }
   $("dias").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b || b.disabled) return;
-    fecha = b.dataset.f; hora = null; $("fin").hidden = true;
+    fecha = b.dataset.f; hora = null; $("fin").hidden = true; medirPaso("dia");
     [].forEach.call($("dias").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     $("horas").innerHTML = "";
     libres[fecha].forEach(function (h) {
@@ -135,7 +137,7 @@
   });
   $("horas").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    hora = b.dataset.h; $("fin").hidden = false; cargaFiltro();
+    hora = b.dataset.h; $("fin").hidden = false; cargaFiltro(); medirPaso("hora");
     [].forEach.call($("horas").children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     resume(); alcanza($("fsDatos"));
   });
@@ -159,9 +161,12 @@
   function alcanza(e) { e.scrollIntoView({ block: "nearest", behavior: quieto ? "auto" : "smooth" }); }
   function error(t, campo) {
     $("error").textContent = t; $("error").hidden = !t;
+    if (t) medirPaso("error", campo ? campo.name : "otro");
     if (campo) { campo.setAttribute("aria-invalid", "true"); campo.focus(); }
   }
-  form.addEventListener("input", function (e) { e.target.removeAttribute("aria-invalid"); $("error").hidden = true; });
+  form.addEventListener("input", function (e) {
+    if (/^(nombre|negocio|telefono|correo)$/.test(e.target.name)) medirPaso("datos");
+    e.target.removeAttribute("aria-invalid"); $("error").hidden = true; });
 
   /* Filtro contra robots: casi nunca se ve; solo pide un toque si algo parece raro */
   var persona = "", filtro = null;

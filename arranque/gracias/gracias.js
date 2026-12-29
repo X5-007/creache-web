@@ -1,5 +1,11 @@
 (function () {
-  var C = window.ARRANQUE, q = new URLSearchParams(location.search), $ = function (id) { return document.getElementById(id); };
+  // medir.js quita el folio de la dirección; aquí se recupera, también si recargan la página
+  function llegada() {
+    var a = window.LLEGADA || location.search;
+    if (/external_reference|payment_id/.test(a)) return a;
+    try { return sessionStorage.getItem("llegada") || a; } catch (_) { return a; }
+  }
+  var C = window.ARRANQUE, q = new URLSearchParams(llegada()), $ = function (id) { return document.getElementById(id); };
   var CIUDAD = { tecoman: "Tecomán", colima: "Colima", manzanillo: "Manzanillo" }, guardado = "";
   try { guardado = sessionStorage.getItem("arranque") || ""; } catch (_) {}
   var folio = q.get("external_reference") || guardado, pago = q.get("payment_id") || q.get("collection_id") || "", vueltas = 0;

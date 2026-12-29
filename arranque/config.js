@@ -25,9 +25,8 @@ window.ARRANQUE = {
   // Primero se publica esta y DESPUÉS se guarda la secreta como TS_SECRET en Apps Script.
   antirobots: "",
 
-  // Medición. El Pixel sale en Meta: Administrador de eventos.
-  // Al ponerlo, agrega connect.facebook.net (script-src) y www.facebook.com (img-src y connect-src) a la Content-Security-Policy de cada página.
-  pixel: "",
+  // Medición. El Píxel sale en Meta: Administrador de eventos, conjunto de datos «Creache pagina web».
+  pixel: "1853190205929257",
   analytics: "G-KJ7H85CS38",
 
   whatsapp: "523123035923"
