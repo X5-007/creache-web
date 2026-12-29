@@ -28,7 +28,7 @@
 
   <!-- Cambia el número de ?v= cada vez que edites el CSS o el JS para que los navegadores carguen la versión nueva -->
   <link rel="stylesheet" href="css/styles.css?v=11">
-  <link rel="stylesheet" href="css/portada.css?v=10">
+  <link rel="stylesheet" href="css/portada.css?v=11">
   <script>document.documentElement.classList.add("js");</script>
 
   <!-- =========================================================
@@ -95,9 +95,9 @@
   </style>
 
   <!-- Google Analytics y Pixel de Meta: los dos se configuran en arranque/config.js -->
-  <script src="arranque/config.js?v=5"></script>
+  <script src="arranque/config.js?v=6"></script>
   <script src="arranque/medir.js?v=7"></script>
-  <script src="arranque/clics.js?v=1"></script>
+  <script src="arranque/clics.js?v=2"></script>
 
   <!-- Datos del negocio para Google -->
   <script type="application/ld+json">
@@ -133,6 +133,7 @@
 
   <!-- ===== MENÚ ===== -->
   <header class="header" id="header">
+    <a class="aviso" href="arranque/"><span>3 videos para tu negocio por $3,000</span> <b>Elegir mi día</b></a>
     <div class="header__pill">
       <a href="#inicio" class="brand" aria-label="Creache, ir al inicio">
         <img src="assets/img/logo-icon-maroon.svg" alt="" class="brand__icon" width="40" height="36">
@@ -141,10 +142,10 @@
       <nav class="nav" id="nav" aria-label="Secciones">
         <a href="#casos">Casos</a>
         <a href="#trabajo">Trabajo</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#promocion">Promoción</a>
+        <a href="#servicios">Servicio y precio</a>
+        <a href="arranque/">3 videos por $3,000</a>
       </nav>
-      <a href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20servicio%20de%20Posicionamiento" target="_blank" rel="noopener" data-wa="menu" class="nav-cta"><span>Hablemos</span></a>
+      <a href="#empieza" class="nav-cta"><span>Empezar</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
     <span class="avance" id="avance" aria-hidden="true"></span>
@@ -159,75 +160,47 @@
         <div class="marco__t">
           <h1>Que piensen en ti primero.</h1>
           <div>
-            <p>Posicionamos negocios de Colima con contenido profesional y constante.</p>
-            <a class="btn btn--white" href="#casos">Ver casos de éxito</a>
+            <p>Para negocios de Colima que ya venden. Grabamos, publicamos y anunciamos por ti todos los días.</p>
+            <div class="marco__b"><a class="btn" href="#empieza">Ver si mi giro está libre</a><a class="btn btn--outline-light" href="#casos">Ver casos</a></div>
           </div>
         </div>
         <button class="marco__p" id="reel-pausa" type="button" aria-label="Pausar el video"><i></i></button>
       </div>
     </section>
 
-    <!-- ===== LA IDEA: las palabras se encienden al bajar (js/main.js) ===== -->
-    <section class="idea" id="pensamos">
-      <div class="container"><h2 id="frase">La publicidad bonita que no vende es decoración.</h2></div>
+    <!-- ===== CONFIANZA ===== -->
+    <section class="franja" aria-label="Negocios con los que trabajamos">
+      <div class="container"><p>Más de 30 negocios de Colima en un año</p>
+      <ul><li>Del Marvin</li><li>El Marinero</li><li>El Gallo</li><li>Fashion K</li><li>CECAP</li><li>Barreto</li></ul></div>
     </section>
 
-    <!-- ===== CASOS DE ÉXITO ===== -->
+    <!-- ===== LA IDEA: las palabras se encienden al bajar (js/main.js) ===== -->
+    <section class="idea" id="pensamos">
+      <div class="container"><h2 id="frase">La publicidad bonita que no vende es decoración.</h2>
+      <ul class="escenas"><li>Publicas cuando te acuerdas.</li><li>Pagaste un video bonito y no entró nadie nuevo.</li><li>Tu competencia sale en todos lados y tú vendes mejor.</li></ul></div>
+    </section>
+
+    <!-- ===== CASOS DE ÉXITO =====
+         Los datos salen de lo que Pablo cuenta en cada video. -->
     <section class="bloque" id="casos">
       <div class="container">
         <h2>Casos de éxito</h2>
         <div class="casos">
           <article class="caso">
-            <button class="ver" type="button" data-video="assets/video/caso-del-marvin.mp4?v=9" aria-label="Ver el caso de Del Marvin"><span class="ver__m"><img src="assets/video/caso-del-marvin.jpg?v=9" alt="Pablo Huerta cuenta el caso del restaurante Del Marvin" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
+            <button class="ver" type="button" data-video="assets/video/caso-del-marvin.mp4?v=9" aria-label="Ver el caso de Del Marvin"><span class="ver__m"><img src="assets/img/caso-del-marvin.jpg" alt="Restaurante Del Marvin lleno, con música en vivo" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
             <div>
-              <h3>¿Cómo junta un restaurante medio millón de visitas en su ciudad?</h3>
-              <p>Del Marvin, Tecomán</p>
+              <h3>Del Marvin</h3>
+              <dl><dt>Antes</dt><dd>Buena comida, clima y música en vivo. Faltaba contarlo.</dd><dt>Qué hicimos</dt><dd>Un video para cada punto fuerte.</dd><dt>Qué pasó</dt><dd><b>Más de 500 mil vistas locales</b> entre todos sus videos.</dd></dl>
             </div>
           </article>
           <article class="caso">
-            <button class="ver" type="button" data-video="assets/video/caso-el-marinero.mp4?v=9" aria-label="Ver el caso de Pollería El Marinero"><span class="ver__m"><img src="assets/video/caso-el-marinero.jpg?v=9" alt="Pablo Huerta cuenta el caso de Pollería El Marinero" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
+            <button class="ver" type="button" data-video="assets/video/caso-el-marinero.mp4?v=9" aria-label="Ver el caso de Pollería El Marinero"><span class="ver__m"><img src="assets/img/caso-el-marinero.jpg" alt="Federico, dueño de Pollería El Marinero, con una pechuga rellena" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
             <div>
-              <h3>¿Se puede hacer viral una pollería?</h3>
-              <p>El Marinero, Tecomán</p>
+              <h3>Pollería El Marinero</h3>
+              <dl><dt>Antes</dt><dd>Federico nos buscó para atraer más clientes.</dd><dt>Qué hicimos</dt><dd>Cómo llegar, su producto, la compra y un video de humor.</dd><dt>Qué pasó</dt><dd><b>Casi 2,000 seguidores</b> de su misma ciudad.</dd></dl>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== EL TRABAJO: un tipo de negocio a la vez =====
-         Para agregar un video, copia un <a class="pieza"> (abre la red social)
-         o un <button class="ver pieza"> (se ve aquí mismo). Máximo 4 por pestaña. -->
-    <section class="bloque" id="trabajo">
-      <div class="container">
-        <h2 class="cifra"><span class="cifra__n" data-cuenta="9.8">9.8</span> <span class="cifra__t">millones de vistas en un año</span></h2>
-        <div class="fichas" role="tablist" aria-label="Trabajo por tipo de negocio"><button type="button" role="tab" id="t-restaurantes" aria-controls="p-restaurantes" aria-selected="true">Restaurantes</button><button type="button" role="tab" id="t-tiendas" aria-controls="p-tiendas" aria-selected="false" tabindex="-1">Tiendas</button><button type="button" role="tab" id="t-marca-personal" aria-controls="p-marca-personal" aria-selected="false" tabindex="-1">Marca personal</button><button type="button" role="tab" id="t-escuelas" aria-controls="p-escuelas" aria-selected="false" tabindex="-1">Escuelas y servicios</button></div>
-        <div class="paneles">
-          <div class="panel" role="tabpanel" id="p-restaurantes" aria-labelledby="t-restaurantes">
-              <button class="ver pieza" type="button" data-video="arranque/video/del-marvin.mp4?v=9" aria-label="Ver el video de Del Marvin"><span class="ver__m"><img src="arranque/video/del-marvin.jpg?v=9" alt="Promotor de Del Marvin hablando a cámara" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Del Marvin</b><span>Restaurante</span></button>
-              <a class="pieza" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589730404617479" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/gallo-1.jpg" alt="Video de Hamburguesas El Gallo" loading="lazy"></span><b>Hamburguesas El Gallo</b><span>6 millones de vistas</span></a>
-              <button class="ver pieza" type="button" data-video="arranque/video/la-gonzalena.mp4?v=9" aria-label="Ver el video de La Gonzaleña"><span class="ver__m"><img src="arranque/video/la-gonzalena.jpg?v=9" alt="Hamburguesa con papas de La Gonzaleña" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>La Gonzaleña</b><span>Restaurante</span></button>
-              <a class="pieza" href="https://www.facebook.com/share/r/1CMVC8RKzP/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/armando-1.jpg" alt="Video de Tacos Armando Sánchez" loading="lazy"></span><b>Tacos Armando Sánchez</b><span>179 mil vistas</span></a>
-          </div>
-          <div class="panel" role="tabpanel" id="p-tiendas" aria-labelledby="t-tiendas">
-              <button class="ver pieza" type="button" data-video="arranque/video/tienda-precio.mp4?v=9" aria-label="Ver el video de Fashion K"><span class="ver__m"><img src="arranque/video/tienda-precio.jpg?v=9" alt="Vendedora de Fashion K mostrando una blusa" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Fashion K</b><span>Boutique</span></button>
-              <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7656493909622787344" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/myparfum-1.jpg" alt="Video de MyParfum" loading="lazy"></span><b>MyParfum</b><span>86 mil vistas</span></a>
-              <button class="ver pieza" type="button" data-video="arranque/video/tienda-prueba.mp4?v=9" aria-label="Ver el video de Gutiérrez Fragances"><span class="ver__m"><img src="arranque/video/tienda-prueba.jpg?v=9" alt="Vendedor de Gutiérrez Fragances en su puesto" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Gutiérrez Fragances</b><span>Perfumería</span></button>
-              <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7672132832617041153" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/myparfum-2.jpg" alt="Video de MyParfum" loading="lazy"></span><b>MyParfum</b><span>62 mil vistas</span></a>
-          </div>
-          <div class="panel" role="tabpanel" id="p-marca-personal" aria-labelledby="t-marca-personal">
-              <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7678052690076749076" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/damian-1.jpg" alt="Video de Damián Torres" loading="lazy"></span><b>Damián Torres</b><span>De nuestro equipo, 66 mil vistas</span></a>
-              <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7688905699195161857" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/damian-2.jpg" alt="Video de Damián Torres" loading="lazy"></span><b>Damián Torres</b><span>De nuestro equipo, 55 mil vistas</span></a>
-              <a class="pieza" href="https://www.tiktok.com/@damian.torres2008/video/7678587070218194197" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/damian-3.jpg" alt="Video de Damián Torres" loading="lazy"></span><b>Damián Torres</b><span>De nuestro equipo, 45 mil vistas</span></a>
-              <a class="pieza" href="https://www.facebook.com/share/r/1JVsJ3m7nW/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/enoc-nelson.jpg" alt="Video de Enoc Nelson" loading="lazy"></span><b>Enoc Nelson</b><span>Abogado</span></a>
-          </div>
-          <div class="panel" role="tabpanel" id="p-escuelas" aria-labelledby="t-escuelas">
-              <button class="ver pieza" type="button" data-video="arranque/video/cecap.mp4?v=9" aria-label="Ver el video de CECAP"><span class="ver__m"><img src="arranque/video/cecap.jpg?v=9" alt="Maestra de CECAP hablando a cámara" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>CECAP</b><span>Escuela</span></button>
-              <a class="pieza" href="https://www.tiktok.com/@blingbling_studi0/video/7651117966943063316" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/blingbling.jpg" alt="Video de Bling Bling Studio" loading="lazy"></span><b>Bling Bling Studio</b><span>20 mil vistas</span></a>
-              <a class="pieza" href="https://www.facebook.com/share/r/1Hw6garrDz/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/staccato.jpg" alt="Video de Escuela Staccato" loading="lazy"></span><b>Escuela Staccato</b><span>Música</span></a>
-          </div>
-        </div>
-        <details class="todos"><summary>Ver todos los negocios</summary><p>Del Marvin, La Gonzaleña, Hamburguesas El Gallo, Tacos Armando Sánchez, Taquería Barreto, Pollería El Marinero, Ralo Pizza, Hamburguesas El Gallito, Elotes del Parque, MyParfum, Fashion K, Gutiérrez Fragances, Damián Torres, Enoc Nelson, CECAP, Escuela Staccato, Bling Bling Studio, Mandaditos Brandy de la Costa y Pines Colima.</p><p>Vistas de TikTok y Facebook, noviembre de 2026.</p></details>
       </div>
     </section>
 
@@ -235,24 +208,80 @@
          Las frases son textuales, tomadas del video. No las cambies. -->
     <section class="bloque" id="experiencias">
       <div class="container vive">
-        <button class="ver" type="button" data-video="arranque/video/testimonio-barreto.mp4" aria-label="Escuchar a Porfirio, de Taquería Barreto"><span class="ver__m"><img src="assets/img/porfirio.jpg" alt="Porfirio, de Taquería Barreto, durante la grabación" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
+        <button class="ver" type="button" data-video="arranque/video/testimonio-barreto.mp4" aria-label="Escuchar a Porfirio, de Taquería Barreto"><span class="ver__m"><img src="assets/img/porfirio-cerca.jpg" alt="Porfirio, de Taquería Barreto, durante la grabación" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span></button>
         <figure>
           <blockquote><h2>«Las ventas me subieron mucho»</h2></blockquote>
-          <figcaption><b>Porfirio</b> Taquería Barreto, Tecomán</figcaption>
+          <figcaption><b>Porfirio, Taquería Barreto</b> Después de casi un mes trabajando juntos</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ===== SERVICIOS ===== -->
+    <!-- ===== EL TRABAJO: un tipo de negocio a la vez =====
+         Para agregar un video, copia un <a class="pieza"> (abre la red social)
+         o un <button class="ver pieza"> (se ve aquí mismo). Máximo 3 por pestaña, solo clientes. -->
+    <section class="bloque" id="trabajo">
+      <div class="container">
+        <h2><span data-cuenta="9.8">9.8</span> millones de vistas en un año</h2>
+        <div class="fichas" role="tablist" aria-label="Trabajo por tipo de negocio"><button type="button" role="tab" id="t-restaurantes" aria-controls="p-restaurantes" aria-selected="true">Restaurantes</button><button type="button" role="tab" id="t-tiendas" aria-controls="p-tiendas" aria-selected="false" tabindex="-1">Tiendas</button><button type="button" role="tab" id="t-escuelas" aria-controls="p-escuelas" aria-selected="false" tabindex="-1">Escuelas y más</button></div>
+        <div class="paneles">
+          <div class="panel" role="tabpanel" id="p-restaurantes" aria-labelledby="t-restaurantes">
+              <button class="ver pieza" type="button" data-video="arranque/video/del-marvin.mp4?v=9" aria-label="Ver el video de Del Marvin"><span class="ver__m"><img src="arranque/video/del-marvin.jpg?v=9" alt="Promotor de Del Marvin hablando a cámara" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Del Marvin</b><span>Restaurante</span></button>
+              <a class="pieza" href="https://www.tiktok.com/@hamburguesas_gallo/video/7669589730404617479" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/gallo-1.jpg" alt="Video de Hamburguesas El Gallo" loading="lazy"></span><b>El Gallo</b><span>6 millones de vistas</span></a>
+              <button class="ver pieza" type="button" data-video="arranque/video/la-gonzalena.mp4?v=9" aria-label="Ver el video de La Gonzaleña"><span class="ver__m"><img src="arranque/video/la-gonzalena.jpg?v=9" alt="Hamburguesa con papas de La Gonzaleña" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>La Gonzaleña</b><span>Restaurante</span></button>
+          </div>
+          <div class="panel" role="tabpanel" id="p-tiendas" aria-labelledby="t-tiendas">
+              <button class="ver pieza" type="button" data-video="arranque/video/tienda-precio.mp4?v=9" aria-label="Ver el video de Fashion K"><span class="ver__m"><img src="arranque/video/tienda-precio.jpg?v=9" alt="Vendedora de Fashion K mostrando una blusa" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Fashion K</b><span>Boutique</span></button>
+              <a class="pieza" href="https://www.tiktok.com/@myparfum.tecoman/video/7656493909622787344" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/myparfum-1.jpg" alt="Video de MyParfum" loading="lazy"></span><b>MyParfum</b><span>Perfumería</span></a>
+              <button class="ver pieza" type="button" data-video="arranque/video/tienda-prueba.mp4?v=9" aria-label="Ver el video de Gutiérrez Fragances"><span class="ver__m"><img src="arranque/video/tienda-prueba.jpg?v=9" alt="Vendedor de Gutiérrez Fragances en su puesto" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>Gutiérrez Fragances</b><span>Perfumería</span></button>
+          </div>
+          <div class="panel" role="tabpanel" id="p-escuelas" aria-labelledby="t-escuelas">
+              <button class="ver pieza" type="button" data-video="arranque/video/cecap.mp4?v=9" aria-label="Ver el video de CECAP"><span class="ver__m"><img src="arranque/video/cecap.jpg?v=9" alt="Maestra de CECAP hablando a cámara" loading="lazy"><span class="ver__p" aria-hidden="true"></span></span><b>CECAP</b><span>Escuela</span></button>
+              <a class="pieza" href="https://www.facebook.com/share/r/1JVsJ3m7nW/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/enoc-nelson.jpg" alt="Video de Enoc Nelson" loading="lazy"></span><b>Enoc Nelson</b><span>Abogado</span></a>
+              <a class="pieza" href="https://www.facebook.com/share/r/1Hw6garrDz/" target="_blank" rel="noopener"><span class="ver__m"><img src="assets/img/portafolio/staccato.jpg" alt="Video de Escuela Staccato" loading="lazy"></span><b>Escuela Staccato</b><span>Música</span></a>
+          </div>
+        </div>
+        <details class="todos"><summary>Ver todos los negocios</summary><p>Del Marvin, La Gonzaleña, Hamburguesas El Gallo, Tacos Armando Sánchez, Taquería Barreto, Pollería El Marinero, Ralo Pizza, Hamburguesas El Gallito, Elotes del Parque, MyParfum, Fashion K, Gutiérrez Fragances, Enoc Nelson, CECAP, Escuela Staccato, Bling Bling Studio, Mandaditos Brandy de la Costa y Pines Colima.</p><p>Vistas de TikTok y Facebook, noviembre de 2026.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== SERVICIO: camino, precio y garantías ===== -->
     <section class="bloque" id="servicios">
       <div class="container">
         <h2>Cómo te posicionamos en 4 meses</h2>
-        <ul class="pasos">
-          <li><h3>Contenido profesional</h3><p>Escribimos el guion, vamos a tu local y te dirigimos frente a la cámara.</p></li>
-          <li><h3>Presencia diaria</h3><p>Manejamos tus redes y publicamos todos los días.</p></li>
-          <li><h3>Anuncios incluidos</h3><p>Tus videos llegan a la gente de tu zona que sí puede comprarte.</p></li>
-        </ul>
-        <a class="btn" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20servicio%20de%20Posicionamiento" target="_blank" rel="noopener" data-wa="posicionamiento">Posicionar mi negocio</a>
+        <ol class="ruta">
+          <li><span>Semana 1</span><h3>Guion y grabación</h3><p>Escribimos, vamos a tu local y te dirigimos.</p></li>
+          <li><span>Semana 2</span><h3>Sales en redes</h3><p>Publicamos todos los días y arrancan tus anuncios.</p></li>
+          <li><span>Cada mes</span><h3>Números claros</h3><p>Vemos juntos qué funcionó y qué sigue.</p></li>
+          <li><span>Mes 4</span><h3>Comparamos</h3><p>Tu negocio contra el día uno.</p></li>
+        </ol>
+        <div class="trato">
+          <div class="trato__p">
+            <p class="precio">$14,000 <small>al mes, 4 meses</small></p>
+            <p>Ya incluye $3,000 mensuales para tus anuncios.</p>
+            <div class="cuenta"><label for="deja">¿Cuánto te deja un cliente nuevo?</label><span class="cuenta__c">$<input id="deja" type="number" inputmode="numeric" min="1" max="99999" value="350"></span><p id="cuenta" role="status">Se paga con <b>40 clientes nuevos</b> al mes.</p><p><small>Es una cuenta, no una promesa.</small></p></div>
+          </div>
+          <ul class="trato__g">
+            <li><b>Si el primer mes no cumplimos, te vas</b> sin penalización.</li>
+            <li><b>Si a los 4 meses no llegamos a la meta, seguimos sin cobrarte.</b> La meta va por escrito.</li>
+            <li><b>No trabajamos con tu competencia.</b> Un negocio por giro en cada ciudad.</li>
+          </ul>
+        </div>
+        <a class="btn" href="#empieza">Ver si mi giro está libre</a>
+        <p class="nopara">No es para ti si apenas abres o si buscas un solo video. Para eso está <a href="arranque/">la promoción de $3,000</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== CUATRO PREGUNTAS: terminan en WhatsApp con todo escrito (js/main.js) ===== -->
+    <section class="bloque" id="empieza">
+      <div class="container">
+        <div class="quiz" id="quiz">
+          <div class="quiz__a" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <h2 id="quiz-t" tabindex="-1">¿Qué negocio tienes?</h2>
+          <div class="quiz__o" id="quiz-o"></div>
+          <div class="quiz__f" id="quiz-f" hidden></div>
+          <button class="quiz__r" id="quiz-r" type="button" hidden>Regresar</button>
+          <noscript><a class="btn" href="https://wa.me/523123035923?text=Hola%20Pablo%2C%20quiero%20saber%20si%20mi%20giro%20est%C3%A1%20libre">Escribir por WhatsApp</a></noscript>
+        </div>
       </div>
     </section>
 
@@ -261,9 +290,9 @@
       <div class="promo__in">
         <div class="promo__n"><span class="promo__e">Promoción de inicio de año</span><strong>$3,000</strong></div>
         <div>
-          <h2>3 reels para tu negocio</h2>
-          <p>Una visita, un solo pago y tus videos listos 2 días después de grabar.</p>
-          <p class="promo__b" id="promo-bono" hidden><b>Aparta a más tardar el 31 de enero y te llevas un cuarto reel.</b></p>
+          <h2>¿Quieres probarnos primero?</h2>
+          <p>3 videos para tu negocio con una visita y un solo pago. Los recibes 2 días después de grabar.</p>
+          <p class="promo__b" id="promo-bono" hidden><b>Aparta a más tardar el 31 de enero y te llevas un cuarto video.</b></p>
           <a class="btn btn--white" href="arranque/">Elegir mi fecha</a>
         </div>
       </div>
@@ -274,10 +303,11 @@
       <div class="container dudas">
         <h2>Lo que nos preguntan</h2>
         <div>
-          <details><summary>¿Cómo empezamos?</summary><p>Para posicionar tu negocio, escríbenos por WhatsApp y armamos tu plan. Para la promoción de 3 reels, <a href="arranque/">eliges tu fecha y pagas en línea</a>, sin mandar mensaje.</p></details>
+          <details><summary>Ya trabajé con otra agencia y no funcionó</summary><p>Por eso la meta va por escrito. Si el primer mes no cumplimos, te vas sin penalización. Si a los 4 meses no llegamos, seguimos sin cobrarte.</p></details>
+          <details><summary>¿Cuánto tiempo me va a quitar?</summary><p>Las sesiones de grabación y una revisión al mes. Los guiones, la edición, las publicaciones y los anuncios los hacemos nosotros.</p></details>
           <details><summary>¿En qué ciudades trabajan?</summary><p>En Tecomán, Colima y Manzanillo, con el mismo precio. El traslado ya va incluido.</p></details>
-          <details><summary>¿Los anuncios van incluidos?</summary><p>Sí. Posicionamiento incluye anuncios los 4 meses, con todo y la inversión. La promoción de 3 reels incluye tu campaña publicitaria sin pagar extra.</p></details>
-          <details><summary>¿Tengo que saber qué decir en cámara?</summary><p>No. Contestas unas preguntas de tu negocio, escribimos el guion y te dirigimos en cada toma.</p></details>
+          <details><summary>¿Los anuncios van incluidos?</summary><p>Sí. Posicionamiento incluye anuncios los 4 meses, con todo y la inversión. La promoción de $3,000 incluye tu campaña publicitaria sin pagar extra.</p></details>
+          <details><summary>¿Y si me da pena salir a cuadro?</summary><p>Es normal. Contestas unas preguntas de tu negocio, escribimos el guion y te dirigimos en cada toma.</p></details>
         </div>
       </div>
     </section>
@@ -317,6 +347,6 @@
     <button class="cine__x" type="button" id="cine-x" aria-label="Cerrar el video"></button>
   </dialog>
 
-  <script src="js/main.js?v=20"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>

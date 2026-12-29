@@ -5,11 +5,11 @@
   <!-- Candado: solo carga programas de estos sitios. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paquete Inicio de Año: 3 videos para tu negocio en 2 días | Creache</title>
+  <title>Paquete Inicio de Año: 3 videos para tu negocio por $3,000 | Creache</title>
   <meta name="description" content="Vamos a tu negocio, grabamos y te entregamos 3 videos editados. Un solo pago. Elige tu fecha y paga en línea. Tecomán, Colima y Manzanillo.">
   <link rel="canonical" href="https://creachemarketing.com/arranque/">
   <meta name="theme-color" content="#b01229">
-  <meta property="og:title" content="Tus 3 videos, listos en 2 días">
+  <meta property="og:title" content="Tus 3 videos, 2 días después de grabar">
   <meta property="og:description" content="Un solo pago. Elige tu fecha y paga en línea. Tecomán, Colima y Manzanillo.">
   <meta property="og:url" content="https://creachemarketing.com/arranque/">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css?v=11">
-  <link rel="stylesheet" href="arranque.css?v=8">
+  <link rel="stylesheet" href="arranque.css?v=9">
 </head>
 <body class="arr">
   <p class="prueba" id="avisoPrueba" hidden>Vista de prueba: las fechas son de ejemplo y no se cobra nada.</p>
@@ -36,11 +36,15 @@
     <section class="prod">
       <div class="container prod__in">
         <div class="prod__txt">
-          <h1>Tus 3 videos, listos en 2 días</h1>
+          <h1>Tus 3 videos, 2 días después de grabar</h1>
           <p class="prod__lead">Vamos a tu negocio, escribimos el guion y grabamos. Tú solo eliges el día.</p>
           <div class="compra">
             <p class="compra__p"><span data-precio>$3,000</span><small>un solo pago</small></p>
-            <a class="btn btn--white compra__b" href="#form">Elegir mi día</a>
+            <ul class="compra__l"><li>3 videos editados</li><li>Campaña de anuncios, sin pagar extra</li><li>Revisión de tu perfil</li></ul>
+          </div>
+          <div class="elige" id="elige" role="group" aria-labelledby="elige-t">
+            <p id="elige-t">¿Dónde está tu negocio?</p>
+            <button type="button" data-c="colima">Colima</button><button type="button" data-c="tecoman">Tecomán</button><button type="button" data-c="manzanillo">Manzanillo</button>
           </div>
           <p class="compra__f">Si cancelas 48 horas antes, te devolvemos todo.</p>
         </div>
@@ -58,14 +62,14 @@
         <button class="reel__v voz__v" type="button" aria-label="Oír a Porfirio, de Taquería Barreto"><video src="video/testimonio-barreto.mp4" poster="video/testimonio-barreto.jpg" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button>
         <figure>
           <blockquote><h2>«Las ventas me subieron mucho»</h2></blockquote>
-          <figcaption><b>Porfirio</b> Taquería Barreto, Tecomán</figcaption>
+          <figcaption><b>Porfirio, Taquería Barreto</b> Después de casi un mes trabajando juntos</figcaption>
         </figure>
       </div>
       <div class="container">
         <ul class="cifras" id="cifras">
-          <li><b>6 M</b>Hamburguesas El Gallo</li><li><b>150 mil</b>Del Marvin</li><li><b>86 mil</b>MyParfum</li>
+          <li><b>6 M</b>Hamburguesas El Gallo</li><li><b>150 mil</b>Del Marvin</li><li><b>+30</b>negocios en un año</li>
         </ul>
-        <p class="nota">Vistas de un solo video, noviembre de 2026. Cada negocio es diferente.</p>
+        <p class="nota">Las vistas son de un solo video, noviembre de 2026. Cada negocio es diferente.</p>
       </div>
     </section>
 
@@ -78,6 +82,7 @@
             <li>3 videos editados y con subtítulos</li>
             <li>Tu campaña publicitaria, sin pagar extra</li>
             <li>Guion y grabación en tu negocio</li>
+            <li>Una revisión de tu perfil</li>
             <li>Tus resultados por videollamada a los 10 días</li>
             <li id="bono" hidden><strong>Un cuarto video</strong> <span></span></li>
           </ul>
@@ -96,12 +101,15 @@
           <fieldset id="fsDia" hidden>
             <legend>¿Qué día grabamos?</legend>
             <p class="ayuda" id="msgDia" role="status"></p>
+            <div class="ops pronto" id="pronto" role="group" aria-label="Próximos días libres"></div>
+            <button class="mas" id="mas" type="button" hidden>Ver más días</button>
             <div class="cal" id="cal" hidden>
               <div class="cal__h"><button type="button" id="antes" aria-label="Mes anterior">‹</button><strong id="mes" aria-live="polite"></strong><button type="button" id="despues" aria-label="Mes siguiente">›</button></div>
               <div class="cal__s" aria-hidden="true"><i>Lu</i><i>Ma</i><i>Mi</i><i>Ju</i><i>Vi</i><i>Sá</i><i>Do</i></div>
               <div class="cal__d" id="dias"></div>
             </div>
             <div class="ops ops--h" id="horas" role="group" aria-label="Hora de inicio"></div>
+            <p class="ayuda otro" id="otro" hidden>¿Ningún día te queda? <a href="https://wa.me/523123035923?text=Hola%2C%20quiero%20los%203%20videos%20pero%20ning%C3%BAn%20d%C3%ADa%20me%20queda" target="_blank" rel="noopener">Escríbenos y lo acomodamos</a>.</p>
           </fieldset>
 
           <div id="fin" hidden>
@@ -164,10 +172,10 @@
 
   <div class="barra fuera" id="barra"><p><strong data-precio>$3,000</strong><small>un solo pago</small></p><a class="btn" href="#form">Elegir mi día</a></div>
 
-  <script src="config.js?v=5"></script>
+  <script src="config.js?v=6"></script>
   <script src="medir.js?v=7"></script>
-  <script src="clics.js?v=1"></script>
-  <script src="giros.js?v=5"></script>
-  <script src="arranque.js?v=15"></script>
+  <script src="clics.js?v=2"></script>
+  <script src="giros.js?v=6"></script>
+  <script src="arranque.js?v=16"></script>
 </body>
 </html>

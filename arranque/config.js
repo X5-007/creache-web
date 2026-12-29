@@ -18,6 +18,9 @@ window.ARRANQUE = {
     texto: "si apartas antes del 1 de febrero: cómo llegar a tu negocio."
   },
 
+  // Días en que nadie graba aunque la agenda los marque libres (año-mes-día)
+  cerrado: ["2027-01-01"],
+
   // Video de bienvenida (sale media hora después del pago). Vacío = la página sale sin video.
   videoBienvenida: "",
 

@@ -126,6 +126,64 @@ if (!calma && "IntersectionObserver" in window) {
   ojo.observe(cifra);
 }
 
+// ---------- Cuenta: con cuántos clientes se paga el servicio ----------
+const deja = document.getElementById("deja");
+const PRECIO_MES = 14000;
+deja.addEventListener("input", () => {
+  const v = Number(deja.value);
+  const n = v > 0 ? Math.ceil(PRECIO_MES / v) : 0;
+  document.getElementById("cuenta").innerHTML = n ? `Se paga con <b>${n.toLocaleString("es-MX")} ${n === 1 ? "cliente nuevo" : "clientes nuevos"}</b> al mes.` : "Escribe una cantidad.";
+});
+
+// ---------- Cuatro preguntas que terminan en WhatsApp con todo escrito. No se guarda nada ----------
+const PREGUNTAS = [
+  ["¿Qué negocio tienes?", "Giro", ["Restaurante o comida", "Tienda", "Salud o belleza", "Gimnasio", "Escuela", "Otro"]],
+  ["¿En qué ciudad está?", "Ciudad", ["Colima", "Manzanillo", "Tecomán", "Otra"]],
+  ["¿Cuánto vendes al mes?", "Ventas al mes", ["Menos de $50 mil", "$50 a $150 mil", "$150 a $500 mil", "Más de $500 mil", "Prefiero no decir"]],
+  ["¿Qué quieres lograr?", "Quiero", ["Más clientes nuevos", "Que mi ciudad me conozca", "Dejar de hacerlo yo"]]
+];
+const quiz = { t: document.getElementById("quiz-t"), o: document.getElementById("quiz-o"), f: document.getElementById("quiz-f"), r: document.getElementById("quiz-r"), a: [...document.querySelectorAll(".quiz__a i")] };
+let dicho = [];
+const contacto = (boton) => {
+  window.gtag("event", "clic_whatsapp", { boton });
+  if (typeof window.fbq === "function") window.fbq("track", "Contact", { content_name: boton });
+};
+function pregunta(mueve) {
+  const n = dicho.length, fin = n === PREGUNTAS.length;
+  quiz.a.forEach((x, i) => { x.className = i <= n ? "on" : ""; });
+  quiz.r.hidden = !n; quiz.f.hidden = !fin; quiz.o.hidden = fin;
+  quiz.o.textContent = quiz.f.textContent = "";
+  if (!fin) {
+    quiz.t.textContent = PREGUNTAS[n][0];
+    PREGUNTAS[n][2].forEach((op) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = op.replace(" mil", "\u00a0mil"); b.dataset.wa = `Pregunta ${n + 1}`;
+      b.addEventListener("click", () => { dicho.push(op); window.gtag("event", "pregunta", { numero: n + 1 }); pregunta(true); });
+      quiz.o.append(b);
+    });
+  } else {
+    const empieza = dicho[2] === "Menos de $50 mil";   // a quien va empezando le conviene la promoción
+    quiz.t.textContent = empieza ? "Empieza con 3 videos por $3,000" : "Listo, ya está tu mensaje";
+    const texto = ["Hola Pablo, quiero saber si mi giro está libre.", ...PREGUNTAS.map((q, i) => `${q[1]}: ${dicho[i]}`)].join("\n");
+    const p = document.createElement("p");
+    p.textContent = empieza ? "Es un solo pago y te dice si funciona para ti. Si prefieres el servicio de 4 meses, escríbeme." : "Se abre WhatsApp con tus respuestas. Tú solo lo mandas.";
+    const wa = document.createElement("a");
+    wa.href = "https://wa.me/523123035923?text=" + encodeURIComponent(texto); wa.target = "_blank"; wa.rel = "noopener";
+    wa.className = empieza ? "btn btn--linea" : "btn"; wa.textContent = empieza ? "Escribir por WhatsApp" : "Mandar por WhatsApp"; wa.dataset.wa = "cuatro preguntas";
+    wa.addEventListener("click", () => contacto("cuatro preguntas"));
+    const caja = document.createElement("div"); caja.className = "quiz__b";
+    if (empieza) { const c = document.createElement("a"); c.className = "btn"; c.href = "arranque/"; c.textContent = "Elegir mi día"; caja.append(c); }
+    caja.append(wa);
+    const yo = document.createElement("p"); yo.className = "quiz__y";
+    const foto = document.createElement("img"); foto.src = "assets/img/pablo-ache.jpg"; foto.alt = ""; foto.width = foto.height = 48;
+    yo.append(foto, "Te contesta Pablo, fundador de Creache.");
+    quiz.f.append(p, caja, yo);
+  }
+  if (mueve) quiz.t.focus({ preventScroll: true });
+}
+quiz.r.addEventListener("click", () => { dicho.pop(); pregunta(true); });
+pregunta(false);
+
 // ---------- Bono de la promoción: se muestra y se quita solo, según arranque/config.js ----------
 const bono = (window.ARRANQUE || {}).bono;
 const hoy = new Date(Date.now() - 6 * 36e5).toISOString().slice(0, 10);
@@ -134,8 +192,7 @@ if (bono && bono.activo && hoy <= bono.hasta) document.getElementById("promo-bon
 // ---------- Medición de clics a WhatsApp ----------
 document.querySelectorAll("a[data-wa]").forEach((link) => {
   link.addEventListener("click", () => {
-    window.gtag("event", "clic_whatsapp", { boton: link.dataset.wa });
-    if (typeof window.fbq === "function") window.fbq("track", "Contact", { content_name: link.dataset.wa });
+    contacto(link.dataset.wa);
   });
 });
 

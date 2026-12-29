@@ -16,7 +16,7 @@
   var v = { segundos: 0, bajo: 0, zonas: {}, clics: {}, videos: {}, pasos: [] }, n = 0, ultimo = "", espera = 0, parte = "";
 
   /* ---------- Nombres claros para cada parte ---------- */
-  var ZONA = { inicio: "Portada", pensamos: "Cómo pensamos", casos: "Casos", trabajo: "Trabajo", experiencias: "Experiencias", servicios: "Servicios", promocion: "Promoción $3,000", preguntas: "Preguntas", equipo: "Equipo", agenda: "Agenda" };
+  var ZONA = { inicio: "Portada", pensamos: "Cómo pensamos", casos: "Casos", trabajo: "Trabajo", experiencias: "Experiencias", servicios: "Servicio y precio", empieza: "Cuatro preguntas", promocion: "Promoción $3,000", preguntas: "Preguntas", equipo: "Equipo", agenda: "Agenda" };
   function limpio(t, k) { return String(t || "").replace(/\s+/g, " ").trim().slice(0, k || 60); }
   function zona(e) {
     var s = e && e.closest && e.closest("section, header, footer, .barra, #barra"); if (!s) return "Otra parte";

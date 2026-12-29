@@ -13,12 +13,18 @@ body.arr { background: var(--white); padding-bottom: 0; }
 /* Producto: primera pantalla */
 .prod { background: var(--maroon); color: rgba(255,255,255,.92); padding: 44px 0 90px; }
 .prod__in { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.02fr); gap: 72px; align-items: center; }
-.arr .prod h1 { font-size: clamp(3.5rem, 7.2vw, 6.7rem); line-height: .95; color: #fff; }
+.arr .prod h1 { font-size: clamp(3.2rem, 5.3vw, 5rem); line-height: .98; color: #fff; }
 .prod__lead { font-size: 1.2rem; line-height: 1.5; max-width: 23em; margin-top: 1.5rem; }
 .compra { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 2.2rem; }
 .compra__p { font: 400 3.6rem/1 var(--font-display); color: #fff; font-variant-numeric: tabular-nums; }
 .compra__p small { display: block; font: 500 .95rem var(--font-body); color: rgba(255,255,255,.8); margin-top: .4rem; }
-.compra__b { font-size: 1.12rem; min-height: 60px; padding-inline: 2.3rem; }
+.compra__l { list-style: none; border-left: 1px solid rgba(255,255,255,.28); padding-left: 26px; line-height: 1.6; }
+.elige { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; max-width: 480px; margin-top: 1.8rem; }
+.elige p { grid-column: 1/-1; font-weight: 600; color: #fff; }
+.elige button { min-height: 58px; border: 2px solid #fff; border-radius: 99px; background: #fff; color: var(--red); font: 700 1.02rem var(--font-body); padding: 0 .4rem; cursor: pointer; transition: transform .15s, background .2s; }
+.elige button:hover { background: var(--cream); }
+.elige button:active { transform: scale(.97); }
+.elige button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 .compra__f { font-size: .95rem; margin-top: 1.2rem; color: rgba(255,255,255,.8); }
 .galeria { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
 .reel { min-width: 0; }
@@ -78,7 +84,17 @@ body.arr { background: var(--white); padding-bottom: 0; }
 .ops input:focus-visible + span, .ops button:focus-visible, .cal button:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; }
 .ops--h { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(110px,1fr)); }
 .ops--h:empty { display: none; }
-.cal { max-width: 460px; }
+.pronto { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: .8rem; }
+.pronto:empty { display: none; }
+.pronto button { padding: .7rem .2rem; line-height: 1.2; }
+.pronto small { font: 500 .82rem var(--font-body); }
+.pronto b { font: 400 1.9rem/1.1 var(--font-display); }
+.mas { min-height: 44px; margin-top: .4rem; border: 0; background: none; padding: 0; color: var(--red); font: 600 .97rem var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mas[hidden], .otro[hidden] { display: none; }
+.mas:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; }
+.otro { margin-top: 1rem; }
+.otro a { color: var(--red); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cal { max-width: 460px; margin-top: 1rem; }
 .cal__h { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
 .cal__h strong { color: var(--maroon); }
 .cal__h strong::first-letter { text-transform: uppercase; }
@@ -185,12 +201,14 @@ body.arr.bien { background: var(--maroon); color: rgba(255,255,255,.92); min-hei
 }
 @media (max-width: 700px) {
   .prod { padding: 26px 0 56px; }
-  .arr .prod h1 { font-size: clamp(3.3rem, 16.4vw, 4.6rem); }
+  .arr .prod h1 { font-size: clamp(2.9rem, 14.6vw, 4.2rem); }
   .prod__lead { font-size: 1.08rem; margin-top: 1rem; }
-  .compra { margin-top: 1.4rem; gap: 16px; justify-content: space-between; flex-wrap: nowrap; }
+  .compra { margin-top: 1.2rem; gap: 16px; flex-wrap: nowrap; }
+  .compra__l { padding-left: 16px; font-size: .92rem; line-height: 1.45; }
+  .elige { margin-top: 1.2rem; gap: 8px; }
+  .elige button { min-height: 54px; font-size: .97rem; }
   .compra__p { font-size: 2.9rem; }
   .compra__p small { font-size: .88rem; }
-  .compra__b { flex: 1; min-height: 58px; padding-inline: 1rem; }
   .compra__f { font-size: .88rem; margin-top: .9rem; }
   .sec { padding: 72px 0; }
   .galeria { gap: 8px; }

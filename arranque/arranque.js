@@ -35,7 +35,7 @@
       b.setAttribute("aria-label", "Activar sonido del video de " + NOMBRE[k]);
       f.querySelector("figcaption").textContent = NOMBRE[k];
     });
-    var CIFRA = { marvin: ["150 mil", "Del Marvin"], gallo: ["6 M", "Hamburguesas El Gallo"], myparfum: ["86 mil", "MyParfum"], gallito: ["531 mil", "Hamburguesas El Gallito"], armando: ["179 mil", "Tacos Armando Sánchez"], blingbling: ["20 mil", "Bling Bling Studio, uñas"] };
+    var CIFRA = { marvin: ["150 mil", "Del Marvin"], gallo: ["6 M", "Hamburguesas El Gallo"], treinta: ["+30", "negocios en un año"], gallito: ["531 mil", "Hamburguesas El Gallito"], armando: ["179 mil", "Tacos Armando Sánchez"] };
     [].forEach.call($("cifras").children, function (li, i) { var c = CIFRA[G.casos[i]]; li.innerHTML = "<b></b>"; li.firstChild.textContent = c[0]; li.append(c[1]); });
   }
 
@@ -62,7 +62,7 @@
       l.forEach(function (e) { vistos += e.isIntersecting ? 1 : e.target._v ? -1 : 0; e.target._v = e.isIntersecting; });
       $("barra").classList.toggle("fuera", vistos > 0);
     });
-    barra.observe(document.querySelector(".compra__b")); barra.observe(form);
+    barra.observe($("elige")); barra.observe(form);
   }
   document.querySelectorAll("button.reel__v").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -90,17 +90,26 @@
   function cargaDias() {
     var c = form.ciudad.value, yo = ++pedido;
     if (c) medirPaso("ciudad", c);
-    fecha = hora = null; libres = {}; $("horas").innerHTML = ""; $("cal").hidden = $("fin").hidden = true;
+    fecha = hora = null; libres = {}; $("horas").innerHTML = $("pronto").innerHTML = ""; $("cal").hidden = $("mas").hidden = $("otro").hidden = $("fin").hidden = true;
     $("fsDia").hidden = false; resume();
     $("msgDia").hidden = false; $("msgDia").textContent = "Buscando días libres…";
     return (PRUEBA ? ejemplo() : pide(C.api + "?accion=disponibilidad&ciudad=" + c)).then(function (r) {
       if (yo !== pedido) return;
       if (!r.ok) throw new Error(r.error);
       if (r.precio) ponPrecio(r.precio);
+      r.dias = r.dias.filter(function (d) { return (C.cerrado || []).indexOf(d.fecha) < 0; });
       r.dias.forEach(function (d) { libres[d.fecha] = d.horas; });
+      $("otro").hidden = false;
       if (!r.dias.length) { $("msgDia").textContent = "Por ahora no hay días libres en tu ciudad. Escríbenos por WhatsApp y te avisamos cuando se abra uno."; return; }
       mes = dia(r.dias[0].fecha); mes.setDate(1);
-      $("msgDia").textContent = r.nota || ""; $("msgDia").hidden = !r.nota; $("cal").hidden = false; pintaMes(); alcanza($("cal"));
+      $("msgDia").textContent = r.nota || ""; $("msgDia").hidden = !r.nota; pintaMes();
+      r.dias.slice(0, 4).forEach(function (d) {   // los próximos días libres, a un toque; el mes completo queda en «Ver más días»
+        var b = document.createElement("button"), t = dia(d.fecha); b.type = "button"; b.dataset.f = d.fecha; b.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-label", largo(d.fecha)); b.innerHTML = "<small></small><b></b><small></small>";
+        b.children[0].textContent = t.toLocaleDateString("es-MX", { weekday: "long" }); b.children[1].textContent = t.getDate(); b.children[2].textContent = t.toLocaleDateString("es-MX", { month: "long" });
+        $("pronto").appendChild(b);
+      });
+      $("mas").hidden = r.dias.length <= 4; alcanza($("pronto"));
     }).catch(function () {
       if (yo !== pedido) return;
       $("msgDia").textContent = "No pudimos cargar los días. Revisa tu conexión y vuelve a tocar tu ciudad.";
@@ -123,16 +132,24 @@
     $("antes").disabled = claves[0].slice(0, 7) >= este;
     $("despues").disabled = claves[claves.length - 1].slice(0, 7) <= este;
   }
-  $("dias").addEventListener("click", function (e) {
+  function eligeDia(e) {
     var b = e.target.closest("button"); if (!b || b.disabled) return;
     fecha = b.dataset.f; hora = null; $("fin").hidden = true; medirPaso("dia");
-    [].forEach.call($("dias").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    document.querySelectorAll("#dias button, #pronto button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.f === fecha)); });
     $("horas").innerHTML = "";
     libres[fecha].forEach(function (h) {
       var o = document.createElement("button"); o.type = "button"; o.textContent = hora12(h); o.dataset.h = h; o.setAttribute("aria-pressed", "false");
       $("horas").appendChild(o);
     });
     resume(); alcanza($("horas"));
+  }
+  $("dias").addEventListener("click", eligeDia); $("pronto").addEventListener("click", eligeDia);
+  $("mas").addEventListener("click", function () { $("cal").hidden = false; $("mas").hidden = true; alcanza($("cal")); });
+  /* Los botones de ciudad de la primera pantalla ya abren los días libres */
+  $("elige").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    form.ciudad.value = b.dataset.c; cargaDias();
+    form.scrollIntoView({ block: "start", behavior: quieto ? "auto" : "smooth" });
   });
   $("horas").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
