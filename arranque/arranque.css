@@ -222,6 +222,8 @@ body.arr.bien { background: var(--maroon); color: rgba(255,255,255,.92); min-hei
   .cifras li { font-size: .8rem; line-height: 1.3; }
   .form { padding: 24px 16px 20px; }
   .campos { grid-template-columns: 1fr; }
+  .pronto { gap: 6px; }
+  .pronto small { font-size: .74rem; }
   .ops span { font-size: .93rem; padding: .4rem .2rem; }
   .equipo { padding-bottom: 52px; }
   .arr:has(.barra) .pie { padding-bottom: 106px; }
