@@ -1,6 +1,9 @@
 /* Medición: Google Analytics y Pixel de Meta. Solo en creachemarketing.com. */
 (function () {
-  var C = window.ARRANQUE, enVivo = location.hostname.endsWith("creachemarketing.com");
+  var C = window.ARRANQUE, yo = false;
+  // ?yo=1 marca este aparato como tuyo: tus visitas no cuentan. ?yo=0 lo quita
+  try { var m = /[?&]yo=([01])/.exec(location.search); if (m) localStorage.setItem("yo", m[1]); yo = localStorage.getItem("yo") === "1"; } catch (_) {}
+  var enVivo = location.hostname.endsWith("creachemarketing.com") && !yo;
   function script(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -34,7 +37,7 @@
   // Pasos de la reservación, una vez por visita: dicen dónde se queda la gente. Nunca llevan datos del cliente
   var PASO = { agenda: "VerAgenda", ciudad: "ElegirCiudad", dia: "ElegirDia", hora: "AddToCart", datos: "EscribirDatos", error: "ErrorFormulario", whatsapp: "Contact" }, dados = {};
   window.medirPaso = function (p, detalle) {
-    var c = p + (detalle || ""); if (dados[c] || window.ARRANQUE_PRUEBA) return; dados[c] = 1;
+    var c = p + (detalle || ""); if (dados[c] || window.ARRANQUE_PRUEBA) return; dados[c] = 1; if (window.pasoVisita) pasoVisita(p + (detalle ? ": " + detalle : ""));
     var d = detalle ? { detalle: detalle } : {}, deMeta = p === "hora" || p === "whatsapp";
     if (window.fbq) fbq(deMeta ? "track" : "trackCustom", PASO[p], p === "hora" ? { value: C.precio, currency: "MXN", content_name: "Paquete Inicio de Año" } : d);
     if (enVivo && C.analytics) gtag("event", "paso_" + p, d);
@@ -45,6 +48,7 @@
     if (folio) clave(folio).then(function (k) { manda(evento, valor, k); }); else manda(evento, valor);
   };
   function manda(evento, valor, folio) {
+    if (window.pasoVisita && evento !== "ViewContent") pasoVisita(evento === "Purchase" ? "pagó" : "abrió el cobro");
     if (window.fbq) fbq("track", evento, { value: valor, currency: "MXN", content_name: "Paquete Inicio de Año" }, folio ? { eventID: folio } : undefined);
     if (enVivo && C.analytics && GA[evento]) gtag("event", GA[evento], { value: valor, currency: "MXN", transaction_id: folio, items: [{ item_name: "Paquete Inicio de Año", price: valor, quantity: 1 }] });
   }

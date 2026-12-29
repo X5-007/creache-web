@@ -76,13 +76,12 @@
 
   /* Agenda */
   function ejemplo() {
-    var r = [], d = dia(hoyColima());
+    var r = [], d = dia(hoyColima()), H = { tecoman: { 5: ["13:00", "15:30"], 6: ["09:00", "11:00", "16:00"], 0: ["09:00", "11:00"] }, manzanillo: { 1: ["11:00"], 2: ["11:00", "13:00"], 3: ["13:00"], 4: ["11:00", "13:00"] } }[form.ciudad.value] || { 1: ["09:00", "11:00", "16:00"], 2: ["11:00"], 3: ["09:00", "11:00", "13:00"], 4: ["09:00", "16:00"], 5: ["09:00", "11:00"] };
     for (var i = 3; i < 45; i++) {
       var x = new Date(d); x.setDate(d.getDate() + i);
-      if (x.getDay() === 0 || i % 5 === 0) continue;
-      r.push({ fecha: iso(x), horas: i % 3 ? ["09:00", "11:00", "16:00"] : ["11:00"] });
+      if (H[x.getDay()] && i % 5) r.push({ fecha: iso(x), horas: H[x.getDay()] });
     }
-    return Promise.resolve({ ok: true, precio: C.precio, dias: r });
+    return Promise.resolve({ ok: true, precio: C.precio, dias: r, nota: { tecoman: "En Tecomán grabamos de viernes a domingo.", manzanillo: "En Manzanillo grabamos de lunes a jueves.", colima: "En Colima grabamos de lunes a viernes." }[form.ciudad.value] });
   }
   function pide(url, op) {
     var corta = new AbortController(), t = setTimeout(function () { corta.abort(); }, 30000);
@@ -101,7 +100,7 @@
       r.dias.forEach(function (d) { libres[d.fecha] = d.horas; });
       if (!r.dias.length) { $("msgDia").textContent = "Por ahora no hay días libres en tu ciudad. Escríbenos por WhatsApp y te avisamos cuando se abra uno."; return; }
       mes = dia(r.dias[0].fecha); mes.setDate(1);
-      $("msgDia").hidden = true; $("cal").hidden = false; pintaMes(); alcanza($("cal"));
+      $("msgDia").textContent = r.nota || ""; $("msgDia").hidden = !r.nota; $("cal").hidden = false; pintaMes(); alcanza($("cal"));
     }).catch(function () {
       if (yo !== pedido) return;
       $("msgDia").textContent = "No pudimos cargar los días. Revisa tu conexión y vuelve a tocar tu ciudad.";
