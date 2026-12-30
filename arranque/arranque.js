@@ -167,11 +167,21 @@
     P.querySelector("span").textContent = n + " de 3";
     [].forEach.call(P.querySelectorAll("i"), function (x, i) { x.className = i < n ? "on" : ""; });
   }
+  /* Forma de pago */
+  var gira = Tarjeta3D($("escena"), "../assets/img/"), PAGO = {
+    tarjeta: ["Pagar y apartar mi día", "Pagas en Mercado Pago con crédito o débito. Tu día queda apartado al momento."],
+    transferencia: ["Apartar y ver los datos", "Te damos la CLABE de nuestra cuenta Nu y guardamos tu día 24 horas."],
+    oxxo: ["Apartar y ver mi ficha", "Te damos la ficha para pagar en caja y guardamos tu día hasta mañana."]
+  };
+  function ponPago() { var m = form.pago.value; gira(m); $("pagar").textContent = PAGO[m][0]; $("pagoTxt").textContent = PAGO[m][1]; }
+  $("pagos").addEventListener("change", function () { ponPago(); medirPaso("pago", form.pago.value); });
+  ponPago();
   function resume() {
     paso();
     if (!hora) return;
     var t = largo(fecha) + ", " + hora12(hora);
     $("resumen").textContent = t.charAt(0).toUpperCase() + t.slice(1) + ", en " + CIUDAD[form.ciudad.value];
+    $("waPago").href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent("Hola, quiero los 3 videos para el " + t + ", en " + CIUDAD[form.ciudad.value] + ". Tengo una duda antes de pagar.");
   }
   /* Cada paso aparece al terminar el anterior: si queda fuera de la pantalla, se acerca solo */
   function alcanza(e) { e.scrollIntoView({ block: "nearest", behavior: quieto ? "auto" : "smooth" }); }
@@ -214,11 +224,11 @@
     }
 
     var b = $("pagar"), texto = b.textContent; b.disabled = true; b.textContent = "Apartando tu día…";
-    if (PRUEBA) { location.href = "gracias/?prueba=1&c=" + form.ciudad.value + "&f=" + fecha + "&h=" + hora; return; }
+    if (PRUEBA) { location.href = "gracias/?prueba=1&m=" + form.pago.value + "&c=" + form.ciudad.value + "&f=" + fecha + "&h=" + hora; return; }
     // text/plain evita la consulta previa (CORS) que Apps Script no responde
     pide(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
       accion: "crear", ciudad: form.ciudad.value, fecha: fecha, hora: hora, nombre: form.nombre.value.trim(), negocio: form.negocio.value.trim(),
-      telefono: tel, correo: form.correo.value.trim(), web: form.web.value, persona: persona, acepto: true, precio: precio, giro: GIRO
+      telefono: tel, correo: form.correo.value.trim(), web: form.web.value, persona: persona, acepto: true, precio: precio, giro: GIRO, metodo: form.pago.value
     }) }).then(function (r) {
       if (r.ok && /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.mx)?\//.test(r.pago)) {
         medir("InitiateCheckout", precio, r.folio);
@@ -226,11 +236,17 @@
         setTimeout(function () { location.href = r.pago; }, 250);
         return;
       }
+      if (r.ok && r.espera && /^AR-[0-9A-F]{12}$/.test(r.folio)) {      // transferencia u OXXO: los datos para pagar salen en la siguiente página
+        medir("InitiateCheckout", precio, r.folio);
+        try { sessionStorage.setItem("arranque", r.folio); } catch (_) {}
+        setTimeout(function () { location.href = "gracias/?external_reference=" + r.folio; }, 250);
+        return;
+      }
       b.disabled = false; b.textContent = texto; otraPersona();
       if (r.codigo === "ocupado") { cargaDias(); error("Alguien acaba de apartar ese horario. Elige otro, por favor."); $("fsDia").scrollIntoView({ block: "center" }); }
       else if (r.codigo === "precio") { ponPrecio(r.precio); error("El precio se actualizó. Revísalo y vuelve a tocar el botón."); }
-      else error(r.error || "No pudimos abrir el pago. No se te cobró nada; intenta de nuevo.");
-    }).catch(function () { b.disabled = false; b.textContent = texto; otraPersona(); error("No pudimos abrir el pago. No se te cobró nada; intenta de nuevo."); });
+      else error(r.error || "No pudimos apartar tu día. No se te cobró nada; intenta de nuevo o escríbenos.");
+    }).catch(function () { b.disabled = false; b.textContent = texto; otraPersona(); error("No pudimos apartar tu día. No se te cobró nada; intenta de nuevo o escríbenos."); });
   });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) { otraPersona(); $("pagar").disabled = false; $("pagar").textContent = "Pagar y apartar mi día"; } });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { otraPersona(); $("pagar").disabled = false; ponPago(); } });
 })();

@@ -35,7 +35,7 @@
     catch (_) { return Promise.resolve(); }
   }
   // Pasos de la reservación, una vez por visita: dicen dónde se queda la gente. Nunca llevan datos del cliente
-  var PASO = { agenda: "VerAgenda", ciudad: "ElegirCiudad", dia: "ElegirDia", hora: "AddToCart", datos: "EscribirDatos", error: "ErrorFormulario", whatsapp: "Contact" }, dados = {};
+  var PASO = { agenda: "VerAgenda", ciudad: "ElegirCiudad", dia: "ElegirDia", hora: "AddToCart", datos: "EscribirDatos", pago: "ElegirPago", error: "ErrorFormulario", whatsapp: "Contact" }, dados = {};
   window.medirPaso = function (p, detalle) {
     var c = p + (detalle || ""); if (dados[c] || window.ARRANQUE_PRUEBA) return; dados[c] = 1; if (window.pasoVisita) pasoVisita(p + (detalle ? ": " + detalle : ""));
     var d = detalle ? { detalle: detalle } : {}, deMeta = p === "hora" || p === "whatsapp";

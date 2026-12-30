@@ -11,13 +11,19 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/styles.css?v=11">
-  <link rel="stylesheet" href="../arranque.css?v=10">
+  <link rel="stylesheet" href="../arranque.css?v=11">
 </head>
 <body class="arr">
   <header class="tope" style="padding-bottom:16px"><div class="container"><a class="brand" href="../" aria-label="Volver al Paquete Inicio de Año"><img class="brand__icon" src="../../assets/img/logo-icon-white.svg" alt="" width="34" height="30"><img class="brand__word" src="../../assets/img/logo-word-white.svg" alt="Creache" width="104" height="26"></a></div></header>
   <main class="container doc">
     <h1 id="t">Revisando tu pago…</h1>
     <p id="p" role="status">Tarda unos segundos. No cierres esta página.</p>
+    <section class="espera" id="espera" hidden>
+      <div class="escena" id="escena"></div>
+      <dl class="datos" id="cuenta"></dl>
+      <button class="btn" id="hecho" type="button" hidden>Ya transferí</button>
+      <a class="btn" id="ficha" target="_blank" rel="noopener" hidden>Abrir mi ficha de OXXO</a>
+    </section>
     <dl class="datos" id="datos" hidden></dl>
     <p id="confirmar" hidden><button class="btn" type="button">Sí, nos vemos ese día</button></p>
     <p id="acciones" hidden><a class="btn btn--sec" id="cal" download="grabacion-creache.ics">Guardar en mi calendario</a></p>
@@ -49,8 +55,9 @@
   </main>
   <script src="../config.js?v=6"></script>
   <script>window.ARRANQUE_PRUEBA = !window.ARRANQUE.api;</script>
-  <script src="../medir.js?v=7"></script>
-  <script src="../clics.js?v=2"></script>
-  <script src="gracias.js?v=6"></script>
+  <script src="../medir.js?v=8"></script>
+  <script src="../clics.js?v=3"></script>
+  <script src="../pago.js?v=1"></script>
+  <script src="gracias.js?v=7"></script>
 </body>
 </html>

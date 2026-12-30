@@ -28,7 +28,7 @@
     if (e.matches("input, textarea, select")) return "Campo: " + limpio(e.name || e.type, 20);
     if (e.closest("#dias")) return "Un día del calendario";
     if (e.closest("#horas")) return "Hora " + limpio(e.textContent, 12);
-    if (e.matches("label")) { var i = e.querySelector("input"); return i && i.type === "radio" ? "Ciudad: " + limpio(e.textContent, 20) : "Campo: " + limpio(i && i.name, 20); }
+    if (e.matches("label")) { var i = e.querySelector("input"); return i && i.type === "radio" ? ({ ciudad: "Ciudad: ", pago: "Pago: " }[i.name] || "Respuesta: ") + limpio(e.textContent, 20) : "Campo: " + limpio(i && i.name, 20); }
     var w = e.closest('a[href*="wa.me/"]'); if (w) return "WhatsApp (" + zona(e) + ")";
     if (e.matches(".reel__v")) return "Video: " + limpio((e.getAttribute("aria-label") || "").replace(/^.*video de /, "") || "resultado", 40);
     var im = e.querySelector("img[alt]");
