@@ -27,8 +27,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Cambia el número de ?v= cada vez que edites el CSS o el JS para que los navegadores carguen la versión nueva -->
-  <link rel="stylesheet" href="css/styles.css?v=11">
-  <link rel="stylesheet" href="css/portada.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="css/portada.css?v=12">
   <script>document.documentElement.classList.add("js");</script>
 
   <!-- =========================================================
@@ -112,7 +112,7 @@
     "telephone": "+52 312 303 5923",
     "email": "pablokhuer@gmail.com",
     "areaServed": { "@type": "State", "name": "Colima" },
-    "priceRange": "Desde $3,000 MXN",
+    "priceRange": "$3,000 MXN",
     "sameAs": [
       "https://www.instagram.com/cre_ache",
       "https://www.instagram.com/pabloachee",
@@ -142,10 +142,10 @@
       <nav class="nav" id="nav" aria-label="Secciones">
         <a href="#casos">Casos</a>
         <a href="#trabajo">Trabajo</a>
-        <a href="#servicios">Servicio y precio</a>
+        <a href="#preguntas">Preguntas</a>
         <a href="arranque/">3 videos por $3,000</a>
       </nav>
-      <a href="#empieza" class="nav-cta"><span>Empezar</span></a>
+      <a href="arranque/" class="nav-cta"><span>Elegir mi día</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
     <span class="avance" id="avance" aria-hidden="true"></span>
@@ -160,8 +160,8 @@
         <div class="marco__t">
           <h1>Que piensen en ti primero.</h1>
           <div>
-            <p>Para negocios de Colima que ya venden. Grabamos, publicamos y anunciamos por ti todos los días.</p>
-            <div class="marco__b"><a class="btn" href="#empieza">Ver si mi giro está libre</a><a class="btn btn--outline-light" href="#casos">Ver casos</a></div>
+            <p>Escribimos, grabamos y anunciamos los videos de tu negocio, en Colima, Tecomán y Manzanillo.</p>
+            <div class="marco__b"><a class="btn" href="arranque/">Elegir mi día</a><a class="btn btn--outline-light" href="#casos">Ver casos</a></div>
           </div>
         </div>
         <button class="marco__p" id="reel-pausa" type="button" aria-label="Pausar el video"><i></i></button>
@@ -244,56 +244,15 @@
       </div>
     </section>
 
-    <!-- ===== SERVICIO: camino, precio y garantías ===== -->
-    <section class="bloque" id="servicios">
-      <div class="container">
-        <h2>Cómo te posicionamos en 4 meses</h2>
-        <ol class="ruta">
-          <li><span>Semana 1</span><h3>Guion y grabación</h3><p>Escribimos, vamos a tu local y te dirigimos.</p></li>
-          <li><span>Semana 2</span><h3>Sales en redes</h3><p>Publicamos todos los días y arrancan tus anuncios.</p></li>
-          <li><span>Cada mes</span><h3>Números claros</h3><p>Vemos juntos qué funcionó y qué sigue.</p></li>
-          <li><span>Mes 4</span><h3>Comparamos</h3><p>Tu negocio contra el día uno.</p></li>
-        </ol>
-        <div class="trato">
-          <div class="trato__p">
-            <p class="precio">$14,000 <small>al mes, 4 meses</small></p>
-            <p>Ya incluye $3,000 mensuales para tus anuncios.</p>
-            <div class="cuenta"><label for="deja">¿Cuánto te deja un cliente nuevo?</label><span class="cuenta__c">$<input id="deja" type="number" inputmode="numeric" min="1" max="99999" value="350"></span><p id="cuenta" role="status">Se paga con <b>40 clientes nuevos</b> al mes.</p><p><small>Es una cuenta, no una promesa.</small></p></div>
-          </div>
-          <ul class="trato__g">
-            <li><b>Si el primer mes no cumplimos, te vas</b> sin penalización.</li>
-            <li><b>Si a los 4 meses no llegamos a la meta, seguimos sin cobrarte.</b> La meta va por escrito.</li>
-            <li><b>No trabajamos con tu competencia.</b> Un negocio por giro en cada ciudad.</li>
-          </ul>
-        </div>
-        <a class="btn" href="#empieza">Ver si mi giro está libre</a>
-        <p class="nopara">No es para ti si apenas abres o si buscas un solo video. Para eso está <a href="arranque/">la promoción de $3,000</a>.</p>
-      </div>
-    </section>
-
-    <!-- ===== CUATRO PREGUNTAS: terminan en WhatsApp con todo escrito (js/main.js) ===== -->
-    <section class="bloque" id="empieza">
-      <div class="container">
-        <div class="quiz" id="quiz">
-          <div class="quiz__a" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-          <h2 id="quiz-t" tabindex="-1">¿Qué negocio tienes?</h2>
-          <div class="quiz__o" id="quiz-o"></div>
-          <div class="quiz__f" id="quiz-f" hidden></div>
-          <button class="quiz__r" id="quiz-r" type="button" hidden>Regresar</button>
-          <noscript><a class="btn" href="https://wa.me/523123035923?text=Hola%20Pablo%2C%20quiero%20saber%20si%20mi%20giro%20est%C3%A1%20libre">Escribir por WhatsApp</a></noscript>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== PROMOCIÓN: el único bloque de la página que levanta la voz ===== -->
     <section class="promo" id="promocion">
       <div class="promo__in">
         <div class="promo__n"><span class="promo__e">Promoción de inicio de año</span><strong>$3,000</strong></div>
         <div>
-          <h2>¿Quieres probarnos primero?</h2>
-          <p>3 videos para tu negocio con una visita y un solo pago. Los recibes 2 días después de grabar.</p>
+          <h2>3 videos para tu negocio</h2>
+          <p>Vamos a tu negocio, escribimos el guion y grabamos. Los recibes 2 días después, con tu campaña de anuncios incluida. Es un solo pago.</p>
           <p class="promo__b" id="promo-bono" hidden><b>Aparta a más tardar el 31 de enero y te llevas un cuarto video.</b></p>
-          <a class="btn btn--white" href="arranque/">Elegir mi fecha</a>
+          <a class="btn btn--white" href="arranque/">Elegir mi día</a>
         </div>
       </div>
     </section>
@@ -303,10 +262,10 @@
       <div class="container dudas">
         <h2>Lo que nos preguntan</h2>
         <div>
-          <details><summary>Ya trabajé con otra agencia y no funcionó</summary><p>Por eso la meta va por escrito. Si el primer mes no cumplimos, te vas sin penalización. Si a los 4 meses no llegamos, seguimos sin cobrarte.</p></details>
-          <details><summary>¿Cuánto tiempo me va a quitar?</summary><p>Las sesiones de grabación y una revisión al mes. Los guiones, la edición, las publicaciones y los anuncios los hacemos nosotros.</p></details>
+          <details><summary>Ya trabajé con otra agencia y no funcionó</summary><p>Aquí es un solo pago, sin mensualidades. Ves los videos antes de publicarlos, incluye una ronda de correcciones y si cancelas 48 horas antes te devolvemos todo.</p></details>
+          <details><summary>¿Cuánto tiempo me va a quitar?</summary><p>Unas preguntas de 3 minutos y el día de la grabación. El guion, la edición y los anuncios los hacemos nosotros.</p></details>
           <details><summary>¿En qué ciudades trabajan?</summary><p>En Tecomán, Colima y Manzanillo, con el mismo precio. El traslado ya va incluido.</p></details>
-          <details><summary>¿Los anuncios van incluidos?</summary><p>Sí. Posicionamiento incluye anuncios los 4 meses, con todo y la inversión. La promoción de $3,000 incluye tu campaña publicitaria sin pagar extra.</p></details>
+          <details><summary>¿Los anuncios van incluidos?</summary><p>Sí. Los $3,000 incluyen tu campaña publicitaria, sin pagar extra.</p></details>
           <details><summary>¿Y si me da pena salir a cuadro?</summary><p>Es normal. Contestas unas preguntas de tu negocio, escribimos el guion y te dirigimos en cada toma.</p></details>
         </div>
       </div>
@@ -328,7 +287,7 @@
   <footer class="pie-p">
     <div class="pie-p__in">
       <h2>¿En quién piensan cuando buscan lo que tú vendes?</h2>
-      <a class="btn btn--white" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20el%20servicio%20de%20Posicionamiento" target="_blank" rel="noopener" data-wa="cierre">Hablemos de tu negocio</a>
+      <a class="btn btn--white" href="https://wa.me/523123035923?text=Hola%20Creache%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20hablar%20de%20mi%20negocio" target="_blank" rel="noopener" data-wa="cierre">Hablemos de tu negocio</a>
       <p class="redes"><a href="https://www.instagram.com/cre_ache/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b>@cre_ache</span></a></p>
       <div class="pie-p__b">
         <a href="#inicio" class="brand" aria-label="Creache, ir al inicio">
@@ -347,6 +306,6 @@
     <button class="cine__x" type="button" id="cine-x" aria-label="Cerrar el video"></button>
   </dialog>
 
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=22"></script>
 </body>
 </html>
