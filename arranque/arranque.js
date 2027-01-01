@@ -62,7 +62,7 @@
       l.forEach(function (e) { vistos += e.isIntersecting ? 1 : e.target._v ? -1 : 0; e.target._v = e.isIntersecting; });
       $("barra").classList.toggle("fuera", vistos > 0);
     });
-    barra.observe($("elige")); barra.observe(form);
+    [document.querySelector(".compra__b"), form].forEach(function (e) { if (e) barra.observe(e); });
   }
   document.querySelectorAll("button.reel__v").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -145,12 +145,6 @@
   }
   $("dias").addEventListener("click", eligeDia); $("pronto").addEventListener("click", eligeDia);
   $("mas").addEventListener("click", function () { $("cal").hidden = false; $("mas").hidden = true; alcanza($("cal")); });
-  /* Los botones de ciudad de la primera pantalla ya abren los días libres */
-  $("elige").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    form.ciudad.value = b.dataset.c; cargaDias();
-    form.scrollIntoView({ block: "start", behavior: quieto ? "auto" : "smooth" });
-  });
   $("horas").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     hora = b.dataset.h; $("fin").hidden = false; cargaFiltro(); medirPaso("hora");

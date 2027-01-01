@@ -18,14 +18,10 @@ body.arr { background: var(--white); padding-bottom: 0; }
 .compra { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 2.2rem; }
 .compra__p { font: 400 3.6rem/1 var(--font-display); color: #fff; font-variant-numeric: tabular-nums; }
 .compra__p small { display: block; font: 500 .95rem var(--font-body); color: rgba(255,255,255,.8); margin-top: .4rem; }
-.compra__l { list-style: none; border-left: 1px solid rgba(255,255,255,.28); padding-left: 26px; line-height: 1.6; }
-.elige { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; max-width: 480px; margin-top: 1.8rem; }
-.elige p { grid-column: 1/-1; font-weight: 600; color: #fff; }
-.elige button { min-height: 58px; border: 2px solid #fff; border-radius: 99px; background: #fff; color: var(--red); font: 700 1.02rem var(--font-body); padding: 0 .4rem; cursor: pointer; transition: transform .15s, background .2s; }
-.elige button:hover { background: var(--cream); }
-.elige button:active { transform: scale(.97); }
-.elige button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
-.compra__f { font-size: .95rem; margin-top: 1.2rem; color: rgba(255,255,255,.8); }
+.compra__b { font-size: 1.12rem; min-height: 60px; padding-inline: 2.3rem; }
+.compra__b:active { transform: scale(.97); }
+.compra__b:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.compra__f { font-size: .95rem; margin-top: 1.2rem; color: rgba(255,255,255,.8); text-wrap: balance; }
 .galeria { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
 .reel { min-width: 0; }
 .reel__v { position: relative; display: block; width: 100%; aspect-ratio: 9/16; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #22050a; cursor: pointer; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
@@ -258,10 +254,8 @@ body.arr.bien { background: var(--maroon); color: rgba(255,255,255,.92); min-hei
   .prod { padding: 26px 0 56px; }
   .arr .prod h1 { font-size: clamp(2.9rem, 14.6vw, 4.2rem); }
   .prod__lead { font-size: 1.08rem; margin-top: 1rem; }
-  .compra { margin-top: 1.2rem; gap: 16px; flex-wrap: nowrap; }
-  .compra__l { padding-left: 16px; font-size: .92rem; line-height: 1.45; }
-  .elige { margin-top: 1.2rem; gap: 8px; }
-  .elige button { min-height: 54px; font-size: .97rem; }
+  .compra { margin-top: 1.4rem; gap: 16px; flex-wrap: nowrap; }
+  .compra__b { flex: 1; min-height: 62px; padding-inline: 1rem; }
   .compra__p { font-size: 2.9rem; }
   .compra__p small { font-size: .88rem; }
   .compra__f { font-size: .88rem; margin-top: .9rem; }

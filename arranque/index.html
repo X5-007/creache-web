@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css?v=11">
-  <link rel="stylesheet" href="arranque.css?v=11">
+  <link rel="stylesheet" href="arranque.css?v=12">
 </head>
 <body class="arr">
   <p class="prueba" id="avisoPrueba" hidden>Vista de prueba: las fechas son de ejemplo y no se cobra nada.</p>
@@ -40,13 +40,9 @@
           <p class="prod__lead">Vamos a tu negocio, escribimos el guion y grabamos. Tú solo eliges el día.</p>
           <div class="compra">
             <p class="compra__p"><span data-precio>$3,000</span><small>un solo pago</small></p>
-            <ul class="compra__l"><li>3 videos editados</li><li>Campaña de anuncios, sin pagar extra</li><li>Revisión de tu perfil</li></ul>
+            <a class="btn btn--white compra__b" href="#form" data-wa="Elegir mi día (botón grande)">Elegir mi día</a>
           </div>
-          <div class="elige" id="elige" role="group" aria-labelledby="elige-t">
-            <p id="elige-t">¿Dónde está tu negocio?</p>
-            <button type="button" data-c="colima">Colima</button><button type="button" data-c="tecoman">Tecomán</button><button type="button" data-c="manzanillo">Manzanillo</button>
-          </div>
-          <p class="compra__f">Si cancelas 48 horas antes, te devolvemos todo.</p>
+          <p class="compra__f">Incluye campaña de anuncios, sin pagar extra.<br>Si cancelas 48 horas antes, te devolvemos todo.</p>
         </div>
         <div class="galeria" id="galeria" aria-label="Videos que ya hicimos">
           <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Ralo Pizza"><video src="video/tres-cosas.mp4?v=9" poster="video/tres-cosas.jpg?v=9" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>Ralo Pizza</figcaption></figure>
@@ -188,6 +184,6 @@
   <script src="clics.js?v=3"></script>
   <script src="giros.js?v=6"></script>
   <script src="pago.js?v=1"></script>
-  <script src="arranque.js?v=17"></script>
+  <script src="arranque.js?v=18"></script>
 </body>
 </html>
