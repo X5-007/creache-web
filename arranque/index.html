@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- Candado: solo carga programas de estos sitios. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paquete Inicio de Año: 3 videos para tu negocio por $3,000 | Creache</title>
   <meta name="description" content="Vamos a tu negocio, grabamos y te entregamos 3 videos editados. Un solo pago. Elige tu fecha y paga en línea. Tecomán, Colima y Manzanillo.">
@@ -14,77 +14,96 @@
   <meta property="og:url" content="https://creachemarketing.com/arranque/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:image" content="https://creachemarketing.com/assets/img/og-image.png">
+  <meta property="og:image" content="https://creachemarketing.com/assets/img/og-compra.jpg">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=11">
-  <link rel="stylesheet" href="arranque.css?v=12">
+  <link rel="preload" as="font" type="font/woff" href="../assets/font/archivo-condensed-black.woff" crossorigin>
+  <link rel="stylesheet" href="../css/creache.css?v=1">
+  <link rel="stylesheet" href="compra.css?v=3">
 </head>
 <body class="arr">
   <p class="prueba" id="avisoPrueba" hidden>Vista de prueba: las fechas son de ejemplo y no se cobra nada.</p>
 
   <header class="tope">
-    <div class="container tope__in">
-      <span class="brand"><img class="brand__icon" src="../assets/img/logo-icon-white.svg" alt="" width="34" height="30"><img class="brand__word" src="../assets/img/logo-word-white.svg" alt="Creache" width="104" height="26"></span>
+    <div class="caja tope__in">
+      <span class="marca"><img src="../assets/img/logo-icon-maroon.svg" alt="" width="31" height="28"><img src="../assets/img/logo-word-maroon.svg" alt="Creache" width="96" height="26"></span>
+      <a class="wa" href="https://wa.me/523123035923?text=Hola%2C%20tengo%20una%20duda%20de%20los%203%20videos%20por%20%243%2C000" target="_blank" rel="noopener" data-wa="encabezado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.6-.3z"/></svg><span>WhatsApp</span></a>
+      <a class="btn" href="#form">Elegir mi día</a>
     </div>
   </header>
 
   <main>
-    <!-- 1. Qué recibes, cuánto cuesta y el botón: todo en la primera pantalla -->
-    <section class="prod">
-      <div class="container prod__in">
-        <div class="prod__txt">
-          <h1>Tus 3 videos, 2 días después de grabar</h1>
-          <p class="prod__lead">Vamos a tu negocio, escribimos el guion y grabamos. Tú solo eliges el día.</p>
-          <div class="compra">
-            <p class="compra__p"><span data-precio>$3,000</span><small>un solo pago</small></p>
-            <a class="btn btn--white compra__b" href="#form" data-wa="Elegir mi día (botón grande)">Elegir mi día</a>
-          </div>
-          <p class="compra__f">Incluye campaña de anuncios, sin pagar extra.<br>Si cancelas 48 horas antes, te devolvemos todo.</p>
-        </div>
+    <!-- 1. Qué recibes, cómo se ve, cuánto cuesta y el botón: todo en la primera pantalla -->
+    <section class="prod" id="oferta">
+      <div class="caja prod__in">
+        <h1>Tus 3&nbsp;videos, 2&nbsp;días después de grabar</h1>
+        <p class="prod__lead">Vamos a tu negocio, escribimos el guion y grabamos. Tú solo eliges el día.</p>
         <div class="galeria" id="galeria" aria-label="Videos que ya hicimos">
-          <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Ralo Pizza"><video src="video/tres-cosas.mp4?v=9" poster="video/tres-cosas.jpg?v=9" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>Ralo Pizza</figcaption></figure>
-          <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Taquería Barreto"><video src="video/que-te-alcanza.mp4?v=9" poster="video/que-te-alcanza.jpg?v=9" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>Taquería Barreto</figcaption></figure>
-          <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Hamburguesas El Gallito"><video src="video/problema-solucion.mp4?v=9" poster="video/problema-solucion.jpg?v=9" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>Hamburguesas El Gallito</figcaption></figure>
+          <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Ralo Pizza"><video src="video/tres-cosas.mp4?v=9" poster="video/tres-cosas.jpg?v=10" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>Ralo Pizza</figcaption></figure>
+          <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Taquería Barreto"><video src="video/que-te-alcanza.mp4?v=9" poster="video/que-te-alcanza.jpg?v=10" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>Taquería Barreto</figcaption></figure>
+          <figure class="reel"><button class="reel__v" type="button" aria-label="Oír el video de Hamburguesas El Gallito"><video src="video/problema-solucion.mp4?v=9" poster="video/problema-solucion.jpg?v=10" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button><figcaption>El Gallito</figcaption></figure>
         </div>
+        <div class="compra">
+          <p class="compra__p"><span data-precio>$3,000</span><small>un solo pago</small></p>
+          <a class="btn compra__b" href="#form" data-wa="Elegir mi día (botón grande)">Elegir mi día</a>
+        </div>
+        <p class="compra__f">Incluye tu campaña de anuncios. Si cancelas 48 horas antes, te devolvemos todo.</p>
       </div>
     </section>
 
-    <!-- 2. Alguien como tú ya lo hizo -->
-    <section class="sec prueba-s">
-      <div class="container voz">
-        <button class="reel__v voz__v" type="button" aria-label="Oír a Porfirio, de Taquería Barreto"><video src="video/testimonio-barreto.mp4" poster="video/testimonio-barreto.jpg" muted loop playsinline preload="none"></video><span class="reel__s">Oír</span></button>
+    <!-- 2. Alguien como tú ya lo hizo. La frase es textual: no la cambies -->
+    <section class="voz" id="experiencias">
+      <button class="ver" type="button" data-video="video/testimonio-barreto.mp4" aria-label="Ver el video de Porfirio, de Taquería Barreto"><img src="../assets/img/porfirio-pablo.webp?v=2" alt="Porfirio, de Taquería Barreto, platicando con Pablo Huerta junto a las mesas del negocio" width="1500" height="1133" loading="lazy"><i></i></button>
+      <div class="voz__t">
         <figure>
           <blockquote><h2>«Las ventas me subieron mucho»</h2></blockquote>
-          <figcaption><b>Porfirio, Taquería Barreto</b> Después de casi un mes trabajando juntos</figcaption>
+          <figcaption><b>Porfirio, Taquería Barreto</b>Después de casi un mes trabajando juntos</figcaption>
         </figure>
-      </div>
-      <div class="container">
         <ul class="cifras" id="cifras">
-          <li><b>6 M</b>Hamburguesas El Gallo</li><li><b>150 mil</b>Del Marvin</li><li><b>+30</b>negocios en un año</li>
+          <li><b>6 millones</b><span>de vistas</span><span>Hamburguesas El Gallo</span></li><li><b>150 mil</b><span>vistas</span><span>Del Marvin</span></li><li><b>+30</b><span>negocios</span><span>en un año</span></li>
         </ul>
         <p class="nota">Las vistas son de un solo video, noviembre de 2026. Cada negocio es diferente.</p>
       </div>
     </section>
 
-    <!-- 3. La decisión: lo que te llevas junto al calendario -->
-    <section class="sec" id="agenda">
-      <div class="container agenda">
-        <div class="lleva">
-          <h2>Esto te llevas</h2>
-          <ul class="lista">
-            <li>3 videos editados y con subtítulos</li>
-            <li>Tu campaña publicitaria, sin pagar extra</li>
-            <li>Guion y grabación en tu negocio</li>
-            <li>Una revisión de tu perfil</li>
-            <li>Tus resultados por videollamada a los 10 días</li>
-            <li id="bono" hidden><strong>Un cuarto video</strong> <span></span></li>
-          </ul>
+    <!-- 3. Qué se lleva, punto por punto -->
+    <section class="sec" id="recibes">
+      <div class="caja recibes">
+        <h2>Esto recibes por <span data-precio>$3,000</span></h2>
+        <button class="ver explica" type="button" data-video="video/que-incluye.mp4?v=9" aria-label="Ver la explicación de Pablo Huerta, 46 segundos"><img src="../assets/img/pablo-explica.webp" alt="Pablo Huerta explicando el paquete" width="576" height="720" loading="lazy"><i></i><span class="explica__t"><b>Te lo explico en 46 segundos</b>Pablo Huerta, fundador de Creache</span></button>
+        <dl class="lista">
+          <div><dt>3 videos</dt><dd>Editados, con subtítulos</dd></div>
+          <div><dt>Guion</dt><dd>Lo escribimos con lo que nos cuentas de tu negocio</dd></div>
+          <div><dt>Grabación</dt><dd>Vamos a tu negocio, el traslado va incluido</dd></div>
+          <div><dt>Anuncios</dt><dd>Tu campaña publicitaria, sin pagar extra</dd></div>
+          <div><dt>Perfil</dt><dd>Revisamos tu página</dd></div>
+          <div><dt>Resultados</dt><dd>Los vemos contigo por videollamada</dd></div>
+          <div id="bono" hidden><dt>Cuarto video</dt><dd><span></span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 4. Qué le toca y cuándo recibe -->
+    <section class="sec sigue" id="sigue">
+      <div class="caja">
+        <h2>Qué sigue después de apartar</h2>
+        <ol>
+          <li><b>El mismo día</b>Contestas unas preguntas de 3 minutos y con eso escribimos tu guion.</li>
+          <li><b>El día que elegiste</b>Llegamos con cámara, luz y micrófono. Te decimos qué hacer en cada toma.</li>
+          <li><b>2 días después de grabar</b>Recibes tus videos. Los ves antes de publicarlos e incluye una ronda de correcciones.</li>
+          <li><b>Unos 10 días después de grabar</b>Vemos tus resultados por videollamada.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. La decisión -->
+    <section class="sec hueso" id="agenda">
+      <div class="caja agenda">
+        <div class="agenda__t">
+          <h2>Elige tu día</h2>
+          <p>Hay horarios en la mañana, en la tarde y en la noche, según tu ciudad.</p>
         </div>
         <form class="form" id="form" novalidate>
-          <div class="paso" id="paso" aria-live="polite"><h2>Elige tu día</h2><span>1 de 3</span><i class="on"></i><i></i><i></i></div>
+          <div class="paso" id="paso" aria-live="polite"><i class="on"></i><i></i><i></i><span>Paso 1 de 3</span></div>
           <fieldset>
             <legend>¿Dónde está tu negocio?</legend>
             <div class="ops" id="ciudades">
@@ -104,8 +123,20 @@
               <div class="cal__s" aria-hidden="true"><i>Lu</i><i>Ma</i><i>Mi</i><i>Ju</i><i>Vi</i><i>Sá</i><i>Do</i></div>
               <div class="cal__d" id="dias"></div>
             </div>
-            <div class="ops ops--h" id="horas" role="group" aria-label="Hora de inicio"></div>
-            <p class="ayuda otro" id="otro" hidden>¿Ningún día te queda? <a href="https://wa.me/523123035923?text=Hola%2C%20quiero%20los%203%20videos%20pero%20ning%C3%BAn%20d%C3%ADa%20me%20queda" target="_blank" rel="noopener">Escríbenos y lo acomodamos</a>.</p>
+            <div id="horas" role="group" aria-label="Hora en que llegamos"></div>
+
+            <!-- Si su hora no está, la pide: se abre WhatsApp con la ciudad, el día y la hora ya escritos. Aquí no se guarda nada -->
+            <div class="pide" id="pide" hidden>
+              <p id="pideT">¿Tu hora no aparece aquí?</p>
+              <button class="btn btn--linea" id="pideB" type="button" aria-expanded="false" aria-controls="pideF">Solicitar horario</button>
+              <div class="pide__f" id="pideF" hidden>
+                <label>Día<input type="date" id="pideDia"></label>
+                <label>Hora<select id="pideHora"><option value="">Elige</option></select></label>
+                <p class="error" id="pideMal" role="alert" hidden></p>
+                <a class="btn btn--wa" id="pideWa" href="#pide" data-wa="Solicitar horario" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.6-.3z"/></svg>Solicitar por WhatsApp</a>
+                <p class="ayuda">Te respondemos por WhatsApp. Todavía no pagas nada.</p>
+              </div>
+            </div>
           </fieldset>
 
           <div id="fin" hidden>
@@ -130,60 +161,58 @@
             <p class="ayuda pagos__t" id="pagoTxt" role="status"></p>
           </fieldset>
           <div class="resumen">
-            <p id="resumen"></p>
-            <p class="resumen__p"><span data-precio>$3,000</span> <small>MXN</small></p>
+            <dl><div><dt>Grabamos</dt><dd id="rGraba"></dd></div><div><dt>Recibes tus videos</dt><dd id="rRecibe"></dd></div><div><dt>Vemos resultados</dt><dd id="rVemos"></dd></div></dl>
+            <p class="resumen__p"><small>Un solo pago</small><span><span data-precio>$3,000</span> MXN</span></p>
           </div>
           <p class="error" id="error" role="alert" hidden></p>
           <div id="persona"></div>
           <button class="btn form__b" id="pagar" type="submit">Pagar y apartar mi día</button>
-          <p class="dudas"><a id="waPago" data-wa="WhatsApp junto al pago" href="https://wa.me/523123035923?text=Hola%2C%20quiero%20los%203%20videos%20y%20tengo%20una%20duda%20antes%20de%20pagar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.6-.3z"/></svg>¿Dudas? Escríbenos por WhatsApp</a></p>
-          <p class="ayuda form__f">Si cancelas 48 horas antes, te devolvemos todo.</p>
-          <p class="form__l">Al apartar aceptas las <a href="condiciones/" target="_blank">condiciones y el aviso de privacidad</a>.</p>
+          <p class="form__w"><a class="wa" id="waPago" data-wa="junto al pago" href="https://wa.me/523123035923?text=Hola%2C%20quiero%20los%203%20videos%20y%20tengo%20una%20duda%20antes%20de%20pagar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.6-.3z"/></svg>¿Dudas? Escríbenos</a></p>
+          <p class="form__l">Si cancelas 48 horas antes, te devolvemos todo. Al apartar aceptas las <a href="condiciones/" target="_blank">condiciones y el aviso de privacidad</a>.</p>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- 4. Solo las dudas que frenan -->
-    <section class="sec">
-      <div class="container preg">
-        <h2>Antes de elegir</h2>
-        <div>
-          <details><summary>¿Tengo que salir en los videos?</summary><p>Funciona mejor si sales tú o alguien de tu equipo, porque la gente le compra a quien conoce. Te decimos qué hacer en cada toma. Si no quieres salir, grabamos producto, manos y local.</p></details>
-          <details><summary>¿Qué sigue después de apartar?</summary><p>Contestas unas preguntas de 3 minutos y con eso escribimos tu guion. El día que elegiste llegamos con cámara, luz y micrófono. Dos días después recibes tus videos.</p></details>
+    <!-- 6. Solo las dudas que frenan -->
+    <section class="sec preg" id="preguntas">
+      <div class="caja">
+        <h2>Antes de pagar</h2>
+        <div class="dudas">
+          <details open><summary>¿Tengo que salir en los videos?</summary><p>Funciona mejor si sales tú o alguien de tu equipo, porque la gente le compra a quien conoce. Te decimos qué hacer en cada toma. Si no quieres salir, grabamos producto, manos y local.</p></details>
           <details><summary>¿Y si cambio de fecha o quiero correcciones?</summary><p>Avísanos con 48 horas y cambias tu fecha sin costo, o te devolvemos el pago completo. Ves los videos antes de publicarlos e incluye una ronda de correcciones.</p></details>
-          <details><summary>Que me lo expliquen en 46 segundos</summary><video class="explica" src="video/que-incluye.mp4?v=9" poster="video/que-incluye.jpg?v=9" controls playsinline preload="none" aria-label="Pablo Huerta explica qué incluye el Paquete Inicio de Año"></video></details>
-          <p class="preg__w">¿Otra duda? <a id="wa" href="https://wa.me/523123035923?text=Hola%2C%20tengo%20una%20duda%20del%20Paquete%20Inicio%20de%20A%C3%B1o">Escríbenos por WhatsApp</a>.</p>
+          <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta de crédito o débito, transferencia u OXXO. Con tarjeta tu día queda apartado al momento. Con transferencia u OXXO te lo guardamos mientras pagas.</p></details>
+          <p class="preg__w">¿Otra duda? <a id="wa" data-wa="preguntas" href="https://wa.me/523123035923?text=Hola%2C%20tengo%20una%20duda%20del%20Paquete%20Inicio%20de%20A%C3%B1o">Escríbenos por WhatsApp</a>.</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. Quién está detrás, para quien quiera ver -->
-    <section class="equipo">
-      <div class="container">
+    <!-- 7. Quién está detrás -->
+    <section class="equipo" id="equipo">
+      <div class="caja">
         <h2>Equipo <img src="../assets/img/logo-word-maroon.svg" alt="Creache" width="470" height="125"></h2>
         <ul>
-          <li><img src="../assets/img/pablo-ache.jpg" alt="" width="64" height="64" loading="lazy"><span><b>Pablo Huerta Faustino</b>Fundador, dirección creativa<span class="equipo__r"><a href="https://www.facebook.com/profile.php?id=61590224109848" target="_blank" rel="noopener" aria-label="Facebook de Pablo Huerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a><a href="https://www.tiktok.com/@pabloachee" target="_blank" rel="noopener" aria-label="TikTok de Pablo Huerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.245V15.5a6.5 6.5 0 1 1-5-6.326v3.163a3.5 3.5 0 1 0 2 3.163V2h3a5 5 0 0 0 5 5v3a7.966 7.966 0 0 1-5-1.755z"/></svg></a><a href="https://www.instagram.com/pabloachee" target="_blank" rel="noopener" aria-label="Instagram de Pablo Huerta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a></span></span></li>
-          <li><img src="../assets/img/direccion-tecnica.jpg" alt="" width="64" height="64" loading="lazy"><span><b>Damián Torres</b>Dirección técnica<span class="equipo__r"><a href="https://www.tiktok.com/@damian.torres2008" target="_blank" rel="noopener" aria-label="TikTok de Damián Torres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.245V15.5a6.5 6.5 0 1 1-5-6.326v3.163a3.5 3.5 0 1 0 2 3.163V2h3a5 5 0 0 0 5 5v3a7.966 7.966 0 0 1-5-1.755z"/></svg></a></span></span></li>
+          <li><img src="../assets/img/pablo-ache.jpg" alt="" width="76" height="76" loading="lazy"><span><b>Pablo Huerta Faustino</b>Fundador, dirección creativa<span class="equipo__r"><a href="https://www.facebook.com/profile.php?id=61590224109848" target="_blank" rel="noopener" aria-label="Facebook de Pablo Huerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a><a href="https://www.tiktok.com/@pabloachee" target="_blank" rel="noopener" aria-label="TikTok de Pablo Huerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.245V15.5a6.5 6.5 0 1 1-5-6.326v3.163a3.5 3.5 0 1 0 2 3.163V2h3a5 5 0 0 0 5 5v3a7.966 7.966 0 0 1-5-1.755z"/></svg></a><a href="https://www.instagram.com/pabloachee" target="_blank" rel="noopener" aria-label="Instagram de Pablo Huerta"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a></span></span></li>
+          <li><img src="../assets/img/direccion-tecnica.jpg" alt="" width="76" height="76" loading="lazy"><span><b>Damián Torres</b>Dirección técnica<span class="equipo__r"><a href="https://www.tiktok.com/@damian.torres2008" target="_blank" rel="noopener" aria-label="TikTok de Damián Torres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.245V15.5a6.5 6.5 0 1 1-5-6.326v3.163a3.5 3.5 0 1 0 2 3.163V2h3a5 5 0 0 0 5 5v3a7.966 7.966 0 0 1-5-1.755z"/></svg></a></span></span></li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="pie">
-    <div class="container pie__in">
-      <p><a href="../">Creache</a><a href="https://www.instagram.com/cre_ache/" target="_blank" rel="noopener">Instagram</a><a href="condiciones/">Condiciones y privacidad</a></p>
-      <p>Colima, México</p>
-    </div>
+    <div class="caja"><a href="../">Creache</a><a href="https://www.instagram.com/cre_ache/" target="_blank" rel="noopener">Instagram</a><a href="condiciones/">Condiciones y privacidad</a><span>Colima, México</span></div>
   </footer>
 
   <div class="barra fuera" id="barra"><p><strong data-precio>$3,000</strong><small>un solo pago</small></p><a class="btn" href="#form">Elegir mi día</a></div>
 
+  <!-- Reproductor: un solo video a la vez, con sonido -->
+  <dialog class="cine" id="cine" aria-label="Video"><video id="cine-video" controls playsinline preload="none"></video><button class="cine__x" type="button" id="cine-x" aria-label="Cerrar el video"></button></dialog>
+
   <script src="config.js?v=6"></script>
   <script src="medir.js?v=8"></script>
-  <script src="clics.js?v=3"></script>
+  <script src="clics.js?v=5"></script>
   <script src="giros.js?v=6"></script>
   <script src="pago.js?v=1"></script>
-  <script src="arranque.js?v=18"></script>
+  <script src="arranque.js?v=20"></script>
 </body>
 </html>

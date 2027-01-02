@@ -1,83 +1,74 @@
 /* =========================================================
    CREACHE: funciones de la página principal
    ========================================================= */
+const id = (n) => document.getElementById(n);
+const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---------- Pantalla de entrada (se puede saltar tocándola) ----------
-const intro = document.getElementById("intro-screen");
-if (intro) {
-  intro.addEventListener("click", () => intro.classList.add("is-skipping"));
-  intro.addEventListener("animationend", (e) => {
-    if (e.target === intro && e.animationName === "introOut") intro.remove();
-  });
-}
+// ---------- Encabezado: al bajar aparece el botón de compra ----------
+const tope = id("tope");
+const inicio = id("inicio");
+const alBajar = () => tope.classList.toggle("baja", inicio.getBoundingClientRect().bottom < 120);
+window.addEventListener("scroll", alBajar, { passive: true });
+window.addEventListener("resize", alBajar);
+alBajar();
 
-// ---------- Menú ----------
-const header = document.getElementById("header");
-const nav = document.getElementById("nav");
-const navToggle = document.getElementById("nav-toggle");
-
-const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-function setMenu(open) {
-  nav.classList.toggle("is-open", open);
-  navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-}
-navToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-document.addEventListener("click", (e) => { if (!header.contains(e.target)) setMenu(false); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-// ---------- Reel de entrada: horizontal en computadora, vertical en celular ----------
-const reel = document.getElementById("reel");
-const pausa = document.getElementById("reel-pausa");
-const lado = window.matchMedia("(max-aspect-ratio: 1/1)").matches ? "v" : "h";
-let detenido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-reel.poster = `assets/video/reel-${lado}.jpg?v=4`;
-reel.src = `assets/video/reel-${lado}.mp4?v=4`;
+// ---------- Entrada: cuatro negocios reales, uno a la vez ----------
+// Los otros tres se cargan cuando la página ya abrió, para no hacer esperar a nadie.
+const negocios = inicio.dataset.negocios.split(";").map((n) => n.split("|"));
+const capas = [inicio.querySelector(".abre__f"), inicio.querySelector(".abre__g")];
+const pausa = id("pausa");
+let turno = 0;
+let detenido = quieto;
+let ala = true;
+const carga = (n) => capas.map((capa, i) => {
+  if (capa.children[n]) return capa.children[n];
+  const foto = new Image(1080, 1680);
+  foto.src = `assets/img/negocios/${negocios[n][0]}${i ? "-p" : ""}.webp?v=1`;
+  foto.alt = i ? `Persona de ${negocios[n][1]} en su negocio` : "";
+  capa.append(foto);
+  return foto;
+});
+const muestra = (n) => {
+  const fotos = carga(n);
+  Promise.all(fotos.map((f) => f.decode())).then(() => {
+    turno = n;
+    capas.forEach((capa, i) => [...capa.children].forEach((f) => f.classList.toggle("on", f === fotos[i])));
+    id("quien").textContent = `En la foto: ${negocios[n][1]}`;
+  }).catch(() => {});
+};
 const marca = () => {
   pausa.classList.toggle("en-pausa", detenido);
-  pausa.setAttribute("aria-label", detenido ? "Reproducir el video" : "Pausar el video");
+  pausa.setAttribute("aria-label", detenido ? "Seguir cambiando las fotos" : "Detener el cambio de fotos");
 };
-const mueve = () => { if (detenido) reel.pause(); else { const p = reel.play(); if (p) p.catch(() => {}); } };
-pausa.addEventListener("click", () => { detenido = !detenido; marca(); mueve(); });
+pausa.addEventListener("click", () => { detenido = !detenido; marca(); if (!detenido) muestra((turno + 1) % negocios.length); });
 marca();
-if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) mueve(); else reel.pause(); }).observe(reel);
-else mueve();
+if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { ala = e.isIntersecting; }).observe(inicio);
+window.addEventListener("load", () => setInterval(() => {
+  if (!detenido && ala && !document.hidden) muestra((turno + 1) % negocios.length);
+}, 4600));
 
 // ---------- Reproductor: un solo video a la vez, con sonido ----------
-const cine = document.getElementById("cine");
-const cineVideo = document.getElementById("cine-video");
-document.querySelectorAll(".ver").forEach((b) => {
-  b.addEventListener("click", () => {
-    cineVideo.poster = b.querySelector("img").src;
-    cineVideo.src = b.dataset.video;
-    cine.showModal();
-    reel.pause();
-    const p = cineVideo.play();
-    if (p) p.catch(() => {});
-    window.gtag("event", "ver_video", { video: b.dataset.video.split("/").pop() });
-  });
-});
+const cine = id("cine");
+const video = id("cine-video");
+document.querySelectorAll("button.ver").forEach((b) => b.addEventListener("click", () => {
+  video.src = b.dataset.video;
+  cine.showModal();
+  const p = video.play();
+  if (p) p.catch(() => {});
+  window.gtag("event", "ver_video", { video: b.dataset.video.split("/").pop() });
+}));
 cine.addEventListener("click", (e) => { if (e.target === cine) cine.close(); });
-document.getElementById("cine-x").addEventListener("click", () => cine.close());
-cineVideo.addEventListener("ended", () => cine.close());
-cine.addEventListener("close", () => {
-  cineVideo.pause();
-  cineVideo.removeAttribute("src");
-  cineVideo.load();
-  if (reel.getBoundingClientRect().bottom > 0) mueve();
-});
+id("cine-x").addEventListener("click", () => cine.close());
+video.addEventListener("ended", () => cine.close());
+cine.addEventListener("close", () => { video.pause(); video.removeAttribute("src"); video.load(); });
 
-// ---------- El trabajo: una pestaña a la vez ----------
+// ---------- Negocios: una pestaña a la vez ----------
 const fichas = [...document.querySelectorAll('[role="tab"]')];
 const elige = (t) => fichas.forEach((f) => {
   const si = f === t;
   f.setAttribute("aria-selected", String(si));
   f.tabIndex = si ? 0 : -1;
-  document.getElementById(f.getAttribute("aria-controls")).hidden = !si;
+  id(f.getAttribute("aria-controls")).hidden = !si;
 });
 fichas.forEach((f, i) => {
   f.addEventListener("click", () => elige(f));
@@ -89,59 +80,15 @@ fichas.forEach((f, i) => {
     otra.focus();
   });
 });
-elige(fichas[0]);
-
-// ---------- Avance de lectura y frase que se enciende al bajar ----------
-const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const avance = document.getElementById("avance");
-const frase = document.getElementById("frase");
-if (!calma) frase.innerHTML = frase.textContent.split(" ").map((p) => `<span>${p}</span>`).join(" ");
-const palabras = [...frase.querySelectorAll("span")];
-const alBajar = () => {
-  const total = document.documentElement.scrollHeight - innerHeight;
-  avance.style.transform = `scaleX(${total > 0 ? Math.min(1, scrollY / total) : 0})`;
-  const c = frase.getBoundingClientRect();
-  const k = (innerHeight * 0.88 - c.top) / (innerHeight * 0.5);
-  palabras.forEach((s, i) => { s.style.opacity = k * palabras.length > i ? 1 : 0.16; });
-};
-window.addEventListener("scroll", alBajar, { passive: true });
-window.addEventListener("resize", alBajar);
-alBajar();
-
-// ---------- La cifra sube sola la primera vez que se ve ----------
-const cifra = document.querySelector("[data-cuenta]");
-if (!calma && "IntersectionObserver" in window) {
-  const ojo = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    ojo.disconnect();
-    const fin = Number(cifra.dataset.cuenta);
-    const t0 = performance.now();
-    const paso = (t) => {
-      const u = Math.min(1, (t - t0) / 1300);
-      cifra.textContent = (fin * (1 - Math.pow(1 - u, 4))).toFixed(1);
-      if (u < 1) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  }, { threshold: 0.4 });
-  ojo.observe(cifra);
-}
-
-// ---------- Aviso a Google y Meta cuando alguien toca WhatsApp ----------
-const contacto = (boton) => {
-  window.gtag("event", "clic_whatsapp", { boton });
-  if (typeof window.fbq === "function") window.fbq("track", "Contact", { content_name: boton });
-};
 
 // ---------- Bono de la promoción: se muestra y se quita solo, según arranque/config.js ----------
 const bono = (window.ARRANQUE || {}).bono;
 const hoy = new Date(Date.now() - 6 * 36e5).toISOString().slice(0, 10);
-if (bono && bono.activo && hoy <= bono.hasta) document.getElementById("promo-bono").hidden = false;
+if (bono && bono.activo && hoy <= bono.hasta) id("promo-bono").hidden = false;
 
-// ---------- Medición de clics a WhatsApp ----------
-document.querySelectorAll("a[data-wa]").forEach((link) => {
-  link.addEventListener("click", () => {
-    contacto(link.dataset.wa);
-  });
-});
+// ---------- Aviso a Google cuando alguien toca WhatsApp (a Meta le avisa arranque/medir.js) ----------
+document.querySelectorAll("a[data-wa]").forEach((a) => a.addEventListener("click", () => {
+  window.gtag("event", "clic_whatsapp", { boton: a.dataset.wa });
+}));
 
-document.getElementById("year").textContent = new Date().getFullYear();
+id("year").textContent = new Date().getFullYear();

@@ -132,7 +132,8 @@
     otraFecha();
     ayuda("Hola, tuve un problema al pagar el Paquete Inicio de Año.");
   }
-  if (!C.api) {
+  // sin agenda, o viendo la muestra en la Mac o en la misma red: confirmación de ejemplo
+  if (!C.api || q.get("prueba") === "1" && /^(localhost$|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) {
     if (/^(transferencia|oxxo)$/.test(q.get("m") || "")) return espera({ metodo: q.get("m"), folio: "PRUEBA", concepto: "PRUEBA00", fecha: q.get("f"), hora: q.get("h"), ciudad: q.get("c"), precio: C.precio, vence: new Date(Date.now() + 864e5).toISOString(), cuenta: { banco: "Nu", clabe: "000000000000000000", nombre: "Nombre de prueba" }, ficha: { url: "https://www.mercadopago.com.mx/", referencia: "0000000000" } }, true);
     if (/^\d{4}-\d\d-\d\d$/.test(q.get("f") || "") && /^\d\d:\d\d$/.test(q.get("h") || "")) return confirma({ fecha: q.get("f"), hora: q.get("h"), ciudad: q.get("c"), folio: "PRUEBA", precio: C.precio }, true);
     return falla();

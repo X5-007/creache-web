@@ -16,7 +16,7 @@
   var v = { segundos: 0, bajo: 0, zonas: {}, clics: {}, videos: {}, pasos: [] }, n = 0, ultimo = "", espera = 0, parte = "";
 
   /* ---------- Nombres claros para cada parte ---------- */
-  var ZONA = { inicio: "Portada", pensamos: "Cómo pensamos", casos: "Casos", trabajo: "Trabajo", experiencias: "Experiencias", servicios: "Servicio y precio", empieza: "Cuatro preguntas", promocion: "Promoción $3,000", preguntas: "Preguntas", equipo: "Equipo", agenda: "Agenda" };
+  var ZONA = { inicio: "Portada", pensamos: "Cómo pensamos", casos: "Casos", negocios: "Negocios", parte: "Tu parte y la nuestra", explica: "Video de 46 segundos", recibes: "Qué recibes", sigue: "Qué sigue", trabajo: "Trabajo", experiencias: "Experiencias", servicios: "Servicio y precio", empieza: "Cuatro preguntas", promocion: "Promoción $3,000", preguntas: "Preguntas", equipo: "Equipo", agenda: "Agenda" };
   function limpio(t, k) { return String(t || "").replace(/\s+/g, " ").trim().slice(0, k || 60); }
   function zona(e) {
     var s = e && e.closest && e.closest("section, header, footer, .barra, #barra"); if (!s) return "Otra parte";
@@ -28,8 +28,9 @@
     if (e.matches("input, textarea, select")) return "Campo: " + limpio(e.name || e.type, 20);
     if (e.closest("#dias")) return "Un día del calendario";
     if (e.closest("#horas")) return "Hora " + limpio(e.textContent, 12);
+    if (e.id === "pideB") return "¿Tu hora no aparece? Solicitar horario";
     if (e.matches("label")) { var i = e.querySelector("input"); return i && i.type === "radio" ? ({ ciudad: "Ciudad: ", pago: "Pago: " }[i.name] || "Respuesta: ") + limpio(e.textContent, 20) : "Campo: " + limpio(i && i.name, 20); }
-    var w = e.closest('a[href*="wa.me/"]'); if (w) return "WhatsApp (" + zona(e) + ")";
+    var w = e.closest('a[href*="wa.me/"]'); if (w) return "WhatsApp (" + (w.dataset.wa || zona(e)) + ")";
     if (e.matches(".reel__v")) return "Video: " + limpio((e.getAttribute("aria-label") || "").replace(/^.*video de /, "") || "resultado", 40);
     var im = e.querySelector("img[alt]");
     return limpio(e.dataset.wa || e.textContent || e.getAttribute("aria-label") || (im && im.alt) || e.getAttribute("href"), 48);
